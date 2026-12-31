@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ hụi rõ từng đồng</title>
+<meta name="claude:search" content="Sổ hụi điện thoại bằng tiếng Việt cho chủ hụi và hụi viên. Ghi dây hụi, khui từng kỳ, thu tiền, giao tiền, xem ai sống ai chết, ai lời ai lỗ. Có vòng hụi, tấm bảng cả dây, phiếu, giấy thỏa thuận và mã đối chiếu. Mở ra thấy sổ mẫu với ba dây hụi đặt ra, nền trắng kẻ ô, đầu trang đỏ. Còn gọi là sổ họ, biêu, phường, ROSCA ledger.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b01e28">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;
+--bg:#fff;--ink:#16181d;--mo:#565c68;
+--o:#d9e6f2;--mat:#f1f5f9;--vien:#c9d3de;
+--do:#b01e28;--dochu:#b01e28;--muc:#173a8c;--mucnen:#173a8c;
+--song:#0f7a43;--songnen:#0f7a43;--chet:#6a707b;
+--vang:#ffc928;--vangnhat:#fff3c9;--donhat:#fde6e6;--xanhnhat:#dff4e7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#14161a;--ink:#f1f1ee;--mo:#aab0bc;
+--o:#262c36;--mat:#1e222a;--vien:#39414e;
+--do:#8f1a23;--dochu:#ff8a8f;--muc:#a9c3ff;--mucnen:#2b55b8;
+--song:#46c885;--songnen:#13804a;--chet:#6d7480;
+--vang:#ffc928;--vangnhat:#3d3413;--donhat:#441c20;--xanhnhat:#143524}}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#14161a;--ink:#f1f1ee;--mo:#aab0bc;
+--o:#262c36;--mat:#1e222a;--vien:#39414e;
+--do:#8f1a23;--dochu:#ff8a8f;--muc:#a9c3ff;--mucnen:#2b55b8;
+--song:#46c885;--songnen:#13804a;--chet:#6d7480;
+--vang:#ffc928;--vangnhat:#3d3413;--donhat:#441c20;--xanhnhat:#143524}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Roboto,"Segoe UI",system-ui,-apple-system,"Noto Sans",Arial,sans-serif;overflow-x:clip;min-height:100%}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+#app{max-width:760px;margin:0 auto;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.dau{background:var(--do);color:#fff;padding:14px 16px 16px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 16px}
+.dau .trong{max-width:728px;margin:0 auto}
+.dau h1{font-size:27px;line-height:1.15;font-weight:800;text-wrap:balance}
+.dau p{color:#ffe1e1;font-size:16px}
+.dau .hang{display:flex;gap:10px;align-items:center}
+.dau .hang>div{flex:1}
+.dau button{background:#fff2;border:0;color:#fff;border-radius:12px;min-height:44px;min-width:44px;display:inline-grid;place-items:center;padding:0 10px}
+.mau{background:var(--vang);color:#231a00;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;flex-wrap:wrap}
+.mau button{background:#231a00;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-weight:700}
+.ro{padding:0 16px}
+.giay{background-color:var(--bg);background-image:linear-gradient(var(--o) 1px,transparent 1px),linear-gradient(90deg,var(--o) 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid var(--vien)}
+section{padding:18px 0 4px}
+h2{font-size:21px;line-height:1.25;margin-bottom:10px}
+h3{font-size:18px;line-height:1.3}
+.nho{font-size:15px;color:var(--mo)}
+.dodo{color:var(--dochu)}.xanh{color:var(--song)}.muc{color:var(--muc)}
+b.so,.so{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nut{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:10px 16px;border-radius:14px;border:2px solid var(--muc);background:var(--bg);color:var(--muc);font-weight:700;font-size:18px;text-align:center;text-decoration:none;line-height:1.25}
+.nut.chinh{background:var(--mucnen);border-color:var(--mucnen);color:#fff}
+.nut.xoa{border-color:var(--dochu);color:var(--dochu)}
+.nut:disabled{opacity:.45;cursor:default}
+.nut.gon{width:auto;min-height:46px;font-size:16px;padding:8px 14px;border-width:1.5px;border-radius:12px;flex:none}
+.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.doc{display:grid;gap:10px}
+.bon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--vien);border:1px solid var(--vien);border-radius:16px;overflow:hidden}
+.bon>*{background:var(--bg);padding:12px 14px;border:0;text-align:start}
+.bon span{display:block;font-size:15px;color:var(--mo);line-height:1.3}
+.bon b{display:block;font-size:21px;line-height:1.3}
+.ds{list-style:none;margin:0;padding:0}
+.ds>li{border-bottom:1px solid var(--vien);padding:12px 0;display:flex;gap:12px;align-items:center}
+.ds>li:last-child{border-bottom:0}
+.ds .giua{flex:1}
+.ds .phai{text-align:end}
+.ds button.ca{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;min-height:48px}
+.ds button.ca:focus-visible{outline:3px solid var(--vang)}
+.ds.goi>li{flex-wrap:wrap}.ds.goi .giua{flex:1 1 55%}
+.huy{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--songnen);font-size:17px}
+.huy.chet{background:var(--chet)}.huy.hot{background:var(--vang);color:#231a00}.huy.no{background:var(--do)}
+.viec{border-radius:16px;padding:14px;background:var(--mat);display:grid;gap:10px;margin-bottom:10px}
+.viec.gap{background:var(--donhat)}.viec.tot{background:var(--xanhnhat)}.viec.nhac{background:var(--vangnhat)}
+.nhan{display:inline-block;border-radius:8px;padding:1px 9px;font-size:15px;font-weight:700;background:var(--mat)}
+.nhan.s{background:var(--xanhnhat);color:var(--song)}.nhan.d{background:var(--donhat);color:var(--dochu)}.nhan.h{background:var(--vangnhat)}
+.thanh{height:12px;border-radius:8px;background:var(--mat);overflow:hidden;display:flex}
+.thanh i{display:block;height:100%;background:var(--songnen)}.thanh i.t{background:var(--do)}
+.tabs{display:flex;overflow-x:auto;gap:4px;padding:8px 12px 0;background:var(--bg);border-bottom:2px solid var(--vien);position:sticky;top:0;z-index:4;scrollbar-width:none}
+.tabs button{flex:1 0 auto;border:0;background:none;min-height:48px;padding:6px 12px;font-weight:700;color:var(--mo);border-bottom:4px solid transparent}
+.tabs button[aria-selected=true]{color:var(--dochu);border-color:var(--dochu)}
+.day{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--vien);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+.day div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.day button{border:0;background:none;padding:8px 2px;min-height:64px;font-size:15px;font-weight:600;color:var(--mo);display:grid;justify-items:center;gap:2px}
+.day button[aria-current=page]{color:var(--dochu)}
+.vong{display:block;width:100%;max-width:430px;margin:0 auto;padding:6px 0}
+.vong g[data-a]{cursor:pointer}
+.vong text{font-family:inherit;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.buoc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;padding:0;list-style:none}
+.buoc li{border-radius:12px;background:var(--mat);color:var(--mo);padding:8px 4px;text-align:center;font-weight:700;font-size:16px;line-height:1.25}
+.buoc li.xong{background:var(--xanhnhat);color:var(--song)}.buoc li.dang{background:var(--mucnen);color:#fff}
+.kychon{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.kychon div{flex:1;text-align:center;line-height:1.3}
+.kychon button{width:50px;height:50px;border-radius:14px;border:1.5px solid var(--vien);background:var(--bg);display:grid;place-items:center}
+.kychon button:disabled{opacity:.3}
+.can{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.can div{background:var(--mat);border-radius:14px;padding:12px}
+.can dl{margin:0}.can dt{font-size:15px;color:var(--mo)}.can dd{margin:0 0 6px;font-weight:700}
+.khop{border-radius:14px;background:var(--songnen);color:#fff;padding:12px;text-align:center;font-weight:700;margin-top:10px}
+.hoi{border:0;background:none;padding:2px 0;color:inherit;font-weight:800;text-decoration:underline dotted 2px;text-underline-offset:4px;min-height:44px;text-align:inherit}
+.cuon{overflow:auto;border:1px solid var(--vien);border-radius:14px;max-height:70vh}
+.bang{border-collapse:separate;border-spacing:0;font-size:15px}
+.bang th,.bang td{border-right:1px solid var(--vien);border-bottom:1px solid var(--vien);padding:0;text-align:center;height:46px;min-width:58px;background:var(--bg)}
+.bang thead th{position:sticky;top:0;z-index:2;background:var(--mat);line-height:1.2;padding:6px 4px;font-weight:700}
+.bang th.ten{position:sticky;left:0;z-index:1;text-align:start;padding:4px 8px;min-width:112px;max-width:112px;background:var(--mat);line-height:1.2;font-weight:600}
+.bang thead th.ten{z-index:3}
+.bang td button{all:unset;box-sizing:border-box;width:100%;height:46px;display:grid;place-items:center;cursor:pointer;font-weight:700;line-height:1.05;font-size:14px}
+.bang td button:focus-visible{outline:3px solid var(--vang);outline-offset:-3px}
+.bang td.h{background:var(--vang);color:#231a00}.bang td.x{background:var(--xanhnhat);color:var(--song)}.bang td.c{background:var(--mat);color:var(--ink)}.bang td.t{background:var(--donhat);color:var(--dochu)}
+.loi{display:grid;grid-template-columns:1fr 1fr;height:12px;margin-top:6px;background:linear-gradient(var(--vien),var(--vien)) center/2px 100% no-repeat}
+.loi i{height:100%;border-radius:6px;display:block}.loi .l{justify-self:end;background:var(--do)}.loi .r{background:var(--songnen);grid-column:2}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:680px;max-height:94vh;max-height:94dvh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000a}
+.dtr{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--vien)}
+.dtr h2{flex:1;margin:0}
+.dtr button{border:0;background:var(--mat);border-radius:12px;width:48px;height:48px;display:grid;place-items:center;flex:none}
+.dth{padding:16px 18px;overflow:auto;display:grid;gap:14px;align-content:start;flex:1}
+.dch{padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--vien);display:grid;gap:10px}
+.dch:empty{display:none}
+label.o{display:grid;gap:5px;font-weight:600}
+label.o small,.chu{font-weight:400;color:var(--mo);font-size:15px;line-height:1.4}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:52px;border:1.5px solid var(--vien);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:19px}
+input.tien{font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+input.tien::placeholder{font-size:16px;font-weight:400}
+input[type=file]{width:100%;min-height:48px}
+.chip{display:flex;flex-wrap:wrap;gap:8px}
+.chip button{border:1.5px solid var(--vien);background:var(--bg);border-radius:12px;min-height:46px;padding:4px 14px;font-weight:600}
+.chip button[aria-pressed=true]{background:var(--mucnen);border-color:var(--mucnen);color:#fff}
+.tich{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
+.tich input{width:26px;height:26px;flex:none;accent-color:var(--mucnen)}
+.kq{background:var(--mat);border-radius:14px;padding:14px}
+.kq .lon{font-size:28px;font-weight:800;line-height:1.2}
+.ct{display:grid;gap:0;margin:0}
+.ct div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--vien)}
+.ct dt{flex:1}.ct dd{margin:0;font-weight:700;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ct div.cong{border-bottom:0;border-top:2px solid var(--ink);font-size:20px}
+.loibao{color:var(--dochu);font-weight:700}.loibao:empty{display:none}
+canvas.ky{width:100%;height:190px;border:2px dashed var(--vien);border-radius:14px;background:#fff;touch-action:none;display:block}
+.chuky{height:44px;width:88px;background:#fff;border-radius:8px;border:1px solid var(--vien);flex:none}
+img.phieu{width:100%;border:1px solid var(--vien);border-radius:12px;display:block}
+.to{background:#fff;color:#000;border:1px solid var(--vien);border-radius:6px;padding:18px 14px;font:16px/1.5 "Times New Roman",Tinos,serif;overflow-x:auto}
+.to h2,.to h3{text-align:center;margin:8px 0;font-size:19px}.to h3{text-align:start;font-size:17px;margin-top:14px}
+.to p{margin:5px 0}.to table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.to td,.to th{border:1px solid #000;padding:4px 5px;text-align:start;vertical-align:top}
+.to td.r,.to th.r{text-align:end;white-space:nowrap}.to .ky2{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;margin:18px 0 60px}.to svg{height:26px;width:52px}
+details{border-bottom:1px solid var(--vien)}
+summary{font-weight:700;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;color:var(--dochu);flex:none;line-height:1}details[open]>summary::after{content:"–"}
+details>div{padding:0 0 14px;display:grid;gap:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-weight:600;text-align:center;z-index:99}
+a{color:var(--muc)}
+#in{display:none}
+@media(min-width:700px){.viec-ds{display:grid;grid-template-columns:1fr 1fr;gap:10px}.viec{margin:0;align-content:space-between}dialog{margin:auto;border-radius:22px}}
+@media(max-width:350px){.tabs{padding-inline:4px}.tabs button{padding-inline:7px}.day button{font-size:14px}.bon>*{padding:12px 10px}.bon b{font-size:19px}.can,.cap{grid-template-columns:1fr}.dau h1{font-size:24px}}
+@media print{body.dangin{background:#fff}body.dangin>*{display:none!important}body.dangin>#in{display:block!important}#in .to{border:0;padding:0;overflow:visible}#in tr{break-inside:avoid}@page{margin:12mm}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="day" id="day" aria-label="Trang chính"></nav>
+<dialog id="tam" aria-labelledby="tamdau"><div class="dtr"><h2 id="tamdau"></h2><button data-a="dongtam" aria-label="Đóng"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="dth" id="tamthan"></div><div class="dch" id="tamchan"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="in"></div>
+<script>
+/* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
+const HUI = (() => {
+  const F = Math.floor;
+
+  /* ---------- Lịch dương, lịch âm (giờ Việt Nam) ---------- */
+  function jd(d, m, y) {
+    const a = F((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+    return d + F((153 * mm + 2) / 5) + 365 * yy + F(yy / 4) - F(yy / 100) + F(yy / 400) - 32045;
+  }
+  function tuJd(j) {
+    const a = j + 32044, b = F((4 * a + 3) / 146097), c = a - F((b * 146097) / 4);
+    const d = F((4 * c + 3) / 1461), e = c - F((1461 * d) / 4), m = F((5 * e + 2) / 153);
+    return { d: e - F((153 * m + 2) / 5) + 1, m: m + 3 - 12 * F(m / 10), y: b * 100 + d - 4800 + F(m / 10) };
+  }
+  const RAD = Math.PI / 180;
+  function trangMoi(k) {
+    const T = k / 1236.85, T2 = T * T, T3 = T2 * T;
+    let j = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+    j += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * RAD);
+    const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+    const Mp = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+    const f = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+    let c = (0.1734 - 0.000393 * T) * Math.sin(M * RAD) + 0.0021 * Math.sin(2 * RAD * M);
+    c = c - 0.4068 * Math.sin(Mp * RAD) + 0.0161 * Math.sin(RAD * 2 * Mp) - 0.0004 * Math.sin(RAD * 3 * Mp);
+    c = c + 0.0104 * Math.sin(RAD * 2 * f) - 0.0051 * Math.sin(RAD * (M + Mp)) - 0.0074 * Math.sin(RAD * (M - Mp));
+    c = c + 0.0004 * Math.sin(RAD * (2 * f + M)) - 0.0004 * Math.sin(RAD * (2 * f - M)) - 0.0006 * Math.sin(RAD * (2 * f + Mp));
+    c = c + 0.001 * Math.sin(RAD * (2 * f - Mp)) + 0.0005 * Math.sin(RAD * (2 * Mp + M));
+    const dt = T < -11 ? 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3
+      : -0.000278 + 0.000265 * T + 0.000262 * T2;
+    return j + c - dt;
+  }
+  function kinhDo(j) {
+    const T = (j - 2451545.0) / 36525, T2 = T * T;
+    const M = 357.5291 + 35999.0503 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+    const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+    let D = (1.9146 - 0.004817 * T - 0.000014 * T2) * Math.sin(RAD * M);
+    D += (0.019993 - 0.000101 * T) * Math.sin(RAD * 2 * M) + 0.00029 * Math.sin(RAD * 3 * M);
+    let L = (L0 + D) * RAD;
+    L -= Math.PI * 2 * F(L / (Math.PI * 2));
+    return L;
+  }
+  const TZ = 7;
+  const soc = k => F(trangMoi(k) + 0.5 + TZ / 24);              // ngày mùng một của tuần trăng k
+  const cung = j => F((kinhDo(j - 0.5 - TZ / 24) / Math.PI) * 6);
+  function thang11(y) {
+    const off = jd(31, 12, y) - 2415021, k = F(off / 29.530588853);
+    const nm = soc(k);
+    return cung(nm) >= 9 ? soc(k - 1) : nm;
+  }
+  function viTriNhuan(a11) {
+    const k = F((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+    let i = 1, cu = 0, a = cung(soc(k + i));
+    do { cu = a; i++; a = cung(soc(k + i)); } while (a !== cu && i < 14);
+    return i - 1;
+  }
+  function amLich(iso) {
+    const { d, m, y } = tach(iso), day = jd(d, m, y);
+    const k = F((day - 2415021.076998695) / 29.530588853);
+    let k1 = k + 1, dau = soc(k1);
+    if (dau > day) { k1 = k; dau = soc(k1); }
+    let a11 = thang11(y), b11 = a11, ly;
+    if (a11 >= dau) { ly = y; a11 = thang11(y - 1); } else { ly = y + 1; b11 = thang11(y + 1); }
+    const ld = day - dau + 1, diff = F((dau - a11) / 29);
+    let nhuan = false, lm = diff + 11;
+    if (b11 - a11 > 365) {
+      const v = viTriNhuan(a11);
+      if (diff >= v) { lm = diff + 10; if (diff === v) nhuan = true; }
+    }
+    if (lm > 12) lm -= 12;
+    if (lm >= 11 && diff < 4) ly -= 1;
+    return { d: ld, m: lm, y: ly, nhuan, k: k1 };
+  }
+  const p2 = x => String(x).padStart(2, '0');
+  function tach(iso) { const [y, m, d] = iso.split('-').map(Number); return { d, m, y }; }
+  const ghep = o => `${o.y}-${p2(o.m)}-${p2(o.d)}`;
+  const soNgay = iso => { const o = tach(iso); return jd(o.d, o.m, o.y); };
+  const cong = (iso, n) => ghep(tuJd(soNgay(iso) + n));
+  const cuoiThang = (m, y) => tuJd(jd(1, m === 12 ? 1 : m + 1, m === 12 ? y + 1 : y) - 1).d;
+  function thangDuong(m, y, them, d) {
+    const t = y * 12 + (m - 1) + them, yy = F(t / 12), mm = (t % 12) + 1;
+    return ghep({ y: yy, m: mm, d: Math.min(d, cuoiThang(mm, yy)) });
+  }
+  function thangAm(k, them, d) {
+    const a = soc(k + them), dai = soc(k + them + 1) - a;
+    return ghep(tuJd(a + Math.min(d, dai) - 1));
+  }
+  /* Ngày khui của kỳ thứ i (từ 1). Tháng nhuận âm lịch được tính là một kỳ. */
+  function ngayKy(d, i) {
+    const l = d.lich, t = i - 1;
+    if (l.kieu === 'ngay') return cong(d.ngayDau, t * l.moi);
+    const o = tach(d.ngayDau);
+    if (l.kieu === 'thang') {
+      if (l.am) { const a = amLich(d.ngayDau); return thangAm(a.k, t * l.moi, a.d); }
+      return thangDuong(o.m, o.y, t * l.moi, o.d);
+    }
+    /* nửa tháng một lần: hai ngày cách nhau 15 ngày trong tháng */
+    const a = l.am ? amLich(d.ngayDau) : null, g = l.am ? a.d : o.d;
+    const them = g <= 15 ? F(t / 2) : F((t + 1) / 2), ngay = t % 2 === 0 ? g : g <= 15 ? g + 15 : g - 15;
+    return l.am ? thangAm(a.k, them, ngay) : thangDuong(o.m, o.y, them, ngay);
+  }
+
+  /* ---------- Tiền hụi ---------- */
+  const conHieuLuc = a => (a || []).filter(x => !x.huy);
+  const tong = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const soChan = d => d.chan.length;
+  const daKhui = d => d.ky.length;
+  const kyHot = (d, so) => { const k = d.ky.find(x => x.chan === so); return k ? k.so : 0; };
+  const chuChan = (d, so, ky) => {
+    const c = d.chan[so - 1]; let id = null;
+    for (const x of c.chu) if (x.tuKy <= (ky || 1e9)) id = x.id;
+    return id;
+  };
+  const chanSong = d => d.chan.map(c => c.so).filter(so => !kyHot(d, so));
+  /* Tiền kêu thật sự áp dụng ở một kỳ */
+  function tienKeu(d, kySo, T) {
+    if (kySo === soChan(d) || d.loai === 'khong') return 0;   // kỳ chót không còn hụi sống nào khác
+    if (d.dauThao && kySo === 1) return 0;                    // chủ hụi hốt đầu, không chịu lời
+    return d.loai === 'deu' ? d.deu : T;
+  }
+  const tienCo = d => d.coKieu === 'nua' ? Math.round(d.P / 2) : d.coKieu === 'tien' ? d.co : 0;
+  const coKy = (d, kySo, chan) => chuChan(d, chan, kySo) === d.chu ? 0 : tienCo(d);
+  /* Một chân phải đóng bao nhiêu ở kỳ đã khui */
+  function phaiDong(d, k, so) {
+    if (so === k.chan) return 0;
+    const h = kyHot(d, so);
+    return h && h < k.so ? d.P : d.P - k.T;
+  }
+  function tienHot(d, kySo, T) {
+    const n = soChan(d);
+    return (kySo - 1) * d.P + (n - kySo) * (d.P - T);
+  }
+  const daDong = (k, so) => tong(conHieuLuc(k.gop[so]), x => x.tien);
+  const thieu = (d, k, so) => phaiDong(d, k, so) - daDong(k, so);
+  const phaiGiao = (d, k) => tienHot(d, k.so, k.T) - k.co;
+  const daGiao = k => tong(conHieuLuc(k.giao), x => x.tien);
+  const conGiao = (d, k) => phaiGiao(d, k) - daGiao(k);
+  const thieuKy = (d, k) => tong(d.chan, c => thieu(d, k, c.so));
+  const daThuKy = (d, k) => tong(d.chan, c => daDong(k, c.so));
+  const tienMat = d => tong(d.ky, k => daThuKy(d, k) - daGiao(k));
+  const tongCo = d => tong(d.ky, k => k.co);
+
+  /* Lời lỗ một chân. xong=true: con số đã chắc; xong=false: mới tính tới giờ */
+  function loiLo(d, so) {
+    const n = soChan(d), j = kyHot(d, so);
+    const duocBot = tong(d.ky.filter(k => k.chan !== so && (!j || k.so < j)), k => k.T);
+    if (!j) return { xong: false, duocBot, tra: 0, co: 0, loi: duocBot, ky: 0, T: 0, conKy: 0 };
+    const k = d.ky[j - 1], tra = (n - j) * k.T;
+    return { xong: true, duocBot, tra, co: k.co, loi: duocBot - tra - k.co, ky: j, T: k.T, conKy: n - j };
+  }
+  /* Tính thử: nếu hốt ở kỳ kySo với tiền kêu T */
+  function tinhThu(d, kySo, T, co) {
+    const n = soChan(d), hot = tienHot(d, kySo, T);
+    const truoc = tong(d.ky.filter(k => k.so < kySo), k => k.T);
+    return { hot, co, cam: hot - co, sau: (n - kySo) * d.P, conKy: n - kySo, loi: truoc - (n - kySo) * T - co, truoc };
+  }
+  /* Phần trăm một năm, theo cách tính ở Điều 21 Nghị định 19/2019 (một cách hiểu) */
+  const soNam = (d, kySo) => (soNgay(ngayKy(d, soChan(d))) - soNgay(ngayKy(d, kySo))) / 365;
+  const phanTramNam = (d, kySo, T) => { const y = soNam(d, kySo); return y > 0 ? (T / d.P / y) * 100 : 0; };
+  const keuToiDa = (d, kySo) => Math.min(d.P - 1, F(0.2 * d.P * soNam(d, kySo) + 1e-6));
+
+  /* Nếu dây ngưng ngay bây giờ: ai đưa ai bao nhiêu. Số dương = nhận về, số âm = phải đưa ra */
+  function ngung(d, cach) {
+    const n = soChan(d), K = daKhui(d), ra = [];
+    for (const { so } of d.chan) {
+      const j = kyHot(d, so), t = tong(d.ky, k => thieu(d, k, so)), da = tong(d.ky, k => daDong(k, so));
+      const nhanRoi = j ? daGiao(d.ky[j - 1]) : 0, chua = j ? conGiao(d, d.ky[j - 1]) : 0;
+      let v;
+      if (cach === 1) v = j ? -((n - K) * d.P) - t + chua : K * d.P - t;
+      else v = da - nhanRoi;
+      ra.push({ so, chet: !!j, thieu: t, da, nhanRoi, chua, v });
+    }
+    const chu = cach === 1 ? tong(d.ky, k => thieuKy(d, k) - conGiao(d, k)) : -tienMat(d);
+    return { dong: ra, chu, lech: tong(ra, x => x.v) + chu };
+  }
+  /* Cân sổ một kỳ: thu + chủ ứng = giao + cò + còn giữ */
+  function canSo(d, k) {
+    const thu = daThuKy(d, k), giao = daGiao(k), con = conGiao(d, k), t = thieuKy(d, k);
+    return { thu, thieu: t, vao: thu + t, giao, con, co: k.co, ra: giao + con + k.co, khop: thu + t === giao + con + k.co };
+  }
+  /* Mã đối chiếu: đổi người hốt hay tiền kêu của bất cứ kỳ nào trước đó là mã khác liền */
+  function ma(d, K) {
+    let s = [d.P, soChan(d), d.ngayDau].join('|');
+    for (const k of d.ky.slice(0, K)) s += `|${k.so}:${k.chan}:${k.T}`;
+    let a = 0x811c9dc5, b = 0x1b873593;
+    for (let i = 0; i < s.length; i++) {
+      a = Math.imul(a ^ s.charCodeAt(i), 0x01000193) >>> 0;
+      b = Math.imul((b << 5 | b >>> 27) ^ s.charCodeAt(i), 0x85ebca6b) >>> 0;
+    }
+    a ^= b >>> 15; a = Math.imul(a, 0xc2b2ae35) >>> 0; a ^= a >>> 13; a = Math.imul(a ^ b, 0x27d4eb2f) >>> 0; a ^= a >>> 16;
+    const t = String((a >>> 0) % 1000000).padStart(6, '0');
+    return t.slice(0, 3) + ' ' + t.slice(3);
+  }
+
+  /* ---------- Ghi vào sổ ---------- */
+  function loiKhui(d, kySo, chan, T) {
+    const n = soChan(d);
+    if (d.ngung) return 'Dây này đã ngưng.';
+    if (kySo !== daKhui(d) + 1 || kySo > n) return 'Kỳ này không khui được.';
+    if (!chan || kyHot(d, chan)) return 'Chân này đã hốt rồi.';
+    if (d.dauThao && kySo === 1 && chuChan(d, chan, 1) !== d.chu) return 'Kỳ đầu là của chủ hụi.';
+    if (!Number.isSafeInteger(T) || T < 0) return 'Tiền kêu chưa đúng.';
+    if (T >= d.P) return 'Tiền kêu phải nhỏ hơn tiền một phần hụi.';
+    if (d.loai === 'keu' && kySo < n && !(d.dauThao && kySo === 1)) {
+      if (d.san && T < d.san) return 'Tiền kêu thấp hơn mức thấp nhất của dây.';
+      if (d.tran && T > d.tran) return 'Tiền kêu cao hơn mức cao nhất của dây.';
+    }
+    const t = tienKeu(d, kySo, T);
+    if (tienHot(d, kySo, t) - coKy(d, kySo, chan) < 0) return 'Tiền cò lớn hơn tiền hốt.';
+    return '';
+  }
+  function khui(d, chan, T, ngay, keu) {
+    const so = daKhui(d) + 1, loi = loiKhui(d, so, chan, T);
+    if (loi) throw new Error(loi);
+    const k = { so, ngay, chan, T: tienKeu(d, so, T), co: coKy(d, so, chan), keu: keu || [], gop: {}, giao: [] };
+    d.ky.push(k);
+    return k;
+  }
+  function dong(d, k, so, tien, x) {
+    if (!Number.isSafeInteger(tien) || tien <= 0) throw new Error('Số tiền chưa đúng.');
+    if (tien > thieu(d, k, so)) throw new Error('Số này nhiều hơn số còn phải đóng.');
+    (k.gop[so] = k.gop[so] || []).push({ tien, ...x });
+  }
+  function giao(d, k, tien, x) {
+    if (!Number.isSafeInteger(tien) || tien <= 0) throw new Error('Số tiền chưa đúng.');
+    if (tien > conGiao(d, k)) throw new Error('Số này nhiều hơn số còn phải giao.');
+    k.giao.push({ tien, ...x });
+  }
+  /* Các khoản người đang hốt còn thiếu trong cùng dây, để trừ vào tiền giao */
+  function noCuaNguoi(d, id) {
+    const ra = [];
+    for (const k of d.ky) for (const c of d.chan) {
+      if (chuChan(d, c.so, k.so) !== id) continue;
+      const t = thieu(d, k, c.so);
+      if (t > 0) ra.push({ ky: k.so, so: c.so, tien: t });
+    }
+    return ra;
+  }
+
+  /* ---------- Đọc số thành chữ ---------- */
+  const CS = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+  function doc3(x, day) {
+    const t = F(x / 100), c = F(x / 10) % 10, v = x % 10; let s = [];
+    if (t || day) s.push(CS[t], 'trăm');
+    if (c > 1) s.push(CS[c], 'mươi'); else if (c === 1) s.push('mười'); else if (v && (t || day)) s.push('lẻ');
+    if (v) s.push(v === 1 && c > 1 ? 'mốt' : v === 5 && c > 0 ? 'lăm' : v === 4 && c > 1 ? 'tư' : CS[v]);
+    return s.join(' ');
+  }
+  function docSo(x) {
+    if (x === 0) return 'không';
+    if (x < 0) return 'âm ' + docSo(-x);
+    if (x >= 1e9) { const r = x % 1e9; return docSo(F(x / 1e9)) + ' tỷ' + (r ? ' ' + docSau(r) : ''); }
+    return docSau(x, true);
+  }
+  function docSau(x, dau) {
+    const a = [F(x / 1e6), F(x / 1e3) % 1000, x % 1000], b = [' triệu', ' ngàn', '']; const s = []; let co = !dau;
+    a.forEach((g, i) => { if (g) { s.push(doc3(g, co) + b[i]); co = true; } });
+    return s.join(' ');
+  }
+
+  return { jd, tuJd, tach, ghep, soNgay, cong, amLich, ngayKy, conHieuLuc, tong, soChan, daKhui, kyHot, chuChan, chanSong, tienKeu,
+    tienCo, coKy, phaiDong, tienHot, daDong, thieu, phaiGiao, daGiao, conGiao, thieuKy, daThuKy, tienMat, tongCo, loiLo, tinhThu,
+    soNam, phanTramNam, keuToiDa, ngung, canSo, ma, loiKhui, khui, dong, giao, noCuaNguoi, docSo };
+})();
+if (typeof module !== 'undefined') module.exports = HUI;
+</script>
+<script>
+/* PHẦN MÀN HÌNH */
+const H = HUI, $ = (s, g = document) => g.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const so3 = x => String(Math.abs(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const tien = x => (x < 0 ? '−' : '') + so3(x) + '\u00a0đ';
+const gon = x => x >= 1e6 ? (Math.round(x / 1e4) / 100).toString().replace('.', ',') + ' tr' : x >= 1000 ? (Math.round(x / 100) / 10).toString().replace('.', ',') + 'k' : String(x);
+const loLo = v => v === 0 ? 'Không lời, không lỗ' : (v < 0 ? 'Lỗ ' : 'Lời ') + tien(Math.abs(v));
+const docSoHoa = x => { const s = H.docSo(Math.abs(x)) + ' đồng'; return s[0].toUpperCase() + s.slice(1); };
+const p2 = x => String(x).padStart(2, '0');
+const homNay = () => { const t = new Date(); return `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())}`; };
+const luc = () => { const t = new Date(); return `${p2(t.getHours())}:${p2(t.getMinutes())} ${p2(t.getDate())}/${p2(t.getMonth() + 1)}/${t.getFullYear()}`; };
+const THU = ['Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy', 'Chủ nhật'];
+const thu = iso => THU[H.soNgay(iso) % 7];
+const ng = iso => { const o = H.tach(iso); return `${p2(o.d)}/${p2(o.m)}/${o.y}`; };
+const ngNgan = iso => { const o = H.tach(iso); return `${o.d}/${o.m}`; };
+const am = iso => { const a = H.amLich(iso); return `${a.d}/${a.m}${a.nhuan ? ' nhuận' : ''} âm lịch`; };
+const cachNgay = iso => { const n = H.soNgay(iso) - H.soNgay(homNay()); return n === 0 ? 'hôm nay' : n === 1 ? 'ngày mai' : n === -1 ? 'hôm qua' : n > 0 ? `còn ${n} ngày` : `trễ ${-n} ngày`; };
+const maMoi = () => 'i' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+const khung = (() => { try { return window.top !== window.self; } catch { return true; } })();
+
+const HINH = {
+  nha: 'M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10', vong: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8', nguoi: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-5 3-7 7-7s7 2 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 3 4 7',
+  giup: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9.5 9.5c0-3 5-3 5 0 0 2-2.500 2-2.500 4M12 17v.1', lui: 'M15 4 7 12l8 8', toi: 'M9 4l8 8-8 8', dong: 'M5 5l14 14M19 5 5 19', loa: 'M4 9v6h4l5 4V5L8 9zM16 9c1.500 2 1.500 4 0 6M18.500 6.500c3 3.500 3 7.500 0 11',
+  xong: 'M5 13l4 4L19 7', cong: 'M12 5v14M5 12h14', hoi: 'M4 5h16v11H9l-5 4z', giay: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7'
+};
+const hinh = (t, c = 26) => `<svg width="${c}" height="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${HINH[t]}"/></svg>`;
+
+/* ---------- Cất sổ trong máy ---------- */
+const KHO = 'sohui_v1';
+let So = null, luuDuoc = true;
+function luu() { try { localStorage.setItem(KHO, JSON.stringify(So)); luuDuoc = true; } catch { luuDuoc = false; } }
+const soMoi = ten => ({ v: 1, mau: false, toi: 'toi', nguoi: { toi: { id: 'toi', ten: ten || 'Tôi', sdt: '', cccd: '', sinh: '', o: '' } }, day: [] });
+
+/* Kiểm lại sổ đọc từ file, sai kiểu là không nhận */
+function kiemSo(x) {
+  const id = v => typeof v === 'string' && /^[a-z0-9]{1,40}$/i.test(v), nguyen = v => Number.isSafeInteger(v) && v >= 0;
+  const iso = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && H.cong(v, 0) === v, chu = v => v == null || typeof v === 'string';
+  const sai = t => { throw new Error('File này không phải sổ hụi, hoặc đã bị hư (' + t + ').'); };
+  if (!x || x.v !== 1 || !x.nguoi || !Array.isArray(x.day) || !x.nguoi[x.toi]) sai('đầu sổ');
+  for (const [k, p] of Object.entries(x.nguoi)) if (!id(k) || p.id !== k || typeof p.ten !== 'string' || ![p.sdt, p.cccd, p.sinh, p.o].every(chu)) sai('người chơi');
+  const coNguoi = v => v === null || !!x.nguoi[v];
+  const net = v => v == null || (Array.isArray(v) && v.length < 200 && v.every(a => Array.isArray(a) && a.every(b => Number.isFinite(b))));
+  const phieu = (a, d) => { if (!Array.isArray(a)) sai('tiền'); a.forEach(p => { if (!nguyen(p.tien) || !iso(p.ngay) || !chu(p.cach) || !net(p.ky)) sai('tiền'); }); };
+  const daCo = new Set();
+  for (const d of x.day) {
+    if (!id(d.id) || daCo.has(d.id) || typeof d.ten !== 'string' || !['keu', 'deu', 'khong'].includes(d.loai) || !nguyen(d.P) || !d.P || !iso(d.ngayDau) || !x.nguoi[d.chu]) sai('dây hụi');
+    daCo.add(d.id);
+    if (![d.deu, d.co, d.san, d.tran, d.tre].every(nguyen) || !['khong', 'nua', 'tien'].includes(d.coKieu) || !d.lich || !['ngay', 'thang', 'nua'].includes(d.lich.kieu) || (d.lich.kieu !== 'nua' && !(nguyen(d.lich.moi) && d.lich.moi))) sai('luật chơi');
+    if (!Array.isArray(d.chan) || !d.chan.length || d.chan.some((c, i) => c.so !== i + 1 || !Array.isArray(c.chu) || !c.chu.length || c.chu.some(o => !coNguoi(o.id) || !nguyen(o.tuKy)))) sai('chân hụi');
+    if (!Array.isArray(d.ky) || !Array.isArray(d.nhatKy) || d.nhatKy.some(n => !chu(n.t) || !chu(n.chu))) sai('kỳ hụi');
+    const ky = d.ky; d.ky = [];
+    for (const k of ky) {
+      if (!iso(k.ngay) || !nguyen(k.T) || !nguyen(k.co)) sai('kỳ hụi');
+      const g = d.ngung; d.ngung = null; let m; try { m = H.khui(d, k.chan, k.T, k.ngay, []); } catch { sai('kỳ ' + (d.ky.length + 1)); } d.ngung = g;
+      if (m.T !== k.T || m.co !== k.co) sai('số tiền kỳ ' + m.so);
+      m.keu = (k.keu || []).filter(b => coNguoi(b.id) && nguyen(b.t)); m.gop = {};
+      for (const [s, a] of Object.entries(k.gop || {})) { if (!d.chan[s - 1]) sai('tiền'); phieu(a); m.gop[s] = a; if (H.thieu(d, m, +s) < 0) sai('tiền'); }
+      phieu(k.giao || []); m.giao = k.giao || []; if (H.conGiao(d, m) < 0) sai('tiền');
+    }
+  }
+  return x;
+}
+
+/* ---------- Tên gọi ---------- */
+const nguoi = id => So.nguoi[id];
+const laChu = d => d.chu === So.toi;
+const cuaToi = (d, so, ky) => H.chuChan(d, so, ky) === So.toi;
+const soChanCua = (d, id) => d.chan.filter(c => H.chuChan(d, c.so) === id).length;
+function ten(d, so, ky) {
+  const id = H.chuChan(d, so, ky);
+  if (!id) return 'Chân ' + so;
+  const t = id === So.toi ? 'Tôi' : nguoi(id).ten;
+  return soChanCua(d, id) > 1 ? `${t} (chân ${so})` : t;
+}
+const tenN = id => id === So.toi ? 'Tôi' : nguoi(id)?.ten || '';
+const chuCai = t => { const a = t.replace(/\(.*\)/, '').trim().split(/\s+/); return (a[a.length - 1][0] || '?').toUpperCase(); };
+const KIEU = { keu: 'Hụi kêu (ai kêu cao thì hốt)', deu: 'Hụi lời đều (lời định trước)', khong: 'Hụi không lời' };
+function tenLich(d) {
+  const l = d.lich, a = l.am ? ' âm lịch' : ' dương lịch';
+  if (l.kieu === 'ngay') return l.moi === 1 ? 'Mỗi ngày' : l.moi === 7 ? 'Mỗi tuần, ' + thu(d.ngayDau).toLowerCase() : `Cứ ${l.moi} ngày một kỳ`;
+  const g = l.am ? H.amLich(d.ngayDau).d : H.tach(d.ngayDau).d;
+  if (l.kieu === 'nua') { const b = g <= 15 ? g : g - 15; return `Một tháng 2 kỳ, ngày ${b} và ${b + 15}${a}`; }
+  return l.moi === 1 ? `Mỗi tháng, ngày ${g}${a}` : `Cứ ${l.moi} tháng một kỳ, ngày ${g}${a}`;
+}
+/* Những chân mà sổ này theo dõi tiền đóng: chủ hụi theo hết, hụi viên chỉ theo của mình */
+const theo = (d, so, ky) => laChu(d) || cuaToi(d, so, ky);
+const thieuT = (d, k, so) => theo(d, so, k.so) ? H.thieu(d, k, so) : 0;
+const conGiaoT = (d, k) => theo(d, k.chan, k.so) ? H.conGiao(d, k) : 0;
+const conChay = d => !d.ngung && H.daKhui(d) < H.soChan(d);
+const man = d => H.daKhui(d) === H.soChan(d);
+const ghi = (d, chu) => { d.nhatKy.push({ t: luc(), chu }); };
+
+/* ---------- Việc cần làm ---------- */
+function viecCan() {
+  const v = [], nay = homNay();
+  for (const d of So.day) {
+    const n = H.daKhui(d);
+    for (const k of d.ky) {
+      const t = d.chan.filter(c => thieuT(d, k, c.so) > 0), tt = H.tong(t, c => thieuT(d, k, c.so)), g = conGiaoT(d, k);
+      if (g > 0) v.push(laChu(d)
+        ? { muc: 1, loai: 'gap', t: `Chưa giao đủ tiền cho ${ten(d, k.chan, k.so)}`, c: `${d.ten}, kỳ ${k.so}. Còn phải giao ${tien(g)}.`, nut: 'Giao tiền', a: `data-a="giao" data-d="${d.id}" data-k="${k.so}"` }
+        : { muc: 1, loai: 'tot', t: 'Bạn được hốt hụi', c: `${d.ten}, kỳ ${k.so}. Chủ hụi còn phải giao bạn ${tien(g)}.`, nut: 'Đã nhận tiền', a: `data-a="giao" data-d="${d.id}" data-k="${k.so}"` });
+      if (tt > 0) v.push(laChu(d)
+        ? { muc: 2, loai: 'gap', t: `Còn ${t.length} chân chưa đóng đủ`, c: `${d.ten}, kỳ ${k.so} (${cachNgay(k.ngay)}). Còn phải thu ${tien(tt)}.`, nut: 'Xem ai chưa đóng', a: `data-a="moky" data-d="${d.id}" data-k="${k.so}"` }
+        : { muc: 1, loai: 'gap', t: `Bạn chưa đóng ${tien(tt)}`, c: `${d.ten}, kỳ ${k.so} (${cachNgay(k.ngay)}).`, nut: 'Ghi đã đóng', a: `data-a="moky" data-d="${d.id}" data-k="${k.so}"` });
+    }
+    if (conChay(d)) {
+      const kt = H.ngayKy(d, n + 1);
+      if (kt <= nay) v.push({ muc: 0, loai: 'nhac', t: `Tới ngày khui kỳ ${n + 1}`, c: `${d.ten}. Ngày khui ${ng(kt)}, ${cachNgay(kt)}.`, nut: laChu(d) ? 'Khui hụi' : 'Ghi ai hốt', a: `data-a="khui" data-d="${d.id}"` });
+    }
+  }
+  return v.sort((a, b) => a.muc - b.muc);
+}
+const daySapToi = () => So.day.filter(conChay).map(d => ({ d, k: H.daKhui(d) + 1, ngay: H.ngayKy(d, H.daKhui(d) + 1) })).sort((a, b) => a.ngay < b.ngay ? -1 : 1);
+
+/* ---------- Cần báo xã không (Điều 14 Nghị định 19/2019) ---------- */
+function baoXa() {
+  const cua = So.day.filter(d => laChu(d) && conChay(d)), lon = cua.filter(d => H.soChan(d) * d.P >= 1e8);
+  return { cua, can: cua.length >= 2 || lon.length > 0, vi: [cua.length >= 2 ? `bạn đang làm chủ ${cua.length} dây` : '', lon.length ? `có dây mà cộng các phần hụi một kỳ từ 100 triệu trở lên` : ''].filter(Boolean).join(' và ') };
+}
+
+/* ---------- Trang ---------- */
+let Xem = { tab: 'nay', day: null, muc: 'ky', nguoi: null, ky: 0 };
+const dau = (t, p, lui) => `<header class="dau"><div class="trong hang">${lui ? `<button data-a="lui" aria-label="Quay lại">${hinh('lui')}</button>` : ''}<div><h1>${t}</h1><p>${p}</p></div></div></header>`;
+
+function trangNay() {
+  const v = viecCan(), nay = homNay(), chu = So.day.filter(laChu), vien = So.day.filter(d => !laChu(d));
+  const thu_ = H.tong(chu, d => H.tong(d.ky, k => H.thieuKy(d, k))), giao_ = H.tong(chu, d => H.tong(d.ky, k => H.conGiao(d, k)));
+  const giu = H.tong(chu, d => H.tienMat(d)), toiThieu = H.tong(So.day, d => H.tong(d.ky, k => H.tong(d.chan.filter(c => cuaToi(d, c.so, k.so)), c => H.thieu(d, k, c.so))));
+  const st = daySapToi();
+  return dau('Sổ hụi', `${thu(nay)} ${ng(nay)}, tức ${am(nay)}`) + (So.mau ? `<div class="mau"><span>Đây là sổ mẫu. Tên và số tiền đều đặt ra.</span><button data-a="batdau">Dùng sổ của tôi</button></div>` : '') + (luuDuoc ? '' : '<div class="mau"><b>Máy đang không cho cất sổ, đóng trang là mất. Nhớ lưu ra file.</b></div>') +
+  `<div class="ro"><section>${!So.day.length ? `<h2>Sổ chưa có dây hụi nào</h2><p style="margin-bottom:12px">Ghi dây đầu tiên: tiền một phần, mấy chân, bao lâu khui một lần, ai chơi.</p><button class="nut chinh" data-a="taoday">${hinh('cong')} Ghi dây hụi mới</button>` :
+  `<h2>${v.length ? `${v.length} việc cần làm` : 'Hôm nay không có việc gì gấp'}</h2><div class="viec-ds">${v.map(x => `<div class="viec ${x.loai}"><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><button class="nut" ${x.a}>${x.nut}</button></div>`).join('')}</div>`}</section>
+  ${So.day.length ? `<section><h2>Tiền nong</h2><div class="bon">
+  ${chu.length ? `<div><span>Người ta còn thiếu</span><b class="so ${thu_ ? 'dodo' : ''}">${tien(thu_)}</b></div><div><span>Còn phải giao cho người hốt</span><b class="so ${giao_ ? 'dodo' : ''}">${tien(giao_)}</b></div>
+  <div><span>${giu < 0 ? 'Chủ hụi đang ứng ra' : 'Tiền hụi đang giữ'}</span><b class="so">${tien(Math.abs(giu))}</b></div>` : ''}
+  <div><span>Phần tôi còn phải đóng</span><b class="so ${toiThieu ? 'dodo' : ''}">${tien(toiThieu)}</b></div></div></section>` : ''}
+  ${st.length ? `<section><h2>Ngày khui sắp tới</h2><ul class="ds">${st.slice(0, 6).map(x => `<li><button class="ca" data-a="moday" data-d="${x.d.id}"><span class="giua"><b>${esc(x.d.ten)}</b><br><span class="nho">Kỳ ${x.k}/${H.soChan(x.d)}, ${ng(x.ngay)} (${am(x.ngay)})</span></span><span class="nhan ${x.ngay <= nay ? 'd' : ''}">${cachNgay(x.ngay)}</span></button></li>`).join('')}</ul></section>` : ''}</div>`;
+}
+
+function trangDays() {
+  const cd = So.day.filter(conChay), xong = So.day.filter(d => !conChay(d));
+  const the = d => { const n = H.soChan(d), K = H.daKhui(d), no = H.tong(d.ky, k => H.tong(d.chan, c => thieuT(d, k, c.so)));
+    return `<li><button class="ca" data-a="moday" data-d="${d.id}"><span class="giua"><b>${esc(d.ten)}</b><br><span class="nho">${tien(d.P)} một phần, ${n} chân. Chủ hụi: ${esc(tenN(d.chu))}</span><span class="thanh" style="margin:7px 0 5px"><i style="width:${K / n * 100}%"></i></span><span class="nho">${d.ngung ? 'Đã ngưng' : man(d) ? 'Mãn hụi' : `Đã khui ${K} trên ${n} kỳ`}</span>${no ? ` <span class="nhan d">Thiếu ${gon(no)}</span>` : ''}</span>${hinh('toi', 22)}</button></li>`; };
+  return dau('Dây hụi', `${cd.length} dây đang chạy`) + `<div class="ro"><section><button class="nut chinh" data-a="taoday">${hinh('cong')} Ghi dây hụi mới</button></section>
+  ${cd.length ? `<section><ul class="ds">${cd.map(the).join('')}</ul></section>` : ''}${xong.length ? `<section><h2>Đã mãn hoặc đã ngưng</h2><ul class="ds">${xong.map(the).join('')}</ul></section>` : ''}</div>`;
+}
+
+function veVong(d, kx) {
+  const n = H.soChan(d), K = H.daKhui(d), k = d.ky[kx - 1], moi = kx > K;
+  const s = moi ? n - K : n - kx, c = moi ? K : kx - 1;
+  const giua = moi ? (d.loai === 'keu' ? 'chưa biết ai hốt' : 'chờ khui') : esc(tenRut(ten(d, k.chan, k.so), 17)) + ' hốt';
+  const so = moi ? gon(d.P) + ' một phần' : tien(H.tienHot(d, k.so, k.T));
+  if (n > 32) return `<div class="ro" style="padding-block:18px;text-align:center"><h2>Kỳ ${kx} trên ${n}</h2><p>${giua}</p><p class="so" style="font-size:26px;font-weight:800">${so}</p><div class="thanh" style="margin:10px 0"><i style="width:${kx / n * 100}%"></i></div><p><b class="xanh">${s} chân còn sống</b>, <b>${c} chân đã chết</b></p></div>`;
+  const R = 154, r = Math.min(25, Math.PI * R / n * .84);
+  let g = '';
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n, x = 190 + R * Math.cos(a), y = 190 + R * Math.sin(a), so = i + 1, h = H.kyHot(d, so);
+    const hot = !moi && h === kx, chet = h && h < kx, thieu_ = !moi && thieuT(d, k, so) > 0, toi = cuaToi(d, so);
+    g += `<g data-a="chan" data-so="${so}" role="button" tabindex="0" aria-label="${esc(ten(d, so))}: ${hot ? 'hốt kỳ này' : chet ? 'đã chết' : 'còn sống'}${thieu_ ? ', chưa đóng đủ' : ''}">
+    <circle cx="${x}" cy="${y}" r="${hot ? r * 1.15 : r}" fill="${hot ? 'var(--vang)' : chet ? 'var(--chet)' : 'var(--songnen)'}" ${toi ? 'stroke="var(--muc)" stroke-width="4"' : ''}/>
+    <text x="${x}" y="${y}" font-size="${r * .86}" font-weight="800" style="fill:${hot ? '#231a00' : '#fff'}">${so}</text>
+    ${thieu_ ? `<circle cx="${x + r * .75}" cy="${y - r * .75}" r="${r * .46}" fill="var(--do)" stroke="var(--bg)" stroke-width="2"/><text x="${x + r * .75}" y="${y - r * .73}" font-size="${r * .7}" font-weight="800" style="fill:#fff">!</text>` : ''}</g>`;
+  }
+  return `<svg class="vong" viewBox="0 0 380 380" role="group" aria-label="Vòng hụi">${g}<text x="190" y="118" font-size="20" font-weight="700" style="fill:var(--mo)">Kỳ ${kx} trên ${n}</text><text x="190" y="149" font-size="20" font-weight="700">${giua}</text><text x="190" y="184" font-size="${so.length > 13 ? 26 : 30}" font-weight="800">${so}</text>
+  <text x="190" y="224" font-size="18" font-weight="700" style="fill:var(--song)">${s} chân còn sống</text><text x="190" y="248" font-size="18" font-weight="700" style="fill:var(--mo)">${c} chân đã chết</text></svg>`;
+}
+const tenRut = (t, n) => t.length > n ? t.slice(0, n - 1).trim() + '…' : t;
+
+function trangDay() {
+  const d = So.day.find(x => x.id === Xem.day);
+  if (!d) { Xem.day = null; return trangDays(); }
+  const muc = [['ky', 'Kỳ này'], ['bang', 'Cả dây'], ['loi', 'Lời lỗ'], ['giay', 'Giấy tờ']];
+  return dau(esc(d.ten), `${tien(d.P)} một phần, ${H.soChan(d)} chân. ${laChu(d) ? 'Tôi làm chủ hụi' : 'Chủ hụi: ' + esc(tenN(d.chu))}`, true) +
+    `<nav class="tabs" role="tablist">${muc.map(([k, t]) => `<button role="tab" aria-selected="${Xem.muc === k}" data-a="muc" data-m="${k}">${t}</button>`).join('')}</nav>` + { ky: mucKy, bang: mucBang, loi: mucLoi, giay: mucGiay }[Xem.muc](d);
+}
+
+function mucKy(d) {
+  const n = H.soChan(d), K = H.daKhui(d);
+  let kx = Xem.ky; if (!kx || kx > Math.min(n, K + 1)) kx = Xem.ky = kyHienTai(d);
+  const k = d.ky[kx - 1], ngay = k ? k.ngay : H.ngayKy(d, kx), max = conChay(d) ? K + 1 : K;
+  const chon = `<div class="kychon"><button data-a="doiky" data-v="-1" ${kx <= 1 ? 'disabled' : ''} aria-label="Kỳ trước">${hinh('lui')}</button><div><b>Kỳ ${kx} trên ${n}</b><br><span class="nho">${thu(ngay)} ${ng(ngay)}<br>${am(ngay)}</span></div><button data-a="doiky" data-v="1" ${kx >= max ? 'disabled' : ''} aria-label="Kỳ sau">${hinh('toi')}</button></div>`;
+  const hoi = `<button class="nut" data-a="hoiso" data-d="${d.id}">${hinh('hoi')} Hỏi sổ</button>`;
+  let than;
+  if (!k) {
+    const chuaTen = laChu(d) ? d.chan.filter(c => !H.chuChan(d, c.so)).length : 0;
+    than = (d.ngung ? `<div class="viec gap"><h3>Dây này đã ngưng từ ${ng(d.ngung.ngay)}</h3><button class="nut" data-a="ngung" data-d="${d.id}">Xem ai đưa ai bao nhiêu</button></div>` :
+      `<ol class="buoc"><li class="dang">1. Khui</li><li>2. Thu tiền</li><li>3. Giao tiền</li></ol>
+      <div class="doc">${chuaTen ? `<div class="viec gap"><h3>Còn ${chuaTen} chân chưa có tên người chơi</h3><button class="nut" data-a="ghiten" data-d="${d.id}">Ghi tên</button></div>` : ''}
+      <button class="nut chinh" data-a="khui" data-d="${d.id}" ${chuaTen ? 'disabled' : ''}>${laChu(d) ? 'Khui hụi kỳ' : 'Ghi ai hốt kỳ'} ${kx}</button>${d.loai !== 'khong' && kx < n && !(d.dauThao && kx === 1) ? `<button class="nut" data-a="tinhthu" data-d="${d.id}">Tính thử nếu hốt kỳ này</button>` : ''}${hoi}</div>`);
+  } else {
+    const t = H.thieuKy(d, k), con = H.conGiao(d, k), b = H.canSo(d, k);
+    const ds = d.chan.map(c => ({ so: c.so, p: H.phaiDong(d, k, c.so), t: H.thieu(d, k, c.so) })).filter(x => x.so !== k.chan).sort((a, b) => (b.t > 0) - (a.t > 0) || a.so - b.so);
+    const xemDs = laChu(d) ? ds : ds.filter(x => cuaToi(d, x.so, k.so));
+    const hot = `<div class="kq" style="background:var(--vangnhat)"><p>${esc(ten(d, k.chan, k.so))} hốt kỳ ${k.so}${k.T ? `, kêu <b class="so">${tien(k.T)}</b>` : ''}</p><button class="hoi lon" data-a="visao" data-loai="hot" data-d="${d.id}" data-k="${k.so}"><span class="so" style="font-size:28px">${tien(H.phaiGiao(d, k))}</span></button><p class="nho">${k.co ? `Đã trừ tiền cò ${tien(k.co)}. ` : ''}Bấm vào số tiền để xem vì sao ra số này.</p></div>`;
+    const dongMuc = `<p style="margin:12px 0">Kỳ này ${H.soChan(d) - k.so ? `hụi sống đóng <b class="so">${tien(d.P - k.T)}</b>` : ''}${H.soChan(d) - k.so && k.so > 1 ? ', ' : ''}${k.so > 1 ? `hụi chết đóng <b class="so">${tien(d.P)}</b>` : ''}.</p>`;
+    than = (laChu(d) ? `<ol class="buoc"><li class="xong">1. Đã khui</li><li class="${t ? 'dang' : 'xong'}">2. ${t ? 'Thu tiền' : 'Đã thu đủ'}</li><li class="${con ? (t ? '' : 'dang') : 'xong'}">3. ${con ? 'Giao tiền' : 'Đã giao'}</li></ol>` : '') + hot + dongMuc +
+      `<div class="cap" style="margin-bottom:8px">${conGiaoT(d, k) > 0 ? `<button class="nut chinh" data-a="giao" data-d="${d.id}" data-k="${k.so}">${laChu(d) ? 'Giao tiền' : 'Đã nhận tiền'}</button>` : ''}<button class="nut" data-a="baoky" data-d="${d.id}" data-k="${k.so}">Báo cho cả dây</button>${hoi}${kx === K && conChay(d) ? `<button class="nut" data-a="doiky" data-v="1">Qua kỳ ${K + 1}</button>` : ''}</div>
+      <section><h2>${laChu(d) ? (t ? `Còn ${ds.filter(x => x.t > 0).length} chân chưa đóng đủ, ${tien(t)}` : 'Mọi người đã đóng đủ') : 'Phần của tôi'}</h2><ul class="ds">${xemDs.map(x => {
+        const chet = x.p === d.P && H.kyHot(d, x.so) && H.kyHot(d, x.so) < k.so, da = x.p - x.t;
+        return `<li><button class="ca" data-a="o" data-d="${d.id}" data-k="${k.so}" data-so="${x.so}"><span class="huy ${x.t ? 'no' : chet ? 'chet' : ''}">${x.t ? '!' : hinh('xong', 24)}</span><span class="giua"><b>${esc(ten(d, x.so, k.so))}</b><br><span class="nho">${chet ? 'Hụi chết' : 'Hụi sống'}${da && x.t ? `, đã đưa ${tien(da)}` : ''}</span>${x.t ? `<br><b class="so dodo">Thiếu ${tien(x.t)}</b>` : ''}</span>${x.t ? '' : `<b class="so">${tien(x.p)}</b>`}</button>${x.t ? `<button class="nut gon" data-a="dong" data-d="${d.id}" data-k="${k.so}" data-so="${x.so}">Đóng</button>` : ''}</li>`; }).join('') || '<li>Kỳ này tôi hốt nên không phải đóng.</li>'}</ul>
+      ${laChu(d) && t ? `<div class="cap"><button class="nut" data-a="nhac" data-d="${d.id}" data-k="${k.so}">Nhắc người chưa đóng</button><button class="nut" data-a="thuhet" data-d="${d.id}" data-k="${k.so}">Mọi người đóng đủ rồi</button></div>` : ''}</section>
+      ${laChu(d) ? `<section><h2>Cân sổ kỳ ${k.so}</h2><div class="can"><div><dl><dt>Đã thu của mọi người</dt><dd class="so">${tien(b.thu)}</dd><dt>Còn thiếu (chủ hụi ứng thay)</dt><dd class="so">${tien(b.thieu)}</dd><dt>Cộng tiền vào</dt><dd class="so">${tien(b.vao)}</dd></dl></div><div><dl><dt>Đã giao người hốt</dt><dd class="so">${tien(b.giao)}</dd><dt>Còn phải giao</dt><dd class="so">${tien(b.con)}</dd><dt>Tiền cò chủ hụi</dt><dd class="so">${tien(b.co)}</dd><dt>Cộng tiền ra</dt><dd class="so">${tien(b.ra)}</dd></dl></div></div><p class="khop">${b.khop ? 'Tiền vào bằng tiền ra, khớp từng đồng' : 'Sổ đang lệch ' + tien(b.vao - b.ra)}</p></section>` : ''}
+      <section><h2>Mã đối chiếu kỳ ${k.so}: <span class="so muc">${H.ma(d, k.so)}</span></h2><p>Người trong dây so mã với nhau. Hai người được báo khác nhau về người hốt hay tiền kêu, dù ở kỳ trước, thì hai mã sẽ khác nhau.</p></section>`;
+  }
+  return `<div class="giay">${veVong(d, kx)}</div><div class="ro"><section>${chon}${than}</section></div>`;
+}
+const kyHienTai = d => { const K = H.daKhui(d); if (!K) return 1; const k = d.ky[K - 1]; const con = d.chan.some(c => thieuT(d, k, c.so) > 0) || conGiaoT(d, k) > 0; return con || !conChay(d) ? K : H.ngayKy(d, K + 1) <= homNay() ? K + 1 : K; };
+
+function mucBang(d) {
+  const n = H.soChan(d), K = H.daKhui(d);
+  const cot = Array.from({ length: n }, (_, i) => i + 1);
+  const dau_ = cot.map(i => { const k = d.ky[i - 1]; return `<th scope="col">Kỳ ${i}<br><span style="font-weight:400">${ngNgan(k ? k.ngay : H.ngayKy(d, i))}</span></th>`; }).join('');
+  const hang = d.chan.map(c => `<tr><th class="ten" scope="row">${c.so}. ${esc(ten(d, c.so))}</th>${cot.map(i => {
+    const k = d.ky[i - 1]; if (!k) return `<td></td>`;
+    if (k.chan === c.so) return `<td class="h"><button data-a="visao" data-loai="hot" data-d="${d.id}" data-k="${i}">HỐT<br>${gon(H.phaiGiao(d, k))}</button></td>`;
+    const t = thieuT(d, k, c.so), p = H.phaiDong(d, k, c.so), chet = H.kyHot(d, c.so) && H.kyHot(d, c.so) < i;
+    return `<td class="${t ? 't' : chet ? 'c' : 'x'}"><button data-a="o" data-d="${d.id}" data-k="${i}" data-so="${c.so}" aria-label="${esc(ten(d, c.so, i))} kỳ ${i}: ${t ? 'thiếu ' + tien(t) : 'đóng ' + tien(p)}">${t ? 'thiếu<br>' + gon(t) : gon(p)}</button></td>`; }).join('')}</tr>`).join('');
+  const keu = `<tr><th class="ten" scope="row">Tiền kêu</th>${cot.map(i => `<td>${d.ky[i - 1] ? (d.ky[i - 1].T ? gon(d.ky[i - 1].T) : '0') : ''}</td>`).join('')}</tr>`;
+  return `<div class="ro"><section><h2>Cả dây trên một tấm bảng</h2><p style="margin-bottom:10px">Mỗi hàng là một chân, mỗi cột là một kỳ. Vuốt ngang để xem hết. Bấm vào ô để xem rõ.</p>
+  <p style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px"><span class="nhan h">Hốt</span><span class="nhan s">Hụi sống đóng</span><span class="nhan">Hụi chết đóng</span>${d.chan.some(c => d.ky.some(k => thieuT(d, k, c.so) > 0)) ? '<span class="nhan d">Còn thiếu</span>' : ''}</p>
+  <div class="cuon"><table class="bang"><thead><tr><th class="ten" scope="col">Chân</th>${dau_}</tr></thead><tbody>${hang}${keu}</tbody></table></div>${!K ? '<p style="margin-top:10px">Chưa khui kỳ nào nên bảng còn trống.</p>' : ''}
+  <p class="nho" style="margin-top:10px">tr là triệu, k là ngàn. Số ghi gọn cho vừa ô, bấm vào là thấy đủ từng đồng.${laChu(d) ? '' : ' Bạn là hụi viên nên sổ chỉ theo dõi thiếu đủ phần của bạn.'}</p></section></div>`;
+}
+
+function mucLoi(d) {
+  const a = d.chan.map(c => ({ so: c.so, ...H.loiLo(d, c.so) })), M = Math.max(1, ...a.map(x => Math.abs(x.loi))), co = H.tongCo(d);
+  const toi = a.filter(x => cuaToi(d, x.so)), tt = H.tong(toi, x => x.loi) + (laChu(d) ? co : 0);
+  return `<div class="ro"><section>${toi.length || laChu(d) ? `<div class="kq"><p>Phần của tôi trong dây này${toi.length > 0 && toi.every(x => x.xong) && man(d) ? '' : ', tính tới giờ'}</p><p class="lon so ${tt < 0 ? 'dodo' : 'xanh'}">${loLo(tt)}</p>${laChu(d) && co ? `<p class="nho">Trong đó tiền cò là ${tien(co)}.</p>` : ''}</div>` : ''}</section>
+  <section><h2>Ai lời, ai lỗ</h2><p style="margin-bottom:6px">Người đã hốt thì con số này là chắc chắn cho tới mãn hụi. Người còn sống thì tính tới kỳ ${H.daKhui(d)}, sau này còn đổi.</p>
+  <ul class="ds">${a.map(x => `<li><button class="ca" data-a="chan" data-d="${d.id}" data-so="${x.so}"><span class="huy ${x.xong ? 'chet' : ''}">${x.so}</span><span class="giua"><b>${esc(ten(d, x.so))}</b><br><span class="nho">${x.xong ? `Đã hốt kỳ ${x.ky}` : 'Còn sống'}</span><span class="loi" aria-hidden="true">${x.loi ? `<i class="${x.loi < 0 ? 'l' : 'r'}" style="width:${Math.abs(x.loi) / M * 100}%"></i>` : ''}</span></span><b class="so phai ${x.loi < 0 ? 'dodo' : 'xanh'}">${x.loi ? loLo(x.loi) : 'Huề'}</b></button></li>`).join('')}</ul></section></div>`;
+}
+
+/* ---------- Đủ giấy theo luật chưa ---------- */
+function xetLuat(d) {
+  const ra = [], ids = [...new Set([d.chu, ...d.chan.map(c => H.chuChan(d, c.so)).filter(Boolean)])];
+  if (!laChu(d)) return [
+    { ok: null, t: 'Hỏi chủ hụi giấy thỏa thuận có chữ ký', g: 'Luật buộc dây hụi phải có thỏa thuận bằng giấy.', dieu: 'Điều 7' },
+    { ok: null, t: 'Xin xem và chụp lại sổ hụi', g: 'Hụi viên có quyền xem, sao chụp sổ của dây.', dieu: 'Điều 12, 18' },
+    { ok: null, t: 'Xin giấy biên nhận mỗi lần đóng, mỗi lần hốt', g: 'Không có giấy thì sau này khó đòi.', dieu: 'Điều 13' },
+    { ok: null, t: 'Hỏi đủ tên người chơi và mấy dây chủ hụi đang làm', g: 'Để tránh chân mang tên người không có thật.', dieu: 'Điều 18' }];
+  const thieuTin = ids.filter(i => { const p = nguoi(i); return !p.cccd || !p.sinh || !p.o; });
+  ra.push(thieuTin.length ? { ok: false, t: `Còn ${thieuTin.length} người thiếu số căn cước, ngày sinh hoặc chỗ ở`, g: 'Giấy thỏa thuận và sổ hụi phải ghi đủ mấy điều này của chủ hụi và từng người chơi.', dieu: 'Điều 8, 12', a: `data-a="thieutin" data-d="${d.id}"`, nut: 'Xem ai thiếu' }
+    : { ok: true, t: 'Đã ghi đủ căn cước, ngày sinh, chỗ ở của mọi người', g: '', dieu: 'Điều 8, 12' });
+  let lan = 0, ky = 0; d.ky.forEach(k => [...Object.values(k.gop).flat(), ...k.giao].forEach(x => { if (!x.huy) { lan++; if (x.ky) ky++; } }));
+  ra.push({ ok: !lan ? null : ky === lan, t: lan ? `${ky} trên ${lan} lần đóng và giao có chữ ký` : 'Mỗi lần đóng, mỗi lần hốt cần ký tên', g: 'Sổ hụi phải có chữ ký hoặc điểm chỉ khi đóng và khi hốt. Nên in sổ ra cho ký thêm trên giấy.', dieu: 'Điều 12' });
+  const x = baoXa();
+  if (conChay(d)) ra.push(x.can ? { ok: false, t: 'Phải báo xã bằng giấy', g: `Vì ${x.vi}. Không báo có thể bị phạt từ 5 đến 10 triệu đồng.`, dieu: 'Điều 14', a: 'data-a="giay" data-loai="xa"', nut: 'Xem giấy báo xã' } : { ok: true, t: 'Chưa phải báo xã', g: 'Chỉ phải báo khi làm chủ từ 2 dây trở lên, hoặc một kỳ cộng lại từ 100 triệu đồng.', dieu: 'Điều 14' });
+  if (d.loai !== 'khong') {
+    const cao = d.ky.filter(k => k.T && k.so < H.soChan(d) && k.T > H.keuToiDa(d, k.so));
+    ra.push(cao.length ? { ok: false, t: `Tiền kêu kỳ ${cao.map(k => k.so).join(', ')} cao hơn mức 20% một năm`, g: 'Phần lời vượt mức này không được luật công nhận. Cách quy ra năm ở đây là một cách hiểu, chưa có hướng dẫn thống nhất.', dieu: 'Điều 21' } : { ok: true, t: 'Tiền kêu chưa vượt mức 20% một năm', g: 'Tính theo tiền còn phải đóng và số kỳ còn lại. Đây là một cách hiểu, chưa có hướng dẫn thống nhất.', dieu: 'Điều 21' });
+  }
+  return ra;
+}
+function mucGiay(d) {
+  const l = xetLuat(d), con = l.filter(x => x.ok === false).length;
+  const nut = (t, p, a) => `<li><button class="ca" ${a}><span class="giua"><b>${t}</b><br><span class="nho">${p}</span></span>${hinh('toi', 22)}</button></li>`;
+  return `<div class="ro"><section><h2>${laChu(d) ? (con ? `Theo luật, dây này còn ${con} chỗ cần làm` : 'Dây này chưa thấy chỗ nào trái luật') : 'Hụi viên nên làm 4 việc này'}</h2><ul class="ds">${l.map(x => `<li style="align-items:flex-start"><span class="huy ${x.ok === false ? 'no' : x.ok ? '' : 'chet'}">${x.ok === false ? '!' : x.ok ? hinh('xong', 24) : hinh('giay', 24)}</span><div class="giua"><b>${x.t}</b><p class="nho">${x.g} ${x.dieu} Nghị định 19/2019.</p>${x.nut ? `<button class="nut gon" style="margin-top:8px" ${x.a}>${x.nut}</button>` : ''}</div></li>`).join('')}</ul></section>
+  <section><h2>Giấy để in và ký</h2><ul class="ds">${laChu(d) ? nut('Giấy thỏa thuận dây hụi', 'Ghi sẵn người chơi, tiền, ngày khui, luật của dây', `data-a="giay" data-loai="thoa" data-d="${d.id}"`) + nut('Giấy báo xã', 'Ghi sẵn các dây bạn đang làm chủ', 'data-a="giay" data-loai="xa"') : ''}${nut('Sổ hụi từng kỳ', 'Ai đóng, ai hốt, bao nhiêu, có chỗ ký tên', `data-a="giay" data-loai="so" data-d="${d.id}"`)}</ul></section>
+  <section><h2>Khi có chuyện</h2><ul class="ds">${nut('Nếu ngưng dây hôm nay, ai đưa ai bao nhiêu', 'Dùng khi bể hụi hoặc cả dây muốn nghỉ', `data-a="ngung" data-d="${d.id}"`)}${conChay(d) ? nut('Đổi người giữ chân', 'Khi có người nghỉ ngang, bán chân, hoặc qua đời', `data-a="doichan" data-d="${d.id}"`) : ''}${H.daKhui(d) && !d.ngung ? nut(`Gạch bỏ kỳ ${H.daKhui(d)} để khui lại`, 'Khi ghi lộn người hốt hoặc lộn tiền kêu', `data-a="gachky" data-d="${d.id}"`) : ''}</ul></section>
+  <section><h2>Sổ này</h2><ul class="ds">${nut('Luật của dây', `${KIEU[d.loai]}. ${tenLich(d)}`, `data-a="luatday" data-d="${d.id}"`)}${nut('Nhật ký', `${d.nhatKy.length} việc đã ghi, có ngày giờ`, `data-a="nhatky" data-d="${d.id}"`)}${!H.daKhui(d) ? nut('Sửa dây này', 'Chỉ sửa được khi chưa khui kỳ nào', `data-a="suaday" data-d="${d.id}"`) : nut('Đổi tên dây', 'Tiền và số chân không đổi được sau khi đã khui', `data-a="tenday" data-d="${d.id}"`)}${nut('Xóa dây này', 'Xóa hẳn khỏi máy', `data-a="xoaday" data-d="${d.id}"`)}</ul></section></div>`;
+}
+
+/* ---------- Người chơi ---------- */
+function cuaNguoi(id) {
+  const ra = [];
+  for (const d of So.day) {
+    const chan = d.chan.filter(c => c.chu.some(o => o.id === id)); if (!chan.length && d.chu !== id) continue;
+    const giu = chan.filter(c => H.chuChan(d, c.so) === id);
+    const thieu_ = H.tong(d.ky, k => H.tong(chan.filter(c => H.chuChan(d, c.so, k.so) === id), c => thieuT(d, k, c.so)));
+    const cho = H.tong(d.ky.filter(k => H.chuChan(d, k.chan, k.so) === id), k => conGiaoT(d, k));
+    ra.push({ d, giu: giu.map(c => c.so), thieu: thieu_, cho });
+  }
+  return ra;
+}
+function trangNguois() {
+  const ds = Object.values(So.nguoi).map(p => { const a = cuaNguoi(p.id); return { p, a, t: H.tong(a, x => x.thieu), n: H.tong(a, x => x.giu.length) }; }).sort((x, y) => (y.p.id === So.toi) - (x.p.id === So.toi) || (y.t > 0) - (x.t > 0) || x.p.ten.localeCompare(y.p.ten, 'vi'));
+  const trong = ds.filter(x => !x.a.length && x.p.id !== So.toi);
+  return dau('Người chơi', `${ds.length} người trong sổ`) + `<div class="ro"><section><button class="nut chinh" data-a="themnguoi">${hinh('cong')} Thêm người</button></section><section><ul class="ds">${ds.map(x => `<li><button class="ca" data-a="monguoi" data-n="${x.p.id}"><span class="huy ${x.t ? 'no' : ''}">${esc(chuCai(x.p.ten))}</span><span class="giua"><b>${esc(x.p.ten)}${x.p.id === So.toi ? ' (tôi)' : ''}</b><br><span class="nho">${x.a.length ? `${x.n} chân trong ${x.a.length} dây` : 'Không chơi dây nào'}</span></span>${x.t ? `<span class="nhan d">Thiếu ${gon(x.t)}</span>` : hinh('toi', 22)}</button></li>`).join('')}</ul>${trong.length ? `<button class="nut" data-a="dontrong">Dọn ${trong.length} người không còn chơi dây nào</button>` : ''}</section></div>`;
+}
+function trangNguoi() {
+  const p = nguoi(Xem.nguoi); if (!p) { Xem.nguoi = null; return trangNguois(); }
+  const a = cuaNguoi(p.id), t = H.tong(a, x => x.thieu), cho = H.tong(a, x => x.cho), toi = p.id === So.toi;
+  return dau(esc(p.ten) + (toi ? ' (tôi)' : ''), p.sdt ? 'Điện thoại ' + esc(p.sdt) : 'Chưa ghi số điện thoại', true) + `<div class="ro"><section><div class="bon"><div><span>Còn thiếu tiền đóng</span><b class="so ${t ? 'dodo' : ''}">${tien(t)}</b></div><div><span>Chờ được giao tiền hốt</span><b class="so">${tien(cho)}</b></div></div></section>
+  <section><div class="cap">${!toi && p.sdt ? `<a class="nut" href="tel:${esc(p.sdt.replace(/[^\d+]/g, ''))}">Gọi</a>` : ''}${a.length ? `<button class="nut" data-a="phieunguoi" data-n="${p.id}">Phiếu tổng để gửi</button>` : ''}<button class="nut" data-a="suanguoi" data-n="${p.id}">Sửa thông tin</button></div></section>
+  ${a.map(({ d, giu, thieu: th }) => { const K = H.daKhui(d), sap = conChay(d) ? H.ngayKy(d, K + 1) : ''; return `<section><h2>${esc(d.ten)}</h2><ul class="ds">${giu.map(so => { const L = H.loiLo(d, so); return `<li><button class="ca" data-a="chan" data-d="${d.id}" data-so="${so}"><span class="huy ${L.xong ? 'chet' : ''}">${so}</span><span class="giua"><b>Chân ${so}: ${L.xong ? `đã hốt kỳ ${L.ky}` : 'còn sống'}</b><br><span class="nho">${L.xong ? (L.conKy - (K - L.ky) > 0 ? `Còn đóng ${L.conKy - (K - L.ky)} kỳ, mỗi kỳ ${tien(d.P)}` : 'Đã đóng hết các kỳ') : `Còn ${H.soChan(d) - K} kỳ chờ hốt`}</span></span><b class="so ${L.loi < 0 ? 'dodo' : 'xanh'}">${L.loi ? loLo(L.loi) : 'Huề'}</b></button></li>`; }).join('') || `<li>${d.chu === p.id ? 'Là chủ hụi, không giữ chân nào' : 'Đã sang tên chân cho người khác'}</li>`}</ul>${th ? `<p class="dodo"><b>Đang thiếu ${tien(th)} ở dây này</b></p>` : ''}${sap && giu.length ? `<p class="nho">Kỳ tới ${ng(sap)}, ${cachNgay(sap)}.</p>` : ''}</section>`; }).join('') || '<section><p>Người này không chơi dây nào.</p></section>'}</div>`;
+}
+
+/* ---------- Cẩm nang ---------- */
+const CAMNANG = [
+  ['Một kỳ làm mấy bước?', 'Ba bước, theo đúng thứ tự: khui, thu tiền, giao tiền.', ['Tới ngày, mở dây hụi, bấm <b>Khui hụi</b>. Ghi mỗi người kêu bao nhiêu, sổ tự chọn người kêu cao nhất.', 'Ai đưa tiền thì bấm <b>Đóng</b> ở tên người đó. Đưa thiếu cũng ghi được, sổ nhớ phần còn thiếu.', 'Bấm <b>Giao tiền</b> cho người hốt. Người hốt còn nợ các kỳ trước thì trừ luôn được.']],
+  ['Hụi sống, hụi chết là gì?', 'Chưa hốt là hụi sống, hốt rồi là hụi chết.', ['Hụi sống đóng ít hơn: lấy tiền một phần trừ tiền kêu của kỳ đó.', 'Hụi chết đóng đủ một phần cho tới mãn hụi.', 'Người hốt kỳ nào thì kỳ đó khỏi đóng cho chân ấy.']],
+  ['Tiền kêu, tiền cò khác nhau sao?', 'Tiền kêu là lời cho hụi sống. Tiền cò là công của chủ hụi.', ['Tiền kêu có nơi gọi là tiền thăm, tiền bỏ hụi. Ai kêu cao nhất thì được hốt.', 'Tiền cò có nơi gọi là tiền thảo, tiền đầu thảo, hoa hồng. Người hốt trả một lần khi nhận tiền.', 'Chủ hụi hốt đầu thảo thì không chịu tiền kêu và không trả tiền cò.']],
+  ['Có người không đóng thì sao?', 'Chủ hụi phải ứng thay để giao đủ cho người hốt, trừ khi cả dây đã hẹn khác.', ['Sổ ghi người đó còn thiếu chủ hụi bao nhiêu, ở kỳ nào, trễ mấy ngày.', 'Khi họ trả, mở đúng ô còn thiếu rồi bấm <b>Đóng</b>.', 'Người thiếu mà tới lượt hốt thì trừ vào tiền giao.']],
+  ['Có người nghỉ ngang thì sao?', 'Đổi người giữ chân, để dây hụi vẫn đủ người.', ['Vào <b>Giấy tờ</b>, bấm <b>Đổi người giữ chân</b>.', 'Sổ cho biết người cũ đã đóng bao nhiêu để hai bên tính với nhau.', 'Ai thiếu các kỳ trước khi đổi thì người đó vẫn mang phần thiếu.']],
+  ['Bể hụi thì tính sao?', 'Vào Giấy tờ, bấm Nếu ngưng dây hôm nay.', ['Sổ tính hai cách: trả đủ phần có lời, hoặc ai đang cầm bao nhiêu trả lại bấy nhiêu.', 'Cả hai cách cộng lại đều bằng không, không dư không thiếu đồng nào.', 'Chọn cách nào là do hai bên thỏa thuận. Không xong thì nhờ Tòa án.']],
+  ['Mã đối chiếu dùng làm gì?', 'Để người chơi tự biết chủ hụi có nói với ai cũng như nhau không.', ['Mỗi kỳ có một mã 6 số, làm ra từ tiền một phần, số chân, ngày khui đầu, chân nào hốt và kêu bao nhiêu.', 'Đổi một kỳ cũ thì mã các kỳ sau đổi theo.', 'Mã không cho biết người chơi có thật hay không. Chuyện đó phải hỏi và gặp mặt.']],
+  ['Ghi lộn thì sửa sao?', 'Gạch bỏ rồi ghi lại. Sổ giữ dấu trong nhật ký.', ['Lộn một lần đóng hay giao tiền: mở ô đó, bấm <b>Gạch bỏ</b>.', 'Lộn người hốt hay tiền kêu: vào <b>Giấy tờ</b>, bấm <b>Gạch bỏ kỳ</b>. Chỉ gạch được kỳ mới khui sau cùng.']],
+  ['Trong sổ còn gì nữa?', 'Bốn chỗ hay dùng, mở dây hụi là thấy.', ['<b>Hỏi sổ</b>: bấm vào câu hỏi như ai chưa đóng, tới giờ tôi lời hay lỗ. Sổ trả lời, có nút đọc cho nghe.', '<b>Tính thử nếu hốt kỳ này</b>: hiện ở kỳ chưa khui. Ghi thử tiền kêu để biết cầm về bao nhiêu, rốt cuộc lời hay lỗ.', '<b>Báo cho cả dây</b> và <b>Phiếu</b>: ra hình hoặc chữ để gửi Zalo.', '<b>Cả dây</b>: một tấm bảng, thấy hết mọi chân, mọi kỳ.']],
+  ['Tôi chỉ là hụi viên, dùng được không?', 'Được. Khi ghi dây, chọn chủ hụi là Người khác.', ['Mỗi kỳ ghi ai hốt, kêu bao nhiêu. Sổ tính ra tôi phải đóng bao nhiêu.', 'Sổ chỉ theo dõi thiếu đủ phần của tôi, không theo dõi người khác.']]
+];
+const NGUON = [['Nghị định 19/2019/NĐ-CP về họ, hụi, biêu, phường', 'https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-19-2019-ND-CP-quy-dinh-ve-ho-hui-bieu-phuong-386324.aspx'], ['Mức phạt về hụi theo Nghị định 282/2025/NĐ-CP', 'https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/phat-hanh-chinh-len-den-20-trieu-dong-neu-vi-pham-ve-choi-hui-175725-198791.html'], ['Bản án 53/2024/DS-ST, số dùng để thử cách tính', 'https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hui-so-532024dsst-368295']];
+const coSoHu = () => { try { return localStorage.getItem(KHO + '_hu') || ''; } catch { return ''; } };
+function trangGiup() {
+  return dau('Giúp đỡ', 'Cách dùng sổ, luật về hụi, cất giữ sổ') + `<div class="ro"><section><h2>Hay hỏi</h2>${CAMNANG.map(([h, t, l]) => `<details><summary>${h}</summary><div><p><b>${t}</b></p>${l.map(x => `<p>${x}</p>`).join('')}</div></details>`).join('')}</section>
+  <section><h2>Luật nói gì về hụi</h2>
+  <details><summary>Chủ hụi phải làm gì</summary><div><p>Lập giấy thỏa thuận, lập và giữ sổ hụi, đưa giấy biên nhận khi có người đòi.</p><p>Cho hụi viên xem và chụp sổ.</p><p>Giao đủ tiền cho người hốt, ứng thay người chưa đóng nếu không hẹn khác.</p><p>Báo xã bằng giấy khi làm chủ từ 2 dây trở lên, hoặc khi một kỳ cộng lại từ 100 triệu đồng.</p></div></details>
+  <details><summary>Lời hụi tối đa bao nhiêu</summary><div><p>Không quá 20% một năm, tính trên tiền còn phải đóng trong thời gian còn lại của dây. Phần vượt không được công nhận.</p></div></details>
+  <details><summary>Bị phạt bao nhiêu</summary><div><p>Không lập giấy thỏa thuận, không lập sổ, không đưa biên nhận, không cho xem sổ: 2 đến 5 triệu đồng.</p><p>Phải báo xã mà không báo: 5 đến 10 triệu đồng.</p><p>Lợi dụng hụi để cho vay nặng lãi hoặc huy động vốn trái luật: 10 đến 20 triệu đồng.</p><p>Áp dụng từ 15/12/2025.</p></div></details>
+  <details><summary>Lấy ở đâu ra</summary><div>${NGUON.map(([t, u]) => `<p><a href="${u}" target="_blank" rel="noopener">${t}</a></p>`).join('')}<p>Tra ngày 31/12/2026. Đây là lời tóm tắt, chưa có luật sư xem lại.</p></div></details></section>
+  <section><h2>Cất giữ sổ</h2><p style="margin-bottom:12px">${luuDuoc ? 'Sổ đang nằm trong máy này. Mất máy hay xóa trình duyệt là mất sổ, nên lâu lâu lưu một bản ra ngoài.' : '<b class="dodo">Máy này đang không cho cất sổ. Đóng trang là mất, hãy lưu ra file.</b>'}</p><div class="doc"><button class="nut chinh" data-a="luufile">Lưu sổ ra file</button><button class="nut" data-a="mofile">Mở sổ đã lưu</button>${coSoHu() ? '<div class="viec gap"><h3>Có một sổ cũ máy đọc không được</h3><p>Sổ đó vẫn còn nguyên trong máy. Chép ra gửi người làm sổ xem giúp.</p><button class="nut" data-a="chephu">Chép sổ cũ</button></div>' : ''}</div></section>
+  <section><h2>Sổ này của ai</h2><div class="doc"><button class="nut" data-a="suanguoi" data-n="${So.toi}">Sửa tên và thông tin của tôi</button>${So.mau ? '<button class="nut" data-a="batdau">Bỏ sổ mẫu, dùng sổ của tôi</button>' : '<button class="nut xoa" data-a="xoahet">Xóa hết sổ trong máy</button>'}</div></section></div>`;
+}
+
+function ve(len) {
+  const t = Xem.day ? trangDay() : Xem.nguoi ? trangNguoi() : { nay: trangNay, day: trangDays, nguoi: trangNguois, giup: trangGiup }[Xem.tab]();
+  const muc = [['nay', 'nha', 'Hôm nay'], ['day', 'vong', 'Dây hụi'], ['nguoi', 'nguoi', 'Người chơi'], ['giup', 'giup', 'Giúp đỡ']], cu = Xem.day ? 'day' : Xem.nguoi ? 'nguoi' : Xem.tab;
+  const cx = $('.cuon')?.scrollLeft, cy = $('.cuon')?.scrollTop;
+  $('#app').innerHTML = t;
+  $('#day').innerHTML = `<div>${muc.map(([k, h, n]) => `<button data-a="tab" data-t="${k}" ${cu === k ? 'aria-current="page"' : ''}>${hinh(h)}${n}</button>`).join('')}</div>`;
+  if (len) scrollTo(0, 0);
+  const c = $('.cuon'); if (c) { if (cx !== undefined && !len) { c.scrollLeft = cx; c.scrollTop = cy; } else { const d = So.day.find(x => x.id === Xem.day); c.scrollLeft = Math.max(0, (H.daKhui(d) - 3) * 58); } }
+}
+const tenHash = () => '#' + (Xem.day ? 'day-' + Xem.day : Xem.nguoi ? 'nguoi-' + Xem.nguoi : { nay: 'hom-nay', day: 'day-hui', nguoi: 'nguoi-choi', giup: 'giup-do' }[Xem.tab]);
+function di(x) {
+  Object.assign(Xem, { day: null, nguoi: null }, x);
+  try { if (location.hash !== tenHash()) location.hash = tenHash(); } catch { }
+  ve(true);
+}
+/* nút quay lại của điện thoại: đóng tấm đang mở, về trang trước */
+addEventListener('hashchange', () => { if (location.hash === tenHash()) return; dongHet(); theoHash(); ve(true); });
+function theoHash() {
+  const h = decodeURIComponent(location.hash.slice(1)); let m;
+  Xem.day = Xem.nguoi = null;
+  if ((m = { 'hom-nay': 'nay', 'day-hui': 'day', 'nguoi-choi': 'nguoi', 'giup-do': 'giup' }[h])) Xem.tab = m;
+  else if (h.startsWith('day-') && So.day.some(d => d.id === h.slice(4))) { Xem.day = h.slice(4); Xem.tab = 'day'; Xem.ky = 0; }
+  else if (h.startsWith('nguoi-') && nguoi(h.slice(6))) { Xem.nguoi = h.slice(6); Xem.tab = 'nguoi'; }
+}
+let hen;
+function bao(t) { const b = $('#toast'); b.textContent = t; b.hidden = false; clearTimeout(hen); hen = setTimeout(() => b.hidden = true, 3200); (dlg.open ? dlg : document.body).append(b); }
+
+/* ---------- Tấm trượt ---------- */
+const dlg = $('#tam');
+let P = null, choChong = [];
+function mo(loai, f = {}, chong) {
+  if (chong && P) choChong.push(P); else if (!chong) choChong = [];
+  P = { loai, f }; if (TAM[loai].dau) TAM[loai].dau(P); veTam();
+  if (!dlg.open) dlg.showModal();
+}
+function veTam() {
+  const T = TAM[P.loai], y = $('.dth', dlg)?.scrollTop || 0, giu = P.daVe; P.daVe = true;
+  $('#tamdau').textContent = typeof T.ten === 'function' ? T.ten(P) : T.ten;
+  $('#tamthan').innerHTML = T.than(P); $('#tamchan').innerHTML = T.chan ? T.chan(P) : '';
+  $('.dth', dlg).scrollTop = giu ? y : 0;
+  veKq(); if (T.sau) T.sau(P);
+}
+function veKq() { const T = TAM[P.loai]; if (T.kq) { const k = $('#kq'); if (k) k.innerHTML = T.kq(P); const n = $('#chot'); if (n && T.duoc) n.disabled = !T.duoc(P); } }
+function dongTam() { noi(''); if (choChong.length) { P = choChong.pop(); P.daVe = false; veTam(); return; } P = null; dlg.close(); $('#tamthan').innerHTML = $('#tamchan').innerHTML = ''; }
+function dongHet() { choChong = []; if (P) dongTam(); }
+dlg.addEventListener('cancel', e => { e.preventDefault(); dongTam(); });
+const oTien = (k, t, g, moi) => `<label class="o">${t}${g ? `<small>${g}</small>` : ''}<input class="tien" id="o-${k}" data-f="${k}" data-tien inputmode="numeric" autocomplete="off" value="${P.f[k] ? so3(P.f[k]) : ''}" placeholder="0">${moi ? `<span class="chip">${moi.map(x => `<button type="button" data-a="dat" data-f="${k}" data-v="${x}">${gon(x)}</button>`).join('')}</span>` : ''}</label>`;
+const oChu = (k, t, g, loai, them) => `<label class="o">${t}${g ? `<small>${g}</small>` : ''}<input id="o-${k}" data-f="${k}" type="${loai || 'text'}" autocomplete="off" value="${esc(P.f[k] ?? '')}" ${them || ''}></label>`;
+const chon = (k, ds, veLai) => `<div class="chip" role="group">${ds.map(([v, t]) => `<button type="button" data-a="chon" data-f="${k}" data-v="${v}" ${veLai ? 'data-ve' : ''} aria-pressed="${String(P.f[k]) === String(v)}">${t}</button>`).join('')}</div>`;
+const nutChinh = (t, a = 'chot', tat) => `<button class="nut chinh" id="chot" data-a="${a}" ${tat ? 'disabled' : ''}>${t}</button>`;
+const dayP = () => So.day.find(d => d.id === P.f.d), kyP = () => dayP().ky[P.f.k - 1];
+const ctiet = (ds, cong) => `<dl class="ct">${ds.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${cong ? `<div class="cong"><dt>${cong[0]}</dt><dd>${cong[1]}</dd></div>` : ''}</dl>`;
+
+/* chữ ký: chỉ cất nét, rất nhẹ */
+const veNet = (ky, cl = 'chuky') => ky ? `<svg class="${cl}" viewBox="0 0 200 100" role="img" aria-label="Chữ ký">${ky.map(n => { let s = ''; for (let i = 0; i < n.length; i += 2) s += `${i ? 'L' : 'M'}${+n[i]} ${+n[i + 1]}`; return `<path d="${s}" fill="none" stroke="#12308a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('')}</svg>` : '';
+function ganKy(p) {
+  const c = $('canvas.ky', dlg); if (!c) return;
+  const r = c.getBoundingClientRect(), tl = Math.min(devicePixelRatio || 1, 2); c.width = r.width * tl; c.height = r.height * tl;
+  const g = c.getContext('2d'); g.lineWidth = 4 * tl; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#12308a'; let net = null, cu;
+  const q = Math.min(r.width / 200, r.height / 100), lx = (r.width - 200 * q) / 2, ly = (r.height - 100 * q) / 2;
+  const ve1 = () => { g.clearRect(0, 0, c.width, c.height); (p.f.ky || []).forEach(n => { g.beginPath(); for (let i = 0; i < n.length; i += 2) g[i ? 'lineTo' : 'moveTo']((n[i] * q + lx) * tl, (n[i + 1] * q + ly) * tl); g.stroke(); }); };
+  ve1();
+  const diem = e => { const b = c.getBoundingClientRect(); return [Math.round((e.clientX - b.left - lx) / q), Math.round((e.clientY - b.top - ly) / q)]; };
+  c.onpointerdown = e => { c.setPointerCapture(e.pointerId); cu = diem(e); net = [...cu, ...cu]; (p.f.ky = p.f.ky || []).push(net); if (p.f.ky.length > 40) p.f.ky.shift(); ve1(); };
+  c.onpointermove = e => { if (!net) return; const m = diem(e); if (Math.hypot(m[0] - cu[0], m[1] - cu[1]) < 2.5 || net.length > 400) return; net.push(...m); cu = m; ve1(); };
+  c.onpointerup = c.onpointercancel = () => net = null;
+}
+const oKy = ai => `<div><p style="font-weight:600;margin-bottom:6px">${ai} ký tên bằng ngón tay</p><canvas class="ky" aria-label="Chỗ ký tên"></canvas><button class="hoi" data-a="kylai">Ký lại</button></div>`;
+const CACH = [['tiền mặt', 'Tiền mặt'], ['chuyển khoản', 'Chuyển khoản']];
+
+/* đọc to */
+let giong = null;
+const deDoc = t => t.replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g, (_, a, b, c) => `${+a} tháng ${+b} năm ${c}`).replace(/(\d{1,2})\/(\d{1,2})(?= (nhuận )?âm lịch)/g, (_, a, b) => `${+a} tháng ${+b}`).replace(/(\d[\d.]*)\sđ(?!\p{L})/gu, (_, a) => H.docSo(+a.replace(/\./g, '')) + ' đồng');
+function noi(t) { try { speechSynthesis.cancel(); if (!t) return; t = deDoc(t); const v = speechSynthesis.getVoices().find(x => /^vi/i.test(x.lang)); if (!v && speechSynthesis.getVoices().length) { bao('Máy này chưa có giọng đọc tiếng Việt.'); return; } const u = new SpeechSynthesisUtterance(t); u.lang = 'vi-VN'; if (v) u.voice = v; u.rate = .95; speechSynthesis.speak(u); } catch { if (t) bao('Máy này không đọc thành tiếng được.'); } }
+try { speechSynthesis.getVoices(); } catch { }
+
+/* ---------- Tính sẵn cho màn khui ---------- */
+function nguoiKeu(d) {
+  const m = new Map();
+  for (const so of H.chanSong(d)) { const id = H.chuChan(d, so), k = id || 'c' + so; if (!m.has(k)) m.set(k, { k, id, chan: [] }); m.get(k).chan.push(so); }
+  return [...m.values()].map(x => ({ ...x, ten: x.id ? tenN(x.id) : 'Chân ' + x.chan[0] }));
+}
+function xetKhui(p) {
+  const d = So.day.find(x => x.id === p.f.d), kx = H.daKhui(d) + 1, n = H.soChan(d), ds = nguoiKeu(d);
+  let nhat = null, bang = [], T = 0;
+  if (p.f.tuChon) { nhat = ds.find(x => x.k === p.f.tuChon); T = d.loai === 'keu' ? (p.f.keu[p.f.tuChon] ?? d.san ?? 0) : 0; }
+  else { const co = ds.filter(x => p.f.keu[x.k] > 0); T = Math.max(0, ...co.map(x => p.f.keu[x.k])); bang = co.filter(x => p.f.keu[x.k] === T); if (bang.length === 1) nhat = bang[0]; }
+  if (kx === n) nhat = ds[0];
+  if (d.dauThao && kx === 1) nhat = ds.find(x => x.id === d.chu) || null;
+  T = H.tienKeu(d, kx, T);
+  const chan = nhat ? (d.dauThao && kx === 1 ? 1 : nhat.chan[0]) : 0, loi = !nhat ? '' : p.f.ngay && d.ky.length && p.f.ngay < d.ky[d.ky.length - 1].ngay ? 'Ngày khui đang trước ngày khui kỳ rồi.' : H.loiKhui(d, kx, chan, T);
+  return { d, kx, n, ds, nhat, bang, T, chan, loi, co: nhat ? H.coKy(d, kx, chan) : 0 };
+}
+const boc = a => { const u = new Uint32Array(1), m = Math.floor(4294967296 / a.length) * a.length; do crypto.getRandomValues(u); while (u[0] >= m); return a[u[0] % a.length]; };
+
+/* ---------- Các tấm ---------- */
+const TAM = {
+  xacnhan: { ten: p => p.f.ten, than: p => `<p>${p.f.chu}</p>${p.f.tich ? `<label class="tich"><input type="checkbox" id="o-tich" data-f="tichv" ${p.f.tichv ? 'checked' : ''}>${p.f.tich}</label>` : ''}`, chan: p => `<button class="nut ${p.f.xoa ? 'xoa' : 'chinh'}" id="chot" data-a="dongy">${p.f.nut}</button><button class="nut" data-a="dongtam">Thôi</button>` },
+
+  khui: {
+    ten: p => { const d = dayP(); return `${laChu(d) ? 'Khui' : 'Ghi'} kỳ ${H.daKhui(d) + 1}, ${esc(d.ten)}`; },
+    dau: p => { const d = dayP(), n = H.ngayKy(d, H.daKhui(d) + 1), nay = homNay(); p.f.keu = {}; p.f.ngay = n < nay ? n : nay; },
+    than: p => {
+      const x = xetKhui(p), d = x.d, hen = H.ngayKy(d, x.kx), truoc = d.ky[d.ky.length - 1], con = truoc ? conGiaoT(d, truoc) : 0; let g;
+      if (d.dauThao && x.kx === 1) g = `<p>Kỳ đầu là phần đầu thảo: <b>${esc(tenN(d.chu))}</b> hốt, không chịu tiền kêu.</p>`;
+      else if (x.kx === x.n) g = `<p>Kỳ chót chỉ còn một chân sống nên <b>${esc(x.ds[0].ten)}</b> hốt, không cần kêu.</p>`;
+      else if (d.loai === 'keu') g = `<p>Ghi tiền mỗi người kêu. Ai không kêu thì để trống.</p><ul class="ds">${x.ds.map(v => `<li><label class="giua" for="k-${v.k}"><b>${esc(v.ten)}</b>${v.chan.length > 1 ? `<br><span class="nho">Còn ${v.chan.length} chân sống</span>` : ''}</label><input class="tien" style="width:46%" id="k-${v.k}" data-keu="${v.k}" data-tien inputmode="numeric" autocomplete="off" placeholder="không kêu" value="${p.f.keu[v.k] ? so3(p.f.keu[v.k]) : ''}"></li>`).join('')}</ul><button class="nut" data-a="boctham" data-tat>Không ai kêu, bốc thăm</button>`;
+      else g = `<p>Chọn người hốt kỳ này, hoặc bốc thăm.</p>${chon('tuChon', x.ds.map(v => [v.k, esc(v.ten) + (v.chan.length > 1 ? ` (${v.chan.length} chân)` : '')]), true)}<button class="nut" data-a="boctham" data-tat>Bốc thăm</button>`;
+      return (con > 0 ? `<div class="viec gap"><h3>Kỳ ${truoc.so} còn ${tien(con)} chưa giao cho ${esc(ten(d, truoc.chan, truoc.so))}</h3></div>` : '') + (hen > homNay() ? `<div class="viec nhac"><h3>Chưa tới ngày khui</h3><p>Theo lịch, kỳ ${x.kx} khui ngày ${ng(hen)}, ${cachNgay(hen)}.</p></div>` : '') + g + `<div id="kq" aria-live="polite"></div>` + oChu('ngay', 'Ngày khui', '', 'date');
+    },
+    kq: p => {
+      const x = xetKhui(p), d = x.d;
+      if (x.bang.length > 1) return `<div class="kq"><p><b>${x.bang.map(b => esc(b.ten)).join(', ')}</b> kêu bằng nhau ${tien(x.T)}.</p><button class="nut chinh" style="margin-top:10px" data-a="boctham" data-bang>Bốc thăm giữa ${x.bang.length} người</button></div>`;
+      if (!x.nhat) return '';
+      if (x.loi) return `<p class="loibao">${x.loi}</p>`;
+      const hot = H.tienHot(d, x.kx, x.T), max = d.loai !== 'khong' && x.kx < x.n ? H.keuToiDa(d, x.kx) : 0;
+      return `<div class="kq" style="background:var(--vangnhat)"><p>${p.f.daBoc ? 'Bốc trúng: ' : ''}<b>${esc(x.nhat.ten)}</b> hốt${x.T ? `, kêu <b class="so">${tien(x.T)}</b>` : ''}</p><p class="lon so">${tien(hot - x.co)}</p><p class="nho">${x.co ? `Tiền hốt ${tien(hot)}, trừ cò ${tien(x.co)}.` : 'Không trừ tiền cò.'}${x.kx < x.n ? ` Hụi sống đóng ${tien(d.P - x.T)}.` : ''}</p>${x.T && x.T > max ? `<p class="dodo" style="margin-top:6px"><b>Tiền kêu này cao hơn mức 20% một năm của luật.</b> Mức đó ở kỳ này khoảng ${tien(max)}.</p>` : ''}</div>`;
+    },
+    duoc: p => { const x = xetKhui(p); return !!x.nhat && !x.loi && !!p.f.ngay; },
+    chan: p => nutChinh('Chốt người hốt', 'chotkhui', true)
+  },
+
+  dong: {
+    ten: p => { const d = dayP(), k = kyP(); return `${esc(ten(d, p.f.so, k.so))} đóng kỳ ${k.so}`; },
+    dau: p => { p.f.tien = H.thieu(dayP(), kyP(), p.f.so); p.f.ngay = homNay(); p.f.cach = 'tiền mặt'; },
+    than: p => `${oTien('tien', 'Đưa bao nhiêu', `Còn phải đóng ${tien(H.thieu(dayP(), kyP(), p.f.so))}`)}<div id="kq"></div>${chon('cach', CACH)}${oChu('ngay', 'Ngày đóng', '', 'date')}${oKy('Người đóng')}`,
+    kq: p => { const t = H.thieu(dayP(), kyP(), p.f.so), v = p.f.tien || 0; return v > t ? `<p class="loibao">Nhiều hơn số còn phải đóng ${tien(v - t)}.</p>` : `<p class="chu">${v ? docSoHoa(v) : ''}${v && v < t ? `. Còn thiếu lại <b class="dodo">${tien(t - v)}</b>` : ''}</p>`; },
+    duoc: p => p.f.tien > 0 && p.f.tien <= H.thieu(dayP(), kyP(), p.f.so) && !!p.f.ngay,
+    chan: () => nutChinh('Ghi vào sổ', 'chotdong'), sau: ganKy
+  },
+
+  giao: {
+    ten: p => { const d = dayP(), k = kyP(); return laChu(d) ? `Giao tiền cho ${esc(ten(d, k.chan, k.so))}` : 'Tôi nhận tiền hốt'; },
+    dau: p => { const d = dayP(), k = kyP(); p.f.no = laChu(d) ? H.noCuaNguoi(d, H.chuChan(d, k.chan, k.so)) : []; p.f.tru = p.f.no.length > 0; p.f.ngay = homNay(); p.f.cach = 'tiền mặt'; p.f.tien = tinhGiao(p).dua; },
+    than: p => { const d = dayP(), k = kyP(), no = H.tong(p.f.no, x => x.tien); return `${ctiet([['Tiền hốt kỳ ' + k.so, tien(H.tienHot(d, k.so, k.T))], ['Trừ tiền cò', '−' + tien(k.co)], ...(H.daGiao(k) ? [['Đã giao trước đó', '−' + tien(H.daGiao(k))]] : [])], ['Còn phải giao', tien(H.conGiao(d, k))])}
+      ${no ? `<label class="tich"><input type="checkbox" id="o-tru" data-f="tru" data-ve ${p.f.tru ? 'checked' : ''}><span>Trừ luôn ${tien(no)} người này còn thiếu<br><span class="nho">${p.f.no.map(x => `Kỳ ${x.ky}, chân ${x.so}: ${tien(x.tien)}`).join('. ')}</span></span></label>` : ''}
+      ${oTien('tien', laChu(d) ? 'Đưa tận tay' : 'Tôi nhận được', '')}<div id="kq"></div>${chon('cach', CACH)}${oChu('ngay', 'Ngày giao', '', 'date')}${oKy('Người hốt')}`; },
+    kq: p => { const g = tinhGiao(p), v = p.f.tien || 0; return v > g.dua ? `<p class="loibao">Nhiều hơn số còn phải giao ${tien(v - g.dua)}.</p>` : `<p class="chu">${v ? docSoHoa(v) : ''}${v < g.dua ? `. Còn phải giao lại <b class="dodo">${tien(g.dua - v)}</b>` : ''}</p>`; },
+    duoc: p => { const g = tinhGiao(p), v = p.f.tien || 0; return v <= g.dua && v + g.tru > 0 && !!p.f.ngay; },
+    chan: () => nutChinh('Ghi vào sổ', 'chotgiao'), sau: ganKy
+  },
+
+  /* một ô trong bảng: một chân ở một kỳ */
+  o: {
+    ten: p => { const d = dayP(); return `${esc(ten(d, p.f.so, p.f.k))}, kỳ ${p.f.k}`; },
+    than: p => {
+      const d = dayP(), k = kyP(), so = p.f.so, ph = H.phaiDong(d, k, so), t = thieuT(d, k, so), h = H.kyHot(d, so), a = (k.gop[so] || []), tre = H.soNgay(homNay()) - H.soNgay(k.ngay);
+      const giai = h && h < k.so ? `Chân này đã hốt kỳ ${h} nên là hụi chết, đóng đủ một phần.` : `Chân này lúc đó còn sống nên được bớt tiền kêu ${tien(k.T)}.`;
+      return `${ctiet(h && h < k.so ? [['Một phần hụi', tien(d.P)]] : [['Một phần hụi', tien(d.P)], ['Bớt tiền kêu kỳ này', '−' + tien(k.T)]], ['Phải đóng', tien(ph)])}<p>${giai}</p>
+      ${!theo(d, so, k.so) ? '<p class="nho">Sổ hụi viên không theo dõi người khác đã đóng chưa.</p>' : `<div class="kq">${t ? `<b class="dodo">Còn thiếu ${tien(t)}</b>${tre > 0 ? `, trễ ${tre} ngày` : ''}` : '<b class="xanh">Đã đóng đủ</b>'}${t && tre > 0 && d.tre ? `<p class="nho">Dây này hẹn lời trễ ${d.tre}% một năm. Tới hôm nay là ${tien(Math.round(t * d.tre / 100 * tre / 365))}. Số này để tham khảo, chưa cộng vào sổ.</p>` : ''}</div>`}
+      ${a.length ? `<div><h3>Các lần đưa tiền</h3><ul class="ds goi">${a.map((x, i) => `<li><span class="giua" ${x.huy ? 'style="text-decoration:line-through;opacity:.6"' : ''}><b class="so">${tien(x.tien)}</b><br><span class="nho">${ng(x.ngay)}, ${esc(x.cach)}</span></span>${veNet(x.ky)}${x.huy ? '<span class="nho">Đã gạch bỏ</span>' : `<button class="nut gon" data-a="phieudong" data-i="${i}">Phiếu</button><button class="nut gon xoa" data-a="gachdong" data-i="${i}">Gạch bỏ</button>`}</li>`).join('')}</ul></div>` : ''}`;
+    },
+    chan: p => thieuT(dayP(), kyP(), p.f.so) > 0 ? `<button class="nut chinh" data-a="dong" data-d="${p.f.d}" data-k="${p.f.k}" data-so="${p.f.so}">Đóng tiền</button>` : ''
+  },
+
+  /* vì sao ra số tiền hốt */
+  visao: {
+    ten: p => `Tiền hốt kỳ ${p.f.k} tính thế nào`,
+    than: p => {
+      const d = dayP(), k = kyP(), n = H.soChan(d), s = n - k.so, c = k.so - 1;
+      return `<p><b>${esc(ten(d, k.chan, k.so))}</b> hốt nên kỳ này không đóng. Còn lại ${n - 1} chân góp cho người hốt.</p>
+      ${ctiet([[`${c} chân đã chết, mỗi chân ${tien(d.P)}`, tien(c * d.P)], [`${s} chân còn sống, mỗi chân ${tien(d.P)} bớt ${tien(k.T)} còn ${tien(d.P - k.T)}`, tien(s * (d.P - k.T))], ['Trừ tiền cò cho chủ hụi', '−' + tien(k.co)]], ['Người hốt được', tien(H.phaiGiao(d, k))])}<p class="chu">${docSoHoa(H.phaiGiao(d, k))}</p>
+      ${k.keu.length ? `<div><h3>Ai kêu bao nhiêu</h3>${ctiet([...k.keu].sort((a, b) => b.t - a.t).map(x => [esc(x.id ? tenN(x.id) : 'Chân ' + x.so), tien(x.t)]))}</div>` : ''}
+      ${k.giao.length ? `<div><h3>Các lần giao tiền</h3><ul class="ds goi">${k.giao.map((x, i) => `<li><span class="giua" ${x.huy ? 'style="text-decoration:line-through;opacity:.6"' : ''}><b class="so">${tien(x.tien)}</b><br><span class="nho">${ng(x.ngay)}, ${esc(x.cach)}</span></span>${veNet(x.ky)}${x.huy ? '<span class="nho">Đã gạch bỏ</span>' : `<button class="nut gon xoa" data-a="gachgiao" data-i="${i}">Gạch bỏ</button>`}</li>`).join('')}</ul></div>` : ''}`;
+    },
+    chan: p => { const d = dayP(), k = kyP(); return (conGiaoT(d, k) > 0 ? `<button class="nut chinh" data-a="giao" data-d="${d.id}" data-k="${k.so}">${laChu(d) ? 'Giao tiền' : 'Đã nhận tiền'}</button>` : '') + (theo(d, k.chan, k.so) ? `<button class="nut" data-a="phieugiao">Phiếu giao hụi</button>` : ''); }
+  },
+
+  /* một chân từ đầu tới giờ */
+  chan: {
+    ten: p => `Chân ${p.f.so}: ${esc(tenN(H.chuChan(dayP(), p.f.so)) || 'chưa ghi tên')}`,
+    than: p => {
+      const d = dayP(), so = p.f.so, L = H.loiLo(d, so), n = H.soChan(d), K = H.daKhui(d), da = H.tong(d.ky, k => H.phaiDong(d, k, so)), c = d.chan[so - 1];
+      return `<div class="kq"><p>${L.xong ? `Đã hốt kỳ ${L.ky}, giờ là <b>hụi chết</b>` : 'Còn là <b class="xanh">hụi sống</b>'}</p><p class="lon so ${L.loi < 0 ? 'dodo' : 'xanh'}">${loLo(L.loi)}</p><p class="nho">${L.xong ? 'Con số này là chắc chắn, tính cho tới mãn hụi.' : `Mới tính tới kỳ ${K}. Hốt càng trễ, càng lời.`}</p></div>
+      ${ctiet([['Được bớt nhờ người khác kêu, lúc còn sống', tien(L.duocBot)], ...(L.xong ? [[`Mình kêu ${tien(L.T)}, bớt cho ${L.conKy} chân sống`, '−' + tien(L.tra)], ['Tiền cò', '−' + tien(L.co)]] : [])], [L.loi < 0 ? 'Lỗ' : 'Lời', tien(Math.abs(L.loi))])}
+      ${ctiet([[`Phải đóng từ kỳ 1 tới kỳ ${K}`, tien(da)], ...(L.xong ? [['Đã hốt được', tien(H.phaiGiao(d, d.ky[L.ky - 1]))], [`Còn phải đóng ${n - K} kỳ nữa`, tien((n - K) * d.P)]] : [['Còn chờ hốt', `${n - K} kỳ`]])])}
+      ${c.chu.length > 1 ? `<div><h3>Đã đổi người</h3><p>${c.chu.map(o => `${esc(tenN(o.id) || 'Chưa ghi tên')} (từ kỳ ${o.tuKy})`).join(', ')}</p></div>` : ''}`;
+    },
+    chan: p => `${thieuNhat(dayP(), p.f.so)}`
+  },
+
+  tinhthu: {
+    ten: 'Tính thử nếu hốt kỳ này',
+    dau: p => { const d = dayP(), kx = H.daKhui(d) + 1; p.f.T = d.loai === 'deu' ? d.deu : Math.floor(Math.min(H.keuToiDa(d, kx), d.P * .1) / 1000) * 1000; },
+    than: p => { const d = dayP(); return `${d.loai === 'keu' ? oTien('T', 'Nếu tôi kêu', '', [.05, .1, .15, .2].map(x => Math.round(d.P * x / 1000) * 1000).filter(Boolean)) : `<p>Dây lời đều, tiền lời mỗi kỳ là ${tien(d.deu)}.</p>`}<div id="kq"></div>`; },
+    kq: p => { const d = dayP(), kx = H.daKhui(d) + 1, T = p.f.T || 0; if (T >= d.P) return '<p class="loibao">Tiền kêu phải nhỏ hơn tiền một phần hụi.</p>';
+      const x = H.tinhThu(d, kx, T, H.tienCo(d)), pt = H.phanTramNam(d, kx, T), max = H.keuToiDa(d, kx);
+      return `<div class="kq"><p>Được cầm về</p><p class="lon so">${tien(x.cam)}</p><p class="nho">Rồi đóng tiếp ${x.conKy} kỳ, mỗi kỳ ${tien(d.P)}, cộng lại ${tien(x.sau)}.</p></div>
+      ${ctiet([['Lời đã có tới giờ', tien(x.truoc)], [`Kêu ${tien(T)}, bớt cho ${x.conKy} chân sống`, '−' + tien(x.conKy * T)], ['Tiền cò', '−' + tien(x.co)]], [x.loi < 0 ? 'Rốt cuộc lỗ' : 'Rốt cuộc lời', tien(Math.abs(x.loi))])}
+      <p>Kêu như vậy bằng chịu lời khoảng <b>${pt.toFixed(1).replace('.', ',')}% một năm</b>. ${T > max ? `<b class="dodo">Cao hơn mức 20% của luật.</b> Ở kỳ này mức đó là khoảng ${tien(max)}.` : 'Chưa vượt mức 20% của luật.'}</p><p class="nho">Tính cho người đang giữ một chân sống từ kỳ 1. Phần trăm chưa kể tiền cò, và là một cách hiểu luật.</p>`; }
+  },
+
+  hoiso: {
+    ten: 'Hỏi sổ', than: p => `<div>${hoiDap(dayP()).map(([h, t], i) => `<details ${i ? '' : 'open'}><summary>${h}</summary><div><p style="font-size:19px">${esc(t)}</p><button class="nut gon" data-a="nghe" data-chu="${esc(t)}">${hinh('loa', 22)} Đọc cho nghe</button></div></details>`).join('')}</div>`
+  },
+
+  ngung: {
+    ten: 'Nếu ngưng dây hôm nay', dau: p => { p.f.cach = 1; },
+    than: p => {
+      const d = dayP(), x = H.ngung(d, +p.f.cach), K = H.daKhui(d), n = H.soChan(d), m = new Map();
+      x.dong.forEach(r => { const id = H.chuChan(d, r.so) || 'c' + r.so; const v = m.get(id) || { ten: H.chuChan(d, r.so) ? tenN(id) : 'Chân ' + r.so, v: 0, id }; v.v += r.v; m.set(id, v); });
+      const c = m.get(d.chu) || { ten: tenN(d.chu), v: 0, id: d.chu }; c.v += x.chu; m.set(d.chu, c);
+      let ds = [...m.values()].sort((a, b) => a.v - b.v); if (!laChu(d)) ds = ds.filter(r => r.id === So.toi);
+      const dua = ds.filter(r => r.v < 0), nhan = ds.filter(r => r.v > 0), bang = (t, a) => a.length ? `<div><h3>${t}</h3>${ctiet(a.map(r => [esc(r.ten) + (r.id === d.chu ? ' (chủ hụi)' : ''), tien(Math.abs(r.v))]), a.length > 1 ? ['Cộng', tien(Math.abs(H.tong(a, r => r.v)))] : null)}</div>` : '';
+      return `<p>Đã khui ${K} trên ${n} kỳ. Chọn cách tính:</p>${chon('cach', [[1, 'Trả đủ phần, có lời'], [2, 'Chỉ trả lại vốn']], true)}<p>${+p.f.cach === 1 ? `Người đã hốt trả nốt ${n - K} kỳ còn lại. Người chưa hốt lấy lại tiền đã đóng cộng tiền lời của ${K} kỳ.` : 'Ai đang cầm nhiều hơn số mình đã đóng thì trả lại phần đó. Chủ hụi trả lại tiền cò. Không ai có lời.'}</p>
+      ${bang('Phải đưa ra', dua)}${bang('Được nhận về', nhan)}${!dua.length && !nhan.length ? '<p class="kq">Không ai còn nợ ai.</p>' : ''}${laChu(d) && dua.length ? `<p class="khop">${x.lech === 0 ? 'Tiền đưa ra bằng tiền nhận về' : 'Lệch ' + tien(x.lech)}</p>` : ''}
+      <p class="nho">Chọn cách nào là do mọi người thỏa thuận. Không thỏa thuận được thì Tòa án quyết định.</p>`;
+    },
+    chan: p => { const d = dayP(); return d.ngung ? `<button class="nut" data-a="chaylai">Cho dây chạy lại</button>` : conChay(d) && laChu(d) ? `<button class="nut xoa" data-a="ngungthat">Ngưng dây này</button>` : ''; }
+  },
+
+  doichan: {
+    ten: 'Đổi người giữ chân', dau: p => { p.f.so = ''; p.f.tenMoi = ''; },
+    than: p => { const d = dayP(); return `<p>Chọn chân cần đổi:</p>${chon('so', d.chan.map(c => [c.so, `${c.so}. ${esc(tenN(H.chuChan(d, c.so)) || 'chưa ghi')}`]), true)}${p.f.so ? oChu('tenMoi', 'Người giữ mới', 'Gõ tên. Đã có trong sổ thì chọn lại tên đó.', 'text', 'list="dsten"') + dsTen() : ''}<div id="kq"></div>`; },
+    kq: p => { const d = dayP(), so = +p.f.so; if (!so) return ''; const L = H.loiLo(d, so), K = H.daKhui(d), n = H.soChan(d), da = H.tong(d.ky, k => H.daDong(k, so)), cu = tenN(H.chuChan(d, so)); if (!cu) return '<p class="chu">Chân này chưa ghi tên, giờ ghi vào.</p>';
+      return L.xong ? `<div class="kq"><p>Chân này đã hốt kỳ ${L.ky}. Người mới phải gánh đóng <b>${n - K} kỳ nữa, cộng lại ${tien((n - K) * d.P)}</b>.</p><p class="nho">Hai bên tự tính với nhau phần ${esc(cu)} đưa lại cho người mới.</p></div>` : `<div class="kq"><p>${esc(cu)} đã đóng <b>${tien(da)}</b>, lời tới giờ ${tien(L.loi)}.</p><p class="nho">Người mới thường trả lại số này cho ${esc(cu)} rồi đóng tiếp. Hai bên tự hẹn với nhau.</p></div>`; },
+    duoc: p => p.f.so && (p.f.tenMoi || '').trim(), chan: () => nutChinh(`Đổi từ kỳ tới`, 'chotdoi', true)
+  },
+
+  ghiten: {
+    ten: 'Ghi tên người chơi', dau: p => { p.f.tenMoi = ''; p.f.soc = 1; },
+    than: p => { const d = dayP(), trong = d.chan.filter(c => !H.chuChan(d, c.so)).length; return `<div class="kq"><p>Còn <b>${trong}</b> trên ${H.soChan(d)} chân chưa có tên</p></div>${trong ? `${oChu('tenMoi', 'Tên người chơi', '', 'text', 'list="dsten"')}${dsTen()}<div><p style="font-weight:600;margin-bottom:6px">Giữ mấy chân</p>${chon('soc', Array.from({ length: Math.min(trong, 6) }, (_, i) => [i + 1, i + 1 + ' chân']))}</div><button class="nut chinh" data-a="themchan">Thêm người này</button><button class="nut" data-a="toinhan">${trong} chân còn lại là của tôi</button>` : ''}
+      <ul class="ds">${d.chan.map(c => { const id = H.chuChan(d, c.so); return `<li><span class="huy ${id ? '' : 'chet'}">${c.so}</span><span class="giua">${id ? `<b>${esc(tenN(id))}</b>` : 'Chưa có tên'}</span>${id && !H.daKhui(d) && !(d.dauThao && c.so === 1) ? `<button class="nut gon xoa" data-a="bochan" data-so="${c.so}">Bỏ</button>` : ''}</li>`; }).join('')}</ul>`; },
+    chan: p => dayP().chan.every(c => H.chuChan(dayP(), c.so)) ? `<button class="nut chinh" data-a="dongtam">Xong</button>` : ''
+  },
+
+  taoday: {
+    ten: p => p.f.sua ? 'Sửa dây hụi' : 'Ghi dây hụi mới',
+    dau: p => { p.f = { ten: '', toiChu: '1', tenChu: '', loai: 'keu', P: 0, deu: 0, n: 10, nhip: 'thang', moi: 5, am: '0', ngayDau: homNay(), dauThao: true, coKieu: 'nua', co: 0, san: 0, tran: 0, tre: 0, cua: [], ...p.f }; },
+    than: p => { const f = p.f, deu = f.loai === 'deu', khong = f.loai === 'khong', dai = ['nua', 'thang', 'mua'].includes(f.nhip); return `${oChu('ten', 'Tên dây', 'Ví dụ: Hụi tháng xóm chợ')}
+      <div><p style="font-weight:600;margin-bottom:6px">Ai làm chủ hụi</p>${chon('toiChu', [['1', 'Tôi'], ['0', 'Người khác']], true)}</div>${f.toiChu === '0' ? oChu('tenChu', 'Tên chủ hụi', '', 'text', 'list="dsten"') + dsTen() : ''}
+      <div><p style="font-weight:600;margin-bottom:6px">Chơi kiểu nào</p>${chon('loai', [['keu', 'Hụi kêu'], ['deu', 'Lời đều'], ['khong', 'Không lời']], true)}<p class="chu" style="margin-top:6px">${{ keu: 'Mỗi kỳ ai kêu cao nhất thì hốt. Phần kêu là lời cho người còn sống.', deu: 'Kỳ nào người hốt cũng chịu một số lời như nhau, đã hẹn trước.', khong: 'Ai cũng đóng bằng nhau. Bốc thăm hoặc hẹn thứ tự hốt.' }[f.loai]}</p></div>
+      ${oTien('P', 'Tiền một phần hụi', '', [2e5, 5e5, 1e6, 2e6, 3e6, 5e6])}${deu ? oTien('deu', 'Tiền lời mỗi kỳ', 'Người còn sống được bớt số này') : ''}
+      <label class="o">Bao nhiêu chân<small>Bao nhiêu chân là bấy nhiêu kỳ</small><span style="display:flex;gap:10px"><button type="button" class="nut gon" data-a="bot" data-v="-1" style="min-width:60px;font-size:26px" aria-label="Bớt">−</button><input id="o-n" data-f="n" data-so type="text" inputmode="numeric" value="${f.n}" style="text-align:center;font-weight:800;font-size:24px"><button type="button" class="nut gon" data-a="bot" data-v="1" style="min-width:60px;font-size:26px" aria-label="Thêm">+</button></span></label>
+      <div><p style="font-weight:600;margin-bottom:6px">Bao lâu khui một lần</p>${chon('nhip', [['1', 'Mỗi ngày'], ['7', 'Mỗi tuần'], ['nua', 'Nửa tháng'], ['thang', 'Mỗi tháng'], ['mua', 'Mấy tháng'], ['tu', 'Mấy ngày']], true)}</div>
+      ${f.nhip === 'tu' || f.nhip === 'mua' ? `<label class="o">Cứ mấy ${f.nhip === 'tu' ? 'ngày' : 'tháng'} một kỳ<input id="o-moi" data-f="moi" data-so inputmode="numeric" value="${f.moi}"></label>` : ''}
+      ${dai ? `<div><p style="font-weight:600;margin-bottom:6px">Tính theo lịch</p>${chon('am', [['0', 'Lịch dương'], ['1', 'Lịch âm']], true)}</div>` : ''}${oChu('ngayDau', 'Ngày khui kỳ 1', '', 'date')}<div id="kq"></div>
+      <details ${f.sua ? 'open' : ''}><summary>Luật riêng của dây</summary><div style="gap:14px">
+      ${khong ? '' : `<label class="tich"><input type="checkbox" id="o-dauThao" data-f="dauThao" ${f.dauThao ? 'checked' : ''}><span>Chủ hụi hốt kỳ đầu (đầu thảo)<br><span class="nho">Chủ hụi giữ chân số 1, không chịu tiền kêu, rồi đóng như hụi chết</span></span></label>`}
+      <div><p style="font-weight:600;margin-bottom:6px">Tiền cò người hốt trả chủ hụi</p>${chon('coKieu', [['khong', 'Không lấy'], ['nua', 'Nửa phần hụi'], ['tien', 'Số khác']], true)}</div>${f.coKieu === 'tien' ? oTien('co', 'Tiền cò mỗi lần hốt', '') : ''}
+      ${f.loai === 'keu' ? oTien('san', 'Kêu thấp nhất', 'Để trống nếu không đặt') + oTien('tran', 'Kêu cao nhất', 'Để trống nếu không đặt') : ''}
+      <label class="o">Đóng trễ thì tính lời bao nhiêu phần trăm một năm<small>Nhiều nhất là 20. Để 0 nếu không tính.</small><input id="o-tre" data-f="tre" data-so inputmode="numeric" value="${f.tre}"></label></div></details>
+      ${f.toiChu === '0' ? `<div><p style="font-weight:600;margin-bottom:6px">Tôi giữ chân số mấy</p><div class="chip">${Array.from({ length: Math.min(f.n || 0, 100) }, (_, i) => i + 1).map(i => `<button type="button" data-a="cua" data-v="${i}" aria-pressed="${f.cua.includes(i)}">${i}</button>`).join('')}</div><p class="chu" style="margin-top:6px">Số chân do chủ hụi đặt. Chưa biết thì hỏi chủ hụi.</p></div>` : ''}`; },
+    kq: p => { const d = dungDay(p.f), l = loiDay(p.f); if (l && !(p.f.P || p.f.ten)) return ''; if (l) return `<p class="chu">${l}</p>`; const n = H.soChan(d), cuoi = H.ngayKy(d, n); return `<div class="kq"><p>Kỳ 1: <b>${ng(H.ngayKy(d, 1))}</b> (${am(H.ngayKy(d, 1))})</p>${n > 1 ? `<p>Kỳ 2: <b>${ng(H.ngayKy(d, 2))}</b> (${am(H.ngayKy(d, 2))})</p><p>Mãn hụi: <b>${ng(cuoi)}</b> (${am(cuoi)})</p>` : ''}<p class="nho">Một kỳ cộng các phần là ${tien(d.P * n)}.</p></div>`; },
+    duoc: p => !loiDay(p.f), chan: p => nutChinh(p.f.sua ? 'Lưu lại' : p.f.toiChu === '1' ? 'Tiếp, ghi người chơi' : 'Ghi vào sổ', 'chotday', true)
+  },
+
+  nguoi: {
+    ten: p => p.f.id ? 'Sửa thông tin' : 'Thêm người',
+    than: p => `${oChu('ten', 'Tên hay gọi')}${oChu('sdt', 'Số điện thoại', '', 'tel')}${oChu('cccd', 'Số căn cước', 'Luật buộc ghi trong sổ hụi. Chỉ nằm trong máy này.', 'text', 'inputmode="numeric"')}${oChu('sinh', 'Ngày sinh', 'Ví dụ 02/09/1970')}${oChu('o', 'Chỗ ở')}`,
+    duoc: p => !!(p.f.ten || '').trim(), kq: () => '', chan: p => nutChinh('Lưu lại', 'chotnguoi', !(p.f.ten || '').trim()) + (p.f.id && p.f.id !== So.toi && !cuaNguoi(p.f.id).length ? `<button class="nut xoa" data-a="xoanguoi">Xóa người này</button>` : '')
+  },
+
+  thieutin: { ten: 'Người còn thiếu thông tin', than: p => { const d = dayP(), ids = [...new Set([d.chu, ...d.chan.map(c => H.chuChan(d, c.so)).filter(Boolean)])].filter(i => { const x = nguoi(i); return !x.cccd || !x.sinh || !x.o; }); return ids.length ? `<ul class="ds">${ids.map(i => { const x = nguoi(i); return `<li><span class="giua"><b>${esc(tenN(i))}</b><br><span class="nho">Thiếu ${[!x.cccd && 'số căn cước', !x.sinh && 'ngày sinh', !x.o && 'chỗ ở'].filter(Boolean).join(', ')}</span></span><button class="nut gon" data-a="suanguoi" data-n="${i}">Ghi thêm</button></li>`; }).join('')}</ul>` : '<p class="khop">Đã đủ thông tin mọi người</p>'; } },
+
+  luatday: { ten: 'Luật của dây', than: p => { const d = dayP(), n = H.soChan(d); return ctiet([['Kiểu chơi', KIEU[d.loai].split(' (')[0]], ['Tiền một phần', tien(d.P)], ['Số chân, số kỳ', n], ...(d.loai === 'deu' ? [['Tiền lời mỗi kỳ', tien(d.deu)]] : []), ['Tiền cò', d.coKieu === 'khong' ? 'Không lấy' : tien(H.tienCo(d))], ...(d.loai === 'khong' ? [] : [['Chủ hụi hốt kỳ đầu', d.dauThao ? 'Có' : 'Không']]), ...(d.san ? [['Kêu thấp nhất', tien(d.san)]] : []), ...(d.tran ? [['Kêu cao nhất', tien(d.tran)]] : []), ['Lời khi đóng trễ', d.tre ? d.tre + '% một năm' : 'Không tính'], ['Kỳ 1', ng(H.ngayKy(d, 1))], ['Mãn hụi', ng(H.ngayKy(d, n))]]) + `<p>${tenLich(d)}.</p><details><summary>Xem hết ngày khui</summary><div>${ctiet(Array.from({ length: n }, (_, i) => { const x = d.ky[i]?.ngay || H.ngayKy(d, i + 1); return [`Kỳ ${i + 1}, ${thu(x).toLowerCase()} ${ng(x)}`, am(x)]; }))}</div></details>`; } },
+  nhatky: { ten: 'Nhật ký', than: p => `<ul class="ds">${[...dayP().nhatKy].reverse().map(x => `<li><span class="giua">${esc(x.chu)}<br><span class="nho">${esc(x.t)}</span></span></li>`).join('')}</ul>` },
+  tenday: { ten: 'Đổi tên dây', than: () => oChu('ten', 'Tên dây'), kq: () => '', duoc: p => !!p.f.ten.trim(), chan: () => nutChinh('Lưu lại', 'chotten') },
+  nhac: { ten: 'Nhắc người chưa đóng', than: p => { const d = dayP(), k = kyP(), m = new Map(); d.chan.forEach(c => { const t = H.thieu(d, k, c.so); if (t > 0) { const id = H.chuChan(d, c.so, k.so); if (id !== So.toi) m.set(id, (m.get(id) || 0) + t); } }); if (!m.size) return '<p>Chỉ còn phần của tôi chưa đóng.</p>'; return `<p>Sổ không tự gửi. Chép lời nhắn rồi dán vào Zalo, hoặc bấm nhắn tin.</p><ul class="ds">${[...m].map(([id, t]) => { const chu = `${tenN(id)} ơi, ${d.ten} kỳ ${k.so} (${ng(k.ngay)}) còn ${tien(t)} chưa đóng. Khi nào tiện đóng giúp mình nhé. Mã đối chiếu kỳ ${k.so}: ${H.ma(d, k.so)}.`, s = (nguoi(id).sdt || '').replace(/[^\d+]/g, ''); return `<li style="flex-wrap:wrap"><span class="giua" style="flex-basis:100%"><b>${esc(tenN(id))}</b>, thiếu <b class="so dodo">${tien(t)}</b><br><span class="nho">${esc(chu)}</span></span><button class="nut gon" data-a="chep" data-chu="${esc(chu)}">Chép lời nhắn</button>${s ? `<a class="nut gon" href="sms:${s}?body=${encodeURIComponent(chu)}">Nhắn tin</a>` : ''}</li>`; }).join('')}</ul>`; } },
+  phieu: { ten: p => p.f.ph.tieu, than: p => `<img class="phieu" alt="${esc(chuPhieu(p.f.ph))}" src="${vePhieu(p.f.ph)}"><p class="nho">Bấm giữ vào hình để lưu hoặc gửi.</p>`, chan: () => `<div class="cap"><button class="nut chinh" data-a="guiphieu">${!khung && navigator.canShare ? 'Gửi hình' : 'Lưu hình'}</button><button class="nut" data-a="chepphieu">Chép chữ</button></div>` },
+  giay: { ten: p => ({ thoa: 'Giấy thỏa thuận', so: 'Sổ hụi từng kỳ', xa: 'Giấy báo xã' }[p.f.loai]), than: p => `<p class="nho">Mẫu để tham khảo, soạn theo Nghị định 19/2019, chưa có luật sư xem lại. Chỗ chấm chấm là chỗ chưa ghi trong sổ.</p><div class="to">${GIAY[p.f.loai](dayP())}</div>`, chan: () => khung ? '<p class="nho">Trang xem thử này không in được. Muốn in, tải file sổ hụi về máy rồi mở.</p>' : '<button class="nut chinh" data-a="in">In hoặc lưu PDF</button>' },
+  batdau: { ten: 'Dùng sổ của tôi', dau: p => { p.f.ten = ''; }, than: () => `<p>Ba dây hụi mẫu sẽ bị xóa hết. Sổ bắt đầu trống.</p>${oChu('ten', 'Tên của bạn', 'Để ghi vào phiếu và giấy tờ')}`, kq: () => '', duoc: p => !!p.f.ten.trim(), chan: () => nutChinh('Bắt đầu', 'chotbatdau', true) },
+  mofile: { ten: 'Mở sổ đã lưu', dau: p => { p.f.dan = ''; }, than: () => `<p>Sổ đang có trong máy sẽ được thay bằng sổ trong file.</p><label class="o">Chọn file sổ hụi<input type="file" id="o-file" accept=".json,application/json,text/plain"></label><label class="o">Hoặc dán chữ đã chép<textarea id="o-dan" data-f="dan" rows="4"></textarea></label><div id="kq"></div>`, kq: p => p.f.loi ? `<p class="loibao">${esc(p.f.loi)}</p>` : '', duoc: p => !!p.f.dan.trim(), chan: () => nutChinh('Mở sổ này', 'chotmo', true) },
+  luufile: { ten: 'Lưu sổ ra file', than: () => `<p>File chứa hết các dây hụi, người chơi và chữ ký. Cất nơi chỉ bạn xem được.</p>`, chan: () => `<button class="nut chinh" data-a="taifile">Lưu file</button><button class="nut" data-a="chepso">Chép cả sổ thành chữ</button>` }
+};
+const dsTen = () => `<datalist id="dsten">${Object.values(So.nguoi).map(x => `<option value="${esc(x.ten)}">`).join('')}</datalist>`;
+function tinhGiao(p) { const d = So.day.find(x => x.id === p.f.d), k = d.ky[p.f.k - 1], con = H.conGiao(d, k), tru = p.f.tru ? Math.min(con, H.tong(p.f.no, x => x.tien)) : 0; return { con, tru, dua: con - tru }; }
+function thieuNhat(d, so) { const k = d.ky.find(k => thieuT(d, k, so) > 0); return k ? `<button class="nut chinh" data-a="o" data-d="${d.id}" data-k="${k.so}" data-so="${so}">Xem kỳ ${k.so} còn thiếu ${tien(thieuT(d, k, so))}</button>` : ''; }
+
+/* ---------- Tạo dây ---------- */
+function dungDay(f) {
+  const lich = f.nhip === 'nua' ? { kieu: 'nua', am: f.am === '1' } : f.nhip === 'thang' ? { kieu: 'thang', moi: 1, am: f.am === '1' } : f.nhip === 'mua' ? { kieu: 'thang', moi: f.moi || 0, am: f.am === '1' } : { kieu: 'ngay', moi: f.nhip === 'tu' ? f.moi || 0 : +f.nhip };
+  const n = Math.min(Math.max(f.n || 0, 0), 100), khong = f.loai === 'khong';
+  return { id: f.sua || '', ten: (f.ten || '').trim(), loai: f.loai, P: f.P || 0, deu: f.loai === 'deu' ? f.deu || 0 : 0, co: f.coKieu === 'tien' ? f.co || 0 : 0, coKieu: f.coKieu, dauThao: !khong && !!f.dauThao, san: f.loai === 'keu' ? f.san || 0 : 0, tran: f.loai === 'keu' ? f.tran || 0 : 0, tre: f.tre || 0, lich, ngayDau: f.ngayDau, chu: So.toi, chan: Array.from({ length: n }, (_, i) => ({ so: i + 1, chu: [{ tuKy: 1, id: null }] })), ky: [], nhatKy: [], ngung: null };
+}
+function loiDay(f) {
+  if (!f.ten.trim()) return 'Chưa đặt tên dây.';
+  if (f.toiChu === '0' && !f.tenChu.trim()) return 'Chưa ghi tên chủ hụi.';
+  if (!f.P) return 'Chưa ghi tiền một phần hụi.';
+  if (f.P > 1e10) return 'Tiền một phần hụi lớn quá.';
+  if (f.loai === 'deu' && !f.deu) return 'Chưa ghi tiền lời mỗi kỳ.';
+  if (f.loai === 'deu' && f.deu >= f.P) return 'Tiền lời phải nhỏ hơn tiền một phần hụi.';
+  if (!(f.n >= 2 && f.n <= 100)) return 'Số chân từ 2 tới 100.';
+  if ((f.nhip === 'tu' || f.nhip === 'mua') && !(f.moi >= 1 && f.moi <= (f.nhip === 'tu' ? 365 : 24))) return 'Khoảng cách giữa hai kỳ chưa đúng.';
+  if (!f.ngayDau || f.ngayDau < '1990' || f.ngayDau > '2100') return 'Ngày khui kỳ 1 chưa đúng.';
+  if (f.coKieu === 'tien' && !f.co) return 'Chưa ghi tiền cò.';
+  if (f.coKieu === 'tien' && f.co > f.P) return 'Tiền cò lớn hơn một phần hụi.';
+  if (f.loai === 'keu' && f.san >= f.P) return 'Kêu thấp nhất phải nhỏ hơn tiền một phần.';
+  if (f.loai === 'keu' && f.tran && f.tran < f.san) return 'Kêu cao nhất đang nhỏ hơn kêu thấp nhất.';
+  if (f.tre > 20) return 'Lời đóng trễ nhiều nhất là 20% một năm.';
+  if (f.toiChu === '0' && !f.cua.some(i => i <= f.n)) return 'Chưa chọn tôi giữ chân số mấy.';
+  if (f.toiChu === '0' && f.dauThao && f.loai !== 'khong' && f.cua.includes(1)) return 'Chân số 1 là của chủ hụi (đầu thảo), chọn chân khác.';
+  return '';
+}
+function timNguoi(ten_) {
+  const t = ten_.trim().replace(/\s+/g, ' ').slice(0, 60), c = Object.values(So.nguoi).find(x => x.ten.toLowerCase() === t.toLowerCase());
+  if (c) return c.id; if (t.toLowerCase() === 'tôi') return So.toi;
+  const id = maMoi(); So.nguoi[id] = { id, ten: t, sdt: '', cccd: '', sinh: '', o: '' }; return id;
+}
+
+/* ---------- Hỏi sổ ---------- */
+function hoiDap(d) {
+  const K = H.daKhui(d), n = H.soChan(d), k = d.ky[K - 1], ra = [], liet = a => a.length ? a.join(', ') : 'không có ai';
+  if (!k) return [['Bao giờ khui?', `Chưa khui kỳ nào. Kỳ 1 khui ${thu(d.ngayDau).toLowerCase()} ngày ${ng(d.ngayDau)}, ${cachNgay(d.ngayDau)}.`], ['Có bao nhiêu chân?', `Dây có ${n} chân, mỗi phần ${tien(d.P)}.`]];
+  const no = d.chan.filter(c => thieuT(d, k, c.so) > 0), nt = H.tong(no, c => thieuT(d, k, c.so)), toi = d.chan.filter(c => cuaToi(d, c.so));
+  ra.push([`Kỳ ${K} ai hốt, được bao nhiêu?`, `${ten(d, k.chan, k.so)} hốt kỳ ${K}, được ${tien(H.phaiGiao(d, k))}${k.T ? `, kêu ${tien(k.T)}` : ''}${k.co ? `, đã trừ tiền cò ${tien(k.co)}` : ''}.`]);
+  ra.push([laChu(d) ? 'Ai chưa đóng?' : 'Tôi còn thiếu không?', no.length ? `Kỳ ${K}: ${liet(no.map(c => `${ten(d, c.so, K)} còn ${tien(thieuT(d, k, c.so))}`))}. Cộng lại ${tien(nt)}.` : laChu(d) ? `Kỳ ${K} mọi người đã đóng đủ.` : `Kỳ ${K} bạn không còn thiếu.`]);
+  const cu = d.ky.slice(0, -1).flatMap(q => d.chan.filter(c => thieuT(d, q, c.so) > 0).map(c => `${ten(d, c.so, q.so)} thiếu kỳ ${q.so} ${tien(thieuT(d, q, c.so))}`));
+  if (cu.length) ra.push(['Kỳ trước còn ai thiếu?', liet(cu) + '.']);
+  ra.push(['Mỗi người phải đóng bao nhiêu?', `Kỳ ${K}: ${n - K ? `hụi sống đóng ${tien(d.P - k.T)}` : ''}${n - K && K > 1 ? ', ' : ''}${K > 1 ? `hụi chết đóng ${tien(d.P)}` : ''}. Người hốt không đóng.`]);
+  ra.push(['Ai còn sống, ai đã chết?', `Còn sống: ${liet(H.chanSong(d).map(s => ten(d, s)))}. Đã chết: ${liet(d.ky.map(q => ten(d, q.chan)))}.`]);
+  if (toi.length || laChu(d)) { const v = H.tong(toi, c => H.loiLo(d, c.so).loi) + (laChu(d) ? H.tongCo(d) : 0); ra.push(['Tới giờ tôi lời hay lỗ?', `Tính tới kỳ ${K}, bạn ${v < 0 ? 'lỗ' : 'lời'} ${tien(Math.abs(v))}${laChu(d) && H.tongCo(d) ? `, trong đó tiền cò ${tien(H.tongCo(d))}` : ''}.`]); }
+  if (laChu(d)) { const m = H.tienMat(d); ra.push(['Tôi đang giữ hay đang ứng?', m < 0 ? `Bạn đang ứng ra ${tien(-m)}.` : m ? `Bạn đang giữ ${tien(m)} tiền của dây này, gồm cả tiền cò.` : 'Bạn không giữ và cũng không ứng đồng nào.']); }
+  if (conChay(d)) { const x = H.ngayKy(d, K + 1); ra.push(['Bao giờ khui kỳ tới?', `Kỳ ${K + 1} khui ${thu(x).toLowerCase()} ngày ${ng(x)}, ${am(x)}, ${cachNgay(x)}.`]); }
+  return ra;
+}
+
+/* ---------- Phiếu hình ---------- */
+const dauPh = d => [['Dây hụi', d.ten], ['Chủ hụi', nguoi(d.chu).ten]];
+function phDong(d, k, so, x) {
+  const ai = H.chuChan(d, so, k.so), t = H.thieu(d, k, so);
+  return { tieu: 'Phiếu đóng hụi', dong: [...dauPh(d), ['Người đóng', `${ai ? nguoi(ai).ten : 'Chân ' + so} (chân ${so})`], ['Kỳ', `${k.so} trên ${H.soChan(d)}, khui ${ng(k.ngay)}`], ['Kỳ này phải đóng', tien(H.phaiDong(d, k, so))], ['Ngày đóng', `${ng(x.ngay)}, ${x.cach}`], ['Còn thiếu kỳ này', tien(t)]], cong: ['Đã đưa', x.tien], ma: `Mã đối chiếu kỳ ${k.so}: ${H.ma(d, k.so)}`, ky: x.ky };
+}
+function phGiao(d, k) {
+  const n = H.soChan(d), ai = H.chuChan(d, k.chan, k.so), g = H.conHieuLuc(k.giao), con = H.conGiao(d, k);
+  return { tieu: 'Phiếu giao hụi', dong: [...dauPh(d), ['Người hốt', `${ai ? nguoi(ai).ten : 'Chân ' + k.chan} (chân ${k.chan})`], ['Kỳ', `${k.so} trên ${n}, khui ${ng(k.ngay)}`], ['Tiền kêu', tien(k.T)], [`Hụi chết ${k.so - 1} x ${tien(d.P)}`, tien((k.so - 1) * d.P)], [`Hụi sống ${n - k.so} x ${tien(d.P - k.T)}`, tien((n - k.so) * (d.P - k.T))], ['Trừ tiền cò', '−' + tien(k.co)], ...g.map(x => [x.cach === 'trừ nợ' ? 'Đã trừ tiền còn thiếu' : `Đã giao ${ng(x.ngay)}`, tien(x.tien)]), ['Còn phải giao', tien(con)]], cong: ['Người hốt được', H.phaiGiao(d, k)], ma: `Mã đối chiếu kỳ ${k.so}: ${H.ma(d, k.so)}`, ky: g.map(x => x.ky).filter(Boolean).pop() };
+}
+function phBao(d, k) {
+  const n = H.soChan(d), ai = H.chuChan(d, k.chan, k.so);
+  return { tieu: `Báo kết quả kỳ ${k.so}`, dong: [...dauPh(d), ['Ngày khui', `${ng(k.ngay)}, ${am(k.ngay)}`], ['Người hốt', `${ai ? nguoi(ai).ten : ''} (chân ${k.chan})`], ['Tiền kêu', tien(k.T)], ...(n - k.so ? [['Hụi sống đóng', tien(d.P - k.T)]] : []), ...(k.so > 1 ? [['Hụi chết đóng', tien(d.P)]] : []), ['Sau kỳ này còn sống', `${n - k.so} chân`], ...(k.so < n && !d.ngung ? [['Kỳ tới', ng(H.ngayKy(d, k.so + 1))]] : [])], cong: ['Người hốt được', H.phaiGiao(d, k)], ma: `Mã đối chiếu kỳ ${k.so}: ${H.ma(d, k.so)}` };
+}
+function phNguoi(id) {
+  const dong = [['Người chơi', nguoi(id).ten], ['Tính tới ngày', ng(homNay())]]; let t = 0;
+  for (const { d, giu, thieu: th } of cuaNguoi(id)) { t += th; dong.push([null, d.ten]);
+    for (const so of giu) { const L = H.loiLo(d, so); dong.push([`Chân ${so}`, L.xong ? `đã hốt kỳ ${L.ky}` : 'còn sống']); dong.push([L.loi < 0 ? 'Lỗ' : L.xong ? 'Lời' : 'Lời tới giờ', tien(Math.abs(L.loi))]); }
+    d.ky.forEach(k => d.chan.forEach(c => { if (H.chuChan(d, c.so, k.so) === id && thieuT(d, k, c.so) > 0) dong.push([`Thiếu kỳ ${k.so}, chân ${c.so}`, tien(thieuT(d, k, c.so))]); }));
+    if (H.daKhui(d)) dong.push([`Mã đối chiếu kỳ ${H.daKhui(d)}`, H.ma(d, H.daKhui(d))]); }
+  return { tieu: 'Phiếu tổng', dong, cong: ['Còn thiếu cộng lại', t], ma: '' };
+}
+const chuPhieu = p => [p.tieu.toUpperCase(), ...p.dong.map(([a, b]) => a === null ? '\n' + b : `${a}: ${b}`), `${p.cong[0]}: ${tien(p.cong[1])}`, docSoHoa(p.cong[1]), p.ma, So.mau ? '(Sổ mẫu, số đặt ra)' : ''].filter(Boolean).join('\n');
+function vePhieu(p) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), W = 720, F = 'Roboto, "Segoe UI", "Noto Sans", Arial, sans-serif', L = 40;
+  const cat = (t, w, f) => { g.font = f; const a = []; let s = ''; for (const x of String(t).split(' ')) { const n = s ? s + ' ' + x : x; if (g.measureText(n).width > w && s) { a.push(s); s = x; } else s = n; } a.push(s); return a; };
+  const FA = `24px ${F}`, FB = `bold 26px ${F}`, hang = p.dong.map(([a, b]) => a === null ? { dau: cat(b, W - 2 * L, `bold 30px ${F}`) } : (() => { const r = cat(b, 390, FB), l = cat(a, W - 2 * L - Math.max(...r.map(x => { g.font = FB; return g.measureText(x).width; })) - 20, FA); return { l, r }; })());
+  const chu = cat(docSoHoa(p.cong[1]), W - 2 * L, `24px ${F}`);
+  let cao = 120 + 20; hang.forEach(h => cao += h.dau ? h.dau.length * 38 + 26 : Math.max(h.l.length, h.r.length) * 32 + 20); cao += 110 + chu.length * 32 + (p.ma ? 50 : 0) + (p.ky ? 160 : 0) + (So.mau ? 46 : 0) + 24;
+  c.width = W; c.height = cao; g.fillStyle = '#fff'; g.fillRect(0, 0, W, cao); g.strokeStyle = '#d9e6f2'; g.lineWidth = 1; g.beginPath(); for (let i = 20; i < W; i += 24) { g.moveTo(i, 0); g.lineTo(i, cao); } for (let i = 20; i < cao; i += 24) { g.moveTo(0, i); g.lineTo(W, i); } g.stroke();
+  g.fillStyle = '#b01e28'; g.fillRect(0, 0, W, 100); g.fillStyle = '#fff'; g.font = `bold 40px ${F}`; g.textBaseline = 'middle'; g.fillText(p.tieu, L, 52);
+  let y = 130; const nen = h => { g.fillStyle = '#ffffffd9'; g.fillRect(20, y - 6, W - 40, h); };
+  for (const h of hang) { if (h.dau) { const z = h.dau.length * 38 + 26; nen(z); g.fillStyle = '#b01e28'; g.font = `bold 30px ${F}`; h.dau.forEach((t, i) => g.fillText(t, L, y + 30 + i * 38)); y += z; continue; }
+    const z = Math.max(h.l.length, h.r.length) * 32 + 20; nen(z); g.fillStyle = '#4a505c'; g.font = FA; h.l.forEach((t, i) => g.fillText(t, L, y + 18 + i * 32)); g.fillStyle = '#16181d'; g.font = FB; g.textAlign = 'right'; h.r.forEach((t, i) => g.fillText(t, W - L, y + 18 + i * 32)); g.textAlign = 'left'; g.strokeStyle = '#c9d3de'; g.beginPath(); g.moveTo(L, y + z - 9); g.lineTo(W - L, y + z - 9); g.stroke(); y += z; }
+  nen(100 + chu.length * 32); g.fillStyle = '#173a8c'; g.font = `bold 28px ${F}`; g.fillText(p.cong[0], L, y + 38); g.font = `bold 44px ${F}`; g.textAlign = 'right'; g.fillText(tien(p.cong[1]), W - L, y + 40); g.textAlign = 'left'; g.fillStyle = '#4a505c'; g.font = `24px ${F}`; chu.forEach((t, i) => g.fillText(t, L, y + 88 + i * 32)); y += 100 + chu.length * 32;
+  if (p.ma) { nen(50); g.fillStyle = '#16181d'; g.font = `bold 26px ${F}`; g.fillText(p.ma, L, y + 22); y += 50; }
+  if (p.ky) { nen(150); g.fillStyle = '#4a505c'; g.font = `24px ${F}`; g.fillText('Ký tên', L, y + 20); g.strokeStyle = '#12308a'; g.lineWidth = 4; g.lineCap = g.lineJoin = 'round'; p.ky.forEach(n => { g.beginPath(); for (let i = 0; i < n.length; i += 2) g[i ? 'lineTo' : 'moveTo'](W - L - 260 + n[i] * 1.25, y + 10 + n[i + 1] * 1.25); g.stroke(); }); y += 155; }
+  if (So.mau) { g.fillStyle = '#ffc928'; g.fillRect(0, cao - 46, W, 46); g.fillStyle = '#231a00'; g.font = `bold 24px ${F}`; g.textAlign = 'center'; g.fillText('Sổ mẫu, tên và số tiền đặt ra', W / 2, cao - 22); }
+  return c.toDataURL('image/png');
+}
+const blobAnh = u => { const b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: 'image/png' }); };
+let taiVe = null; try { window.claude?.use?.('downloads')?.then?.(x => taiVe = x, () => { }); } catch { }
+async function luuFile(tenf, blob) {
+  try {
+    if (taiVe) { await taiVe.save({ filename: tenf, data: blob }); return bao('Đã lưu ' + tenf); }
+    if (khung) return bao('Trang này không lưu được. Bấm giữ hình, hoặc chép chữ.');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = tenf; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5e3); bao('Đã lưu vào mục Tải xuống');
+  } catch { bao('Chưa lưu được. Thử lại, hoặc chép chữ.'); }
+}
+async function chep(t) { try { await navigator.clipboard.writeText(t); bao('Đã chép. Dán vào Zalo là được.'); } catch { const x = document.createElement('textarea'); x.value = t; (dlg.open ? dlg : document.body).append(x); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { } x.remove(); bao(ok ? 'Đã chép. Dán vào Zalo là được.' : 'Máy không cho chép.'); } }
+
+/* ---------- Giấy in ---------- */
+const cham = (v, n = 24) => v ? esc(v) : '.'.repeat(n);
+const QH = '<p style="text-align:center"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b>Độc lập - Tự do - Hạnh phúc</b></p>';
+const mauDau = () => So.mau ? '<p style="text-align:center"><b>(BẢN MẪU, tên và số tiền đặt ra)</b></p>' : '';
+const hoTen = id => esc(nguoi(id).ten);
+const GIAY = {
+  thoa: d => { const n = H.soChan(d), m = new Map(); d.chan.forEach(c => { const id = H.chuChan(d, c.so); if (id) m.set(id, [...(m.get(id) || []), c.so]); }); const c = nguoi(d.chu); let s = 1;
+    const cachGop = { keu: `Mỗi kỳ, thành viên chưa hốt đưa ra tiền kêu. Ai kêu cao nhất được hốt, bằng nhau thì bốc thăm. Thành viên chưa hốt góp ${tien(d.P)} trừ tiền kêu của kỳ đó. Thành viên đã hốt góp đủ ${tien(d.P)}.${d.san ? ` Kêu thấp nhất ${tien(d.san)}.` : ''}${d.tran ? ` Kêu cao nhất ${tien(d.tran)}.` : ''}`, deu: `Người hốt mỗi kỳ theo thỏa thuận hoặc bốc thăm. Thành viên chưa hốt góp ${tien(d.P - d.deu)} (đã bớt tiền lời ${tien(d.deu)}). Thành viên đã hốt góp đủ ${tien(d.P)}.`, khong: `Người hốt mỗi kỳ theo thỏa thuận hoặc bốc thăm. Mọi thành viên góp ${tien(d.P)}, không có lời.` }[d.loai];
+    return `${QH}${mauDau()}<h2>GIẤY THỎA THUẬN DÂY HỤI</h2><p style="text-align:center">${esc(d.ten)}</p><p>Hôm nay, ngày ...... tháng ...... năm .........., tại ........................................, chúng tôi gồm:</p><h3>1. Chủ hụi</h3><p>Họ tên: <b>${esc(c.ten)}</b>. Số căn cước: ${cham(c.cccd)}. Ngày sinh: ${cham(c.sinh, 14)}. Nơi cư trú: ${cham(c.o, 40)}.</p>
+    <h3>2. Thành viên (${m.size} người, ${n} phần)</h3><table><tr><th>STT</th><th>Họ tên</th><th>Căn cước, ngày sinh</th><th>Nơi cư trú</th><th>Chân số</th><th>Ký tên</th></tr>${[...m].map(([id, a]) => { const p = nguoi(id); return `<tr><td>${s++}</td><td>${hoTen(id)}</td><td>${cham(p.cccd, 12)}<br>${cham(p.sinh, 12)}</td><td>${cham(p.o, 14)}</td><td>${a.join(', ')}</td><td></td></tr>`; }).join('')}</table>
+    <h3>3. Phần hụi và thời gian</h3><p>Mỗi phần hụi: <b>${tien(d.P)}</b> (${docSoHoa(d.P)}). Số phần: ${n}. Số kỳ: ${n}. ${tenLich(d)}. Kỳ 1: ${ng(H.ngayKy(d, 1))}. Kỳ cuối: ${ng(H.ngayKy(d, n))}.</p>
+    <h3>4. Cách góp, cách hốt</h3><p>${cachGop} Người hốt không góp cho chân đang hốt ở kỳ đó. Khi còn một chân chưa hốt thì chân đó nhận kỳ cuối, không chịu lời.</p>${d.dauThao ? '<p>Chủ hụi giữ chân số 1, hốt kỳ đầu và không chịu lời, các kỳ sau góp đủ phần.</p>' : ''}
+    <h3>5. Tiền công của chủ hụi</h3><p>${d.coKieu === 'khong' ? 'Chủ hụi không lấy tiền công.' : `Người hốt trả chủ hụi ${tien(H.tienCo(d))} mỗi lần hốt, trừ vào tiền giao. Chủ hụi hốt thì không trả.`}</p>
+    ${d.loai === 'khong' ? '' : '<h3>6. Lời</h3><p>Lời không vượt quá mức pháp luật cho phép (20% một năm theo Điều 21 Nghị định 19/2019/NĐ-CP). Phần vượt không có hiệu lực.</p>'}
+    <h3>${d.loai === 'khong' ? 6 : 7}. Góp trễ, rút khỏi dây, vi phạm</h3><p>Đến kỳ mà có người chưa góp, chủ hụi góp thay để giao đủ cho người hốt; người chưa góp phải trả lại chủ hụi. ${d.tre ? `Góp trễ chịu lời ${d.tre}% một năm trên số tiền và số ngày trễ.` : 'Lời khi góp trễ theo quy định pháp luật.'}</p><p>Người đã hốt muốn rút phải góp đủ các phần còn lại. Người chưa hốt muốn rút: .................................................................</p><p>Tranh chấp thì thương lượng, hòa giải; không được thì yêu cầu Tòa án giải quyết.</p><p>Giấy này làm thành ...... bản, mỗi bên giữ một bản.</p><div class="ky2"><div><b>Chủ hụi</b><br>(ký, ghi rõ họ tên)</div><div><b>Người làm chứng (nếu có)</b><br>(ký, ghi rõ họ tên)</div></div>`; },
+  xa: () => { const c = nguoi(So.toi), a = baoXa().cua; return `${QH}${mauDau()}<h2>VĂN BẢN THÔNG BÁO VỀ VIỆC TỔ CHỨC DÂY HỤI</h2><p style="text-align:center">Kính gửi: Ủy ban nhân dân xã (phường) ............................................</p><p>Họ tên chủ hụi: <b>${esc(c.ten)}</b>. Số căn cước: ${cham(c.cccd)}. Ngày sinh: ${cham(c.sinh, 14)}. Nơi cư trú: ${cham(c.o, 40)}.</p><p>Theo Điều 14 Nghị định 19/2019/NĐ-CP, tôi thông báo đang tổ chức ${a.length} dây hụi:</p><table><tr><th>Dây hụi</th><th>Bắt đầu</th><th>Kết thúc</th><th class="r">Tổng giá trị các phần hụi tại một kỳ</th><th class="r">Số thành viên</th></tr>${a.map(d => `<tr><td>${esc(d.ten)}</td><td>${ng(H.ngayKy(d, 1))}</td><td>${ng(H.ngayKy(d, H.soChan(d)))}</td><td class="r">${tien(d.P * H.soChan(d))}</td><td class="r">${new Set(d.chan.map(x => H.chuChan(d, x.so)).filter(Boolean)).size}</td></tr>`).join('')}</table><p>Khi các thông tin trên thay đổi, tôi sẽ thông báo bổ sung bằng văn bản.</p><div class="ky2"><div></div><div>............, ngày ...... tháng ...... năm ..........<br><b>Chủ hụi</b><br>(ký, ghi rõ họ tên)</div></div>`; },
+  so: d => `${mauDau()}<h2>SỔ HỤI</h2><p style="text-align:center"><b>${esc(d.ten)}</b><br>Chủ hụi: ${hoTen(d.chu)}. Mỗi phần ${tien(d.P)}, ${H.soChan(d)} chân. ${tenLich(d)}.</p>${d.ky.map(k => { const b = H.canSo(d, k); return `<h3>Kỳ ${k.so}, ngày ${ng(k.ngay)}</h3><p>Người hốt: <b>${esc(H.chuChan(d, k.chan, k.so) ? nguoi(H.chuChan(d, k.chan, k.so)).ten : 'Chân ' + k.chan)}</b> (chân ${k.chan}). Tiền kêu: ${tien(k.T)}. Tiền hốt: ${tien(H.tienHot(d, k.so, k.T))}. Tiền cò: ${tien(k.co)}. Phải giao: ${tien(H.phaiGiao(d, k))}.${laChu(d) ? ` Đã giao: ${tien(b.giao)}${H.conHieuLuc(k.giao).length ? ` (${H.conHieuLuc(k.giao).map(x => ng(x.ngay)).join(', ')})` : ''}.` : ''} Mã đối chiếu: ${H.ma(d, k.so)}.</p><table><tr><th>Chân</th><th>Người góp</th><th class="r">Phải góp</th><th class="r">Đã góp</th><th>Ngày góp</th><th>Ký tên</th></tr>${d.chan.filter(c => laChu(d) || cuaToi(d, c.so, k.so)).map(c => { const a = H.conHieuLuc(k.gop[c.so]), hot = c.so === k.chan, x = hot ? H.conHieuLuc(k.giao) : a; const id = H.chuChan(d, c.so, k.so); return `<tr><td>${c.so}</td><td>${id ? hoTen(id) : ''}</td><td class="r">${hot ? 'hốt' : tien(H.phaiDong(d, k, c.so))}</td><td class="r">${hot ? '' : tien(H.daDong(k, c.so))}</td><td>${x.map(y => ng(y.ngay)).join('<br>')}</td><td>${x.map(y => veNet(y.ky, '')).join('')}</td></tr>`; }).join('')}</table>`; }).join('') || '<p>Chưa khui kỳ nào.</p>'}`
+};
+
+/* ---------- Bấm nút ---------- */
+const lam = (d, chu) => { if (d && chu) ghi(d, chu); luu(); };
+const kyGon = k => k && k.length ? k : null;
+const A = {
+  tab: b => di({ tab: b.t }), lui: () => di({ tab: Xem.day ? 'day' : 'nguoi' }), moday: b => di({ tab: 'day', day: b.d, muc: 'ky', ky: 0 }), monguoi: b => di({ tab: 'nguoi', nguoi: b.n }),
+  moky: b => di({ tab: 'day', day: b.d, muc: 'ky', ky: +b.k }), muc: b => { Xem.muc = b.m; ve(); const t = $('.tabs'); if (t.getBoundingClientRect().top <= 0) t.scrollIntoView(); }, doiky: b => { Xem.ky += +b.v; ve(); },
+  dongtam: () => dongTam(), nghe: b => noi(b.chu), chep: b => chep(b.chu), kylai: () => { P.f.ky = null; ganKy(P); },
+  dat: b => { P.f[b.f] = +b.v; $('#o-' + b.f).value = so3(+b.v); veKq(); }, chon: b => { P.f[b.f] = b.v; if (b.ve !== undefined) { if (P.loai === 'khui') P.f.daBoc = false; veTam(); } else { b.el.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b.el)); veKq(); } },
+  khui: b => mo('khui', { d: b.d }), dong: b => mo('dong', { d: b.d, k: +b.k, so: +b.so }, !!P), giao: b => mo('giao', { d: b.d, k: +b.k }, !!P), o: b => mo('o', { d: b.d, k: +b.k, so: +b.so }, !!P), visao: b => mo('visao', { d: b.d, k: +b.k }), chan: b => mo('chan', { d: b.d || Xem.day, so: +b.so }),
+  tinhthu: b => mo('tinhthu', { d: b.d }), hoiso: b => mo('hoiso', { d: b.d }), ngung: b => mo('ngung', { d: b.d }), doichan: b => mo('doichan', { d: b.d }), ghiten: b => mo('ghiten', { d: b.d }), luatday: b => mo('luatday', { d: b.d }), nhatky: b => mo('nhatky', { d: b.d }), thieutin: b => mo('thieutin', { d: b.d }), nhac: b => mo('nhac', { d: b.d, k: +b.k }), giay: b => mo('giay', { d: b.d, loai: b.loai }),
+  taoday: () => mo('taoday'), tenday: b => mo('tenday', { d: b.d, ten: So.day.find(d => d.id === b.d).ten }), themnguoi: () => mo('nguoi', { ten: '', sdt: '', cccd: '', sinh: '', o: '' }), suanguoi: b => mo('nguoi', { ...nguoi(b.n) }, !!P), batdau: () => mo('batdau'), mofile: () => mo('mofile'), luufile: () => mo('luufile'),
+  suaday: b => { const d = So.day.find(x => x.id === b.d), l = d.lich; mo('taoday', { sua: d.id, ten: d.ten, toiChu: laChu(d) ? '1' : '0', tenChu: laChu(d) ? '' : nguoi(d.chu).ten, loai: d.loai, P: d.P, deu: d.deu, n: H.soChan(d), nhip: l.kieu === 'nua' ? 'nua' : l.kieu === 'thang' ? (l.moi === 1 ? 'thang' : 'mua') : l.moi === 1 || l.moi === 7 ? String(l.moi) : 'tu', moi: l.moi || 5, am: l.am ? '1' : '0', ngayDau: d.ngayDau, dauThao: d.dauThao, coKieu: d.coKieu, co: d.co, san: d.san, tran: d.tran, tre: d.tre, cua: d.chan.filter(c => cuaToi(d, c.so)).map(c => c.so) }); },
+  bot: b => { P.f.n = Math.min(100, Math.max(2, (P.f.n || 0) + +b.v)); $('#o-n').value = P.f.n; if (P.f.toiChu === '0') veTam(); else veKq(); }, cua: b => { const v = +b.v, a = P.f.cua; P.f.cua = a.includes(v) ? a.filter(x => x !== v) : [...a, v]; b.el.setAttribute('aria-pressed', P.f.cua.includes(v)); veKq(); },
+  chotday: () => {
+    const f = P.f, d = dungDay(f), cu = f.sua && So.day.find(x => x.id === f.sua); if (loiDay(f)) return;
+    d.id = d.id || maMoi(); d.chu = f.toiChu === '1' ? So.toi : timNguoi(f.tenChu); if (f.toiChu === '0' && d.chu === So.toi) return bao('Tên chủ hụi đang trùng với tên của bạn.');
+    if (cu && laChu(cu) && f.toiChu === '1') d.chan.forEach((c, i) => { if (cu.chan[i]) c.chu[0].id = H.chuChan(cu, i + 1); });
+    if (f.toiChu === '0') d.chan.forEach(c => { if (f.cua.includes(c.so)) c.chu[0].id = So.toi; });
+    if (d.dauThao) d.chan[0].chu[0].id = d.chu;
+    d.nhatKy = cu ? cu.nhatKy : []; if (cu) So.day[So.day.indexOf(cu)] = d; else So.day.push(d);
+    lam(d, `${cu ? 'Sửa' : 'Ghi'} dây: mỗi phần ${tien(d.P)}, ${H.soChan(d)} chân, ${KIEU[d.loai].toLowerCase()}`); dongHet(); di({ tab: 'day', day: d.id, muc: 'ky', ky: 0 });
+    if (laChu(d) && d.chan.some(c => !H.chuChan(d, c.so))) mo('ghiten', { d: d.id });
+  },
+  themchan: () => { const d = dayP(), t = (P.f.tenMoi || '').trim(); if (!t) return bao('Chưa ghi tên.'); const id = timNguoi(t); let n = +P.f.soc; const so = []; d.chan.forEach(c => { if (n && !H.chuChan(d, c.so)) { c.chu[c.chu.length - 1].id = id; so.push(c.so); n--; } }); lam(d, `Ghi tên ${nguoi(id).ten} giữ chân ${so.join(', ')}`); P.f.tenMoi = ''; P.f.soc = 1; ve(); veTam(); $('.dth', dlg).scrollTop = 0; $('#o-tenMoi')?.focus(); },
+  toinhan: () => { const d = dayP(); d.chan.forEach(c => { if (!H.chuChan(d, c.so)) c.chu[c.chu.length - 1].id = So.toi; }); lam(d, 'Tôi nhận các chân còn trống'); ve(); veTam(); }, bochan: b => { const d = dayP(); d.chan[b.so - 1].chu = [{ tuKy: 1, id: null }]; lam(d, `Bỏ tên ở chân ${b.so}`); ve(); veTam(); },
+  boctham: b => { const x = xetKhui(P), ds = b.bang !== undefined ? x.bang : x.ds, v = boc(ds); if (b.bang === undefined && x.d.loai === 'keu') P.f.keu = {}; P.f.tuChon = v.k; P.f.daBoc = true; veTam(); $('#kq').scrollIntoView({ block: 'center' }); },
+  chotkhui: () => { const x = xetKhui(P), d = x.d; if (!x.nhat || x.loi) return; const keu = x.ds.filter(v => P.f.keu[v.k] > 0).map(v => ({ id: v.id, so: v.chan[0], t: P.f.keu[v.k] })); const k = H.khui(d, x.chan, x.T, P.f.ngay, keu); lam(d, `Khui kỳ ${k.so}: ${ten(d, k.chan)} hốt${k.T ? ', kêu ' + tien(k.T) : ''}${P.f.daBoc ? ' (bốc thăm)' : ''}`); dongHet(); di({ tab: 'day', day: d.id, muc: 'ky', ky: k.so }); bao('Đã chốt người hốt kỳ ' + k.so); },
+  chotdong: () => { const d = dayP(), k = kyP(), so = P.f.so, x = { ngay: P.f.ngay, cach: P.f.cach, ky: kyGon(P.f.ky) }; try { H.dong(d, k, so, P.f.tien, x); } catch (e) { return bao(e.message); } lam(d, `${ten(d, so, k.so)} đóng kỳ ${k.so}: ${tien(P.f.tien)}, ${x.cach}`); const a = k.gop[so]; dongHet(); ve(); mo('phieu', { ph: phDong(d, k, so, a[a.length - 1]) }); bao('Đã ghi vào sổ'); },
+  chotgiao: () => { const d = dayP(), k = kyP(), g = tinhGiao(P), ky = kyGon(P.f.ky), v = P.f.tien || 0; if (v > g.dua || v + g.tru <= 0) return; let c = g.tru, maTru = c ? maMoi() : ''; if (c) { for (const n of P.f.no) { const t = Math.min(c, n.tien); if (t > 0) H.dong(d, d.ky[n.ky - 1], n.so, t, { ngay: P.f.ngay, cach: 'trừ vào tiền hốt', ky: null, tru: maTru }); c -= t; } H.giao(d, k, g.tru, { ngay: P.f.ngay, cach: 'trừ nợ', ky, tru: maTru }); } if (v) H.giao(d, k, v, { ngay: P.f.ngay, cach: P.f.cach, ky }); lam(d, `Giao tiền kỳ ${k.so} cho ${ten(d, k.chan, k.so)}: ${tien(v)}${g.tru ? ', trừ nợ ' + tien(g.tru) : ''}`); dongHet(); ve(); mo('phieu', { ph: phGiao(d, k) }); bao('Đã ghi vào sổ'); },
+  thuhet: b => { const d = So.day.find(x => x.id === b.d), k = d.ky[b.k - 1], a = d.chan.filter(c => H.thieu(d, k, c.so) > 0); hoiLai('Mọi người đóng đủ rồi?', `Ghi ${a.length} chân đã đóng đủ kỳ ${k.so}, cộng lại ${tien(H.thieuKy(d, k))} tiền mặt. Các lần này sẽ không có chữ ký.`, 'Ghi đã đóng đủ', () => { a.forEach(c => H.dong(d, k, c.so, H.thieu(d, k, c.so), { ngay: homNay(), cach: 'tiền mặt', ky: null })); lam(d, `Ghi ${a.length} chân đóng đủ kỳ ${k.so}`); }); },
+  gachdong: b => { const d = dayP(), k = kyP(), so = P.f.so, x = k.gop[so][b.i]; gachBo(d, k, x, `lần đóng ${tien(x.tien)} của ${ten(d, so, k.so)}, kỳ ${k.so}`); }, gachgiao: b => { const d = dayP(), k = kyP(), x = k.giao[b.i]; gachBo(d, k, x, `lần giao ${tien(x.tien)} cho ${ten(d, k.chan, k.so)}, kỳ ${k.so}`); },
+  phieudong: b => { const d = dayP(), k = kyP(), so = P.f.so; mo('phieu', { ph: phDong(d, k, so, k.gop[so][b.i]) }, true); }, phieugiao: () => mo('phieu', { ph: phGiao(dayP(), kyP()) }, true), baoky: b => { const d = So.day.find(x => x.id === b.d); mo('phieu', { ph: phBao(d, d.ky[b.k - 1]) }); }, phieunguoi: b => mo('phieu', { ph: phNguoi(b.n) }),
+  guiphieu: async () => { const b = blobAnh($('img.phieu').src), f = P.f.ph.tieu.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-') + '.png'; if (!khung && navigator.canShare) { try { const x = new File([b], f, { type: 'image/png' }); if (navigator.canShare({ files: [x] })) return await navigator.share({ files: [x] }); } catch (e) { if (e.name === 'AbortError') return; } } luuFile(f, b); }, chepphieu: () => chep(chuPhieu(P.f.ph)),
+  chotdoi: () => { const d = dayP(), so = +P.f.so, c = d.chan[so - 1], cu = H.chuChan(d, so), id = timNguoi(P.f.tenMoi), tu = H.daKhui(d) + 1; if (id === cu) return bao('Người này đang giữ chân đó rồi.'); if (d.dauThao && so === 1 && tu === 1) return bao('Chân số 1 là phần đầu thảo của chủ hụi, khui kỳ 1 xong mới đổi được.'); if (cu === null) c.chu[c.chu.length - 1].id = id; else { const x = c.chu.find(o => o.tuKy === tu); if (x) x.id = id; else c.chu.push({ tuKy: tu, id }); } lam(d, `Chân ${so} đổi từ ${tenN(cu) || 'chưa ghi tên'} sang ${tenN(id)}, từ kỳ ${tu}`); dongHet(); ve(); bao('Đã đổi người giữ chân ' + so); },
+  ngungthat: () => { const d = dayP(); hoiLai('Ngưng dây này?', 'Dây sẽ không khui thêm kỳ nào. Vẫn xem được sổ và ghi các khoản còn thiếu. Muốn chạy lại thì bấm Cho dây chạy lại.', 'Ngưng dây', () => { d.ngung = { ngay: homNay() }; lam(d, 'Ngưng dây hụi'); }, { xoa: 1 }); }, chaylai: () => { const d = dayP(); d.ngung = null; lam(d, 'Cho dây chạy lại'); dongHet(); ve(); },
+  gachky: b => { const d = So.day.find(x => x.id === b.d), K = H.daKhui(d), k = d.ky[K - 1], dinh = d.ky.some(q => q !== k && [...Object.values(q.gop).flat()].some(x => !x.huy && x.tru && k.giao.some(g => g.tru === x.tru && !g.huy))); hoiLai(`Gạch bỏ kỳ ${K}?`, `${esc(ten(d, k.chan))} hốt, kêu ${tien(k.T)}. Đã thu ${tien(H.daThuKy(d, k))}, đã giao ${tien(H.daGiao(k))}. Gạch bỏ là các khoản này không còn tính, phải ghi lại từ đầu.${dinh ? ' Phần trừ nợ kỳ trước cũng bỏ theo.' : ''} Nhật ký vẫn giữ dấu.`, 'Gạch bỏ kỳ này', () => { const maTru = new Set(k.giao.map(g => g.tru).filter(Boolean)); d.ky.forEach(q => Object.values(q.gop).flat().forEach(x => { if (maTru.has(x.tru)) x.huy = luc(); })); const n = `Gạch bỏ kỳ ${K}: ${ten(d, k.chan, K)} hốt, kêu ${tien(k.T)}, đã thu ${tien(H.daThuKy(d, k))}, đã giao ${tien(H.daGiao(k))}`; d.ky.pop(); d.chan.forEach(c => { c.chu.forEach(o => { if (o.tuKy > K) o.tuKy = K; }); c.chu = c.chu.filter((o, i, a) => i === a.length - 1 || a[i + 1].tuKy !== o.tuKy); }); lam(d, n); Xem.ky = K; }, { xoa: 1 }); },
+  chotten: () => { const d = dayP(); lam(d, `Đổi tên dây từ ${d.ten}`); d.ten = P.f.ten.trim(); luu(); dongHet(); ve(); },
+  xoaday: b => { const d = So.day.find(x => x.id === b.d), ids = new Set(d.chan.flatMap(c => c.chu.map(o => o.id)).concat(d.chu)), rieng = [...ids].filter(i => i && i !== So.toi && !So.day.some(q => q !== d && (q.chu === i || q.chan.some(c => c.chu.some(o => o.id === i))))); hoiLai('Xóa hẳn dây này?', `Xóa <b>${esc(d.ten)}</b> cùng mọi lần đóng, lần giao, chữ ký và nhật ký. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hẳn', p => { So.day = So.day.filter(q => q !== d); if (p.f.tichv) rieng.forEach(i => delete So.nguoi[i]); Xem.day = null; di({ tab: 'day' }); }, { xoa: 1, tich: rieng.length ? `Xóa luôn ${rieng.length} người chỉ chơi dây này` : '', tichv: true }); },
+  dontrong: () => { const a = Object.values(So.nguoi).filter(p => p.id !== So.toi && !cuaNguoi(p.id).length); hoiLai('Dọn người không chơi dây nào?', `Xóa ${a.length} người: ${a.map(p => esc(p.ten)).join(', ')}.`, 'Xóa', () => a.forEach(p => delete So.nguoi[p.id]), { xoa: 1 }); }, xoanguoi: () => { const id = P.f.id; delete So.nguoi[id]; luu(); dongHet(); di({ tab: 'nguoi' }); },
+  chotnguoi: () => { const f = P.f, t = f.ten.trim(), trung = Object.values(So.nguoi).find(x => x.id !== f.id && x.ten.toLowerCase() === t.toLowerCase()); if (trung) return bao('Đã có người tên này. Ghi thêm cho khác, ví dụ: Chị Ba chợ.'); const id = f.id || maMoi(); So.nguoi[id] = { id, ten: t.slice(0, 60), sdt: (f.sdt || '').trim(), cccd: (f.cccd || '').trim(), sinh: (f.sinh || '').trim(), o: (f.o || '').trim() }; luu(); if (choChong.length) { ve(); dongTam(); } else { dongHet(); if (Xem.nguoi || f.id) ve(); else di({ tab: 'nguoi', nguoi: id }); } bao('Đã lưu'); },
+  chotbatdau: () => { So = soMoi(P.f.ten.trim()); luu(); dongHet(); di({ tab: 'nay' }); }, xoahet: () => hoiLai('Xóa hết sổ trong máy?', `Xóa ${So.day.length} dây hụi và mọi người chơi. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hết', () => { So = soMoi(nguoi(So.toi).ten); try { localStorage.removeItem(KHO + '_hu'); } catch { } di({ tab: 'nay' }); }, { xoa: 1 }),
+  dongy: () => { const p = P; if (p.daLam) return; p.daLam = true; p.f.lam(p); luu(); dongHet(); ve(); },
+  taifile: () => luuFile(`so-hui-${homNay()}.json`, new Blob([JSON.stringify(So)], { type: 'application/json' })), chepso: () => chep(JSON.stringify(So)), chephu: () => chep(coSoHu()),
+  chotmo: () => { try { So = kiemSo(JSON.parse(P.f.dan)); } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } luu(); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
+  in: () => { $('#in').innerHTML = $('.to', dlg).outerHTML; document.body.classList.add('dangin'); dlg.close(); try { print(); } catch { } document.body.classList.remove('dangin'); $('#in').innerHTML = ''; dlg.showModal(); }
+};
+function hoiLai(ten_, chu, nut, lam_, them = {}) { mo('xacnhan', { ten: ten_, chu, nut, lam: lam_, ...them }, !!P); }
+function gachBo(d, k, x, t) {
+  hoiLai('Gạch bỏ?', `Gạch bỏ ${esc(t)}. Số tiền này không còn tính nữa.${x.tru ? ' Đây là khoản trừ nợ vào tiền hốt, nên gạch bỏ cả hai bên.' : ''}`, 'Gạch bỏ', () => { x.huy = luc(); if (x.tru) d.ky.forEach(q => [...Object.values(q.gop).flat(), ...q.giao].forEach(y => { if (y.tru === x.tru) y.huy = x.huy; })); ghi(d, 'Gạch bỏ ' + t); }, { xoa: 1 });
+}
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; e.preventDefault(); const f = A[b.dataset.a]; if (f) f({ ...b.dataset, el: b }); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-a]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+document.addEventListener('input', e => {
+  const o = e.target; if (!P || !o.dataset) return; const k = o.dataset.f;
+  if (o.dataset.tien !== undefined) { const s = o.value.replace(/\D/g, '').slice(0, 12), v = s ? +s : 0; o.value = s ? so3(v) : ''; if (o.dataset.keu) { P.f.keu[o.dataset.keu] = v; P.f.tuChon = null; P.f.daBoc = false; } else P.f[k] = v; }
+  else if (o.dataset.so !== undefined) { const s = o.value.replace(/\D/g, '').slice(0, 3); o.value = s; P.f[k] = +s; }
+  else if (o.type === 'checkbox') { P.f[k] = o.checked; if (k === 'tru') { P.f.tien = tinhGiao(P).dua; veTam(); return; } }
+  else if (k) P.f[k] = o.value; else return;
+  veKq();
+});
+document.addEventListener('change', async e => { if (e.target.id === 'o-file' && e.target.files[0]) { try { P.f.dan = await e.target.files[0].text(); P.f.loi = ''; $('#o-dan').value = P.f.dan.slice(0, 200) + (P.f.dan.length > 200 ? '…' : ''); veKq(); } catch { bao('Không đọc được file.'); } } if (e.target.id === 'o-n' && P?.f.toiChu === '0') veTam(); });
+
+/* ---------- Sổ mẫu: tên và tiền đều đặt ra, ngày tính theo hôm nay ---------- */
+function soMau() {
+  const s = soMoi('Tám Lúa'); s.mau = true; const nay = homNay(), them = (id, t, so) => (s.nguoi[id] = { id, ten: t, sdt: '0900555' + so, cccd: '', sinh: '', o: '' });
+  ['Cô Sáu Hạnh', 'Chú Tư Lực', 'Thím Ba Nga', 'Anh Út Tài', 'Dì Năm Thơm', 'Bác Hai Đức', 'Chị Mười Duyên', 'Anh Chín Phát', 'Cậu Bảy Hòa', 'Chị Lành'].forEach((t, i) => them('m' + (i + 1), t, '0' + String(10 + i)));
+  const chan = a => a.map((id, i) => ({ so: i + 1, chu: [{ tuKy: 1, id }] })), nen = { deu: 0, co: 0, coKieu: 'khong', dauThao: true, san: 0, tran: 0, tre: 0, chu: 'toi', ngung: null };
+  const net = i => [[20, 60, 35 + i, 25, 50, 70, 65, 30 + i * 2, 80, 62, 100, 45], [90, 70, 130, 40 + i, 150, 66, 178, 52]];
+  const d1 = { ...nen, id: 'maua', ten: 'Hụi tháng xóm chợ', loai: 'keu', P: 2e6, coKieu: 'nua', tre: 10, lich: { kieu: 'thang', moi: 1, am: true }, ngayDau: '', chan: chan(['toi', 'm1', 'm2', 'm3', 'm4', 'm5', 'm1', 'm6', 'm7', 'm8', 'm5', 'm9']), nhatKy: [], ky: [] };
+  let dau_ = ''; for (let lui = 3; lui < 8 && !dau_; lui++) for (let i = 112; i < 124; i++) { const x = H.cong(nay, -lui - i); if (H.ngayKy({ ...d1, ngayDau: x }, 5) === H.cong(nay, -lui) && H.amLich(x).d < 29) { dau_ = x; break; } } d1.ngayDau = dau_ || H.cong(nay, -121);
+  const d2 = { ...nen, id: 'maub', ten: 'Hụi tuần tổ may', loai: 'deu', P: 5e5, deu: 1e4, coKieu: 'tien', co: 1e5, lich: { kieu: 'ngay', moi: 7 }, ngayDau: H.cong(nay, -21), chan: chan(['toi', 'm3', 'm4', 'm6', 'm7', 'm8', 'm9', 'm2', 'm5', 'm1']), nhatKy: [], ky: [] };
+  const t3 = H.tach(H.cong(nay, -1)), d3 = { ...nen, id: 'mauc', ten: 'Hụi chị Lành', loai: 'keu', P: 1e6, coKieu: 'nua', chu: 'm10', lich: { kieu: 'thang', moi: 1, am: false }, ngayDau: '', chan: chan(['m10', 'm2', null, null, null, 'toi', null, null, null, null, null, null, null, null, null]), nhatKy: [], ky: [] };
+  { let m = t3.m - 2, y = t3.y; if (m < 1) { m += 12; y--; } d3.ngayDau = H.ghep({ d: Math.min(t3.d, 28), m, y }); }
+  const kh = (d, a) => a.forEach(([c, T, thieu_, keu]) => { const i = H.daKhui(d) + 1, ngay = H.ngayKy(d, i), k = H.khui(d, c, T, ngay, keu || []); d.nhatKy.push({ t: '19:00 ' + ng(ngay), chu: `Khui kỳ ${i}: chân ${c} hốt, kêu ${tien(k.T)}` });
+    d.chan.forEach(x => { if (d.chu !== 'toi' && H.chuChan(d, x.so) !== 'toi') return; const p = H.phaiDong(d, k, x.so), t = thieu_[x.so] ?? 0, v = Math.round(p * (1 - t)); if (v > 0) H.dong(d, k, x.so, v, { ngay, cach: x.so % 3 ? 'tiền mặt' : 'chuyển khoản', ky: x.so % 4 ? net(x.so) : null }); });
+    if (!thieu_.giu && d.chu === 'toi') H.giao(d, k, H.phaiGiao(d, k), { ngay, cach: 'tiền mặt', ky: net(c) }); });
+  kh(d1, [[1, 0, {}], [3, 250000, {}, [{ id: 'm2', so: 3, t: 250000 }, { id: 'm4', so: 5, t: 220000 }]], [5, 240000, { 10: .5 }, [{ id: 'm4', so: 5, t: 240000 }, { id: 'm7', so: 9, t: 200000 }]], [2, 200000, {}, [{ id: 'm1', so: 2, t: 200000 }, { id: 'm7', so: 9, t: 180000 }]], [9, 210000, { 4: 1, 6: 1, 10: 1, 11: 1, 12: .4, giu: 1 }, [{ id: 'm7', so: 9, t: 210000 }, { id: 'm1', so: 7, t: 190000 }, { id: 'm9', so: 12, t: 150000 }]]]);
+  kh(d2, [[1, 0, {}], [4, 0, {}], [8, 0, { 6: 1 }]]);
+  kh(d3, [[1, 0, {}], [2, 100000, {}], [7, 90000, { 6: 1 }]]);
+  s.day = [d1, d2, d3]; return s;
+}
+
+/* ---------- Mở sổ ---------- */
+function batDau(giuLai) {
+  let hu = false;
+  try { const t = localStorage.getItem(KHO); if (t) So = kiemSo(JSON.parse(t)); } catch { hu = true; }
+  if (hu) try { const t = localStorage.getItem(KHO); if (t) localStorage.setItem(KHO + '_hu', t); } catch { }
+  if (!So) So = soMau();
+  luu(); theoHash(); if (giuLai?.xem) Object.assign(Xem, giuLai.xem); ve(true);
+  if (hu) bao('Sổ cũ máy đọc không được, vẫn còn cất. Xem ở mục Giúp đỡ.');
+}
+window.claude?.hot?.snapshot?.(() => ({ xem: Xem }));
+if (!khung && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if (window.claude?.hot?.ready) window.claude.hot.ready(batDau); else batDau(window.claude?.hot?.data);
+</script>
+</body>
+</html>
