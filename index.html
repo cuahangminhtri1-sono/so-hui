@@ -174,7 +174,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2027-01-01-HUI9";
+window.APP_BUILD = "2027-01-01-HUI10";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -2162,7 +2162,7 @@ Object.assign(TAM, {
     },
     kq: p => {
       const l = gopP(), f = p.f, e = loiKhatO(p); if (e) return `<p class="loibao">${e}</p>`; const q = f.q, d = denKhat(l, f), tre = GOP.loiTre(l, homNay()), chot = GOP.hanKy({ ...l, khat: [...(l.khat || []), { m: '~', so: f.k.so, kieu: f.kieu, den: f.den, k: f.lui, tien: 0 }] }).slice(-1)[0].han;
-      return `${q.hen && !f.tien ? `<span class="chip"><button type="button" data-a="dat" data-f="tien" data-v="${q.hen}">Thêm lời theo mức đã hẹn: ${tien(q.hen)}</button></span>` : ''}<p class="chu">Kỳ ${f.k.so} hẹn lại ngày <b>${ng(d)}</b>, trả ${tien(f.k.thieu + (f.tien || 0))}.${f.kieu === 'ca' ? ` Các kỳ sau lùi theo, kỳ chót là ngày ${ng(chot)}.` : ''}${f.kieu === 'mot' && f.k.mot[1] === d ? ` Ngày đó trả luôn hai kỳ.` : ''}${tre ? ` Khất rồi thì sổ bỏ lời trễ của kỳ này.` : ''}</p>`;
+      return `${q.hen && !f.tien ? `<span class="chip" style="margin-bottom:10px"><button type="button" data-a="dat" data-f="tien" data-v="${q.hen}">Thêm lời theo mức đã hẹn: ${tien(q.hen)}</button></span>` : ''}<p class="chu">Kỳ ${f.k.so} hẹn lại ngày <b>${ng(d)}</b>, trả ${tien(f.k.thieu + (f.tien || 0))}.${f.kieu === 'ca' ? ` Các kỳ sau lùi theo, kỳ chót là ngày ${ng(chot)}.` : ''}${f.kieu === 'mot' && f.k.mot[1] === d ? ` Ngày đó trả luôn hai kỳ.` : ''}${tre ? ` Khất rồi thì sổ bỏ lời trễ của kỳ này.` : ''}</p>`;
     },
     duoc: p => !loiKhatO(p), chan: p => p.f.k ? nutChinh('Ghi vào sổ', 'chotkhat') : '', sau: ganKy
   },
@@ -2310,7 +2310,7 @@ Object.assign(A, {
 });
 /* ---------- Bỏ vào lịch điện thoại: mở Lịch Google, điền sẵn, người dùng tự bấm Lưu ---------- */
 function linkLich(ten_, ngay_, ghiChu, lap) {
-  const d = s => s.replace(/-/g, ''), q = new URLSearchParams({ action: 'TEMPLATE', text: ten_, dates: `${d(ngay_)}/${d(H.cong(ngay_, 1))}`, details: ghiChu }); if (lap) q.set('recur', 'RRULE:' + lap); return 'https://calendar.google.com/calendar/render?' + q;
+  const d = s => s.replace(/-/g, ''), q = new URLSearchParams({ action: 'TEMPLATE', text: ten_, dates: `${d(ngay_)}/${d(H.cong(ngay_, 1))}`, details: ghiChu }); if (lap) q.set('recur', 'RRULE:' + lap); return 'https://calendar.google.com/calendar/render?' + String(q).replace(/%C2%A0/g, '%20').replace(/\+/g, '%20');   // app Lịch trên Android không hiểu dấu cộng là khoảng trắng
 }
 /* lịch dương đều đặn thì lặp cho hết dây; lịch âm, nửa tháng thì từng kỳ, vì lịch Google không lặp theo âm lịch */
 function lapLich(l, ngay_, con) {
@@ -2907,7 +2907,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI9";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI10";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -2989,7 +2989,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI9", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI10", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -3958,7 +3958,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI9", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI10", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
