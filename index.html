@@ -174,7 +174,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2026-12-31-HUI2";
+window.APP_BUILD = "2026-12-31-HUI3";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -868,7 +868,7 @@ const CAMNANG = [
   ['Ghi lộn thì sửa sao?', 'Gạch bỏ rồi ghi lại. Sổ giữ dấu trong nhật ký.', ['Lộn một lần đóng hay giao tiền: mở ô đó, bấm <b>Gạch bỏ</b>.', 'Lộn người hốt hay tiền kêu: vào <b>Giấy tờ</b>, bấm <b>Gạch bỏ kỳ</b>. Chỉ gạch được kỳ mới khui sau cùng.']],
   ['Trong sổ còn gì nữa?', 'Bốn chỗ hay dùng, mở dây hụi là thấy.', ['<b>Hỏi sổ</b>: bấm vào câu hỏi như ai chưa đóng, tới giờ tôi lời hay lỗ. Sổ trả lời, có nút đọc cho nghe.', '<b>Tính thử nếu hốt kỳ này</b>: hiện ở kỳ chưa khui. Ghi thử tiền kêu để biết cầm về bao nhiêu, rốt cuộc lời hay lỗ.', '<b>Báo cho cả dây</b> và <b>Phiếu</b>: ra hình hoặc chữ để gửi Zalo.', '<b>Cả dây</b>: một tấm bảng, thấy hết mọi chân, mọi kỳ.']],
   ['Mở sổ trên nhiều máy được không?', 'Được. Máy nào cũng đăng nhập cùng một tài khoản là thấy như nhau.', ['Máy này ghi xong, máy kia tự đổi theo trong giây lát.', 'Mất mạng vẫn ghi được. Có mạng lại là sổ tự gửi lên. Lần đầu mở trên máy mới thì phải có mạng.', 'Hai máy cùng thu tiền của hai người khác nhau thì sổ giữ đủ cả hai. Lỡ hai máy ghi trùng một khoản, trang Hôm nay chỉ ra chỗ dư để gạch bớt.', 'Bao nhiêu dây, bao nhiêu người chơi cũng ghi được. Một dây tới 1.000 chân.', 'Lúc ghi đóng tiền hay giao tiền, bấm <b>Chụp hoặc chọn hình</b> để kèm biên nhận, hình chuyển khoản. Hình nằm ở kho riêng trên máy chủ nên sổ không nặng thêm. Hình của khoản đã xóa thì sổ tự dọn.']],
-  ['Gửi link cho hụi viên xem và ký ra sao?', 'Mở dây, vào Giấy tờ, bấm Link cho hụi viên xem và ký.', ['Bấm <b>Gửi link</b> ở tên từng người rồi chọn Zalo. Người đó không cần tài khoản, bấm link là mở.', 'Họ thấy phần của mình, đọc giấy thỏa thuận, ký bằng ngón tay: ký thỏa thuận, ký đã đóng, ký đã nhận tiền hốt. Chữ ký về sổ của bạn liền.', 'Sổ đổi tới đâu, link đổi tới đó, khỏi gửi lại.', 'Link không hiện số điện thoại, căn cước, tiền thiếu của người khác. Tên người khác chỉ hiện khi bạn cho phép.', 'Giấy nào cũng gửi bằng link được: giấy thỏa thuận, sổ từng kỳ, phiếu đóng tiền, phiếu giao tiền. Bấm <b>Gửi link</b> ở tờ nào thì link mở đúng tờ đó. Riêng giấy báo xã có số căn cước nên chỉ in.', 'Lỡ gửi nhầm thì bấm <b>Tắt link</b>.', 'Đổi luật của dây hoặc đổi số tiền thì chữ ký cũ không còn tính cho chỗ đó, phải ký lại.']],
+  ['Gửi link cho hụi viên xem và ký ra sao?', 'Mở dây, vào Giấy tờ, bấm Link cho hụi viên xem và ký.', ['Bấm <b>Gửi link</b> ở tên từng người rồi chọn Zalo. Người đó không cần tài khoản, bấm link là mở.', 'Họ thấy phần của mình, đọc giấy thỏa thuận, ký bằng ngón tay: ký thỏa thuận, ký đã đóng, ký đã nhận tiền hốt. Chữ ký về sổ của bạn liền.', 'Sổ đổi tới đâu, link đổi tới đó, khỏi gửi lại.', 'Máy nào ký hay bỏ số đầu tiên thì giữ link đó. Có máy khác giành link thì người đó mở link ra là thấy.', 'Link không hiện số điện thoại, căn cước, tiền thiếu của người khác. Tên người khác chỉ hiện khi bạn cho phép.', 'Giấy nào cũng gửi bằng link được: giấy thỏa thuận, sổ từng kỳ, phiếu đóng tiền, phiếu giao tiền. Bấm <b>Gửi link</b> ở tờ nào thì link mở đúng tờ đó. Riêng giấy báo xã có số căn cước nên chỉ in.', 'Lỡ gửi nhầm thì bấm <b>Tắt link</b>.', 'Đổi luật của dây hoặc đổi số tiền thì chữ ký cũ không còn tính cho chỗ đó, phải ký lại.']],
   ['Bỏ kín tiền kêu là sao?', 'Tay em tự gõ số tiền kêu trên điện thoại của mình, tới giờ mới mở ra.', ['Mở dây, tới kỳ sắp khui, bấm <b>Cho tay em bỏ kín qua link</b>, chọn ngày giờ mở rồi gửi link cho từng người.', 'Trước giờ mở, chủ hụi chỉ thấy ai đã bỏ, không thấy số. Máy chủ khóa số lại chứ không phải chỉ giấu trên màn hình.', 'Tới giờ là khóa sổ. Ai có link cũng thấy đủ mọi số, bấm <b>Khui theo kết quả này</b> là xong.', 'Kêu bằng nhau thì ai bỏ trước được hốt.', 'Mỗi link do một điện thoại giữ. Có máy khác mở link rồi giành bỏ số thì người đó thấy ngay, và lúc mở kết quả ai cũng thấy link đã đổi máy.', 'Người không xài điện thoại thông minh thì bấm <b>Ghi giùm</b>. Số ghi giùm thì chủ hụi biết, và kết quả ghi rõ là ghi giùm.']],
   ['Gói tháng tính sao?', 'Vào Giúp đỡ, bấm Gói tháng và gia hạn.', ['Tài khoản mới được dùng thử, không mất tiền.', 'Quét mã chuyển tiền đúng số và đúng nội dung, bấm <b>Tôi đã chuyển tiền</b>. Duyệt xong là gói tự mở.', 'Hết hạn thì sổ không mất. Vẫn xem được, gia hạn xong ghi tiếp.']],
   ['Tôi chỉ là hụi viên, dùng được không?', 'Được. Khi ghi dây, chọn chủ hụi là Người khác.', ['Mỗi kỳ ghi ai hốt, kêu bao nhiêu. Sổ tính ra tôi phải đóng bao nhiêu.', 'Sổ chỉ theo dõi thiếu đủ phần của tôi, không theo dõi người khác.']]
@@ -890,7 +890,8 @@ function ve(len) {
   const t = XEM && (LX.tt !== 'co' || (!Xem.day && Xem.tab !== 'day')) ? trangXemNay() : DL.taiDau && Xem.tab !== 'giup' ? trangTai() : Xem.day ? trangDay() : Xem.nguoi ? trangNguoi() : { nay: trangNay, day: trangDays, nguoi: trangNguois, giup: trangGiup }[Xem.tab]();
   const muc = XEM ? [['nay', 'nha', 'Của tôi'], ['day', 'vong', 'Dây hụi']] : [['nay', 'nha', 'Hôm nay'], ['day', 'vong', 'Dây hụi'], ['nguoi', 'nguoi', 'Người chơi'], ['giup', 'giup', 'Giúp đỡ']], cu = Xem.day ? 'day' : Xem.nguoi ? 'nguoi' : Xem.tab;
   const cx = $('.cuon')?.scrollLeft, cy = $('.cuon')?.scrollTop;
-  $('#app').innerHTML = t; if (XEM) locXem($('#app')); $('#day').hidden = XEM && LX.tt !== 'co';
+  const o = $('#app'), tatca = () => [...o.querySelectorAll('details')], mo_ = len ? [] : tatca().map(x => [x.open, x.querySelector('summary')?.textContent]), g = document.activeElement, go_ = !len && g && g.id && o.contains(g) && g.matches('input') ? [g.id, g.selectionStart, g.selectionEnd] : null;
+  o.innerHTML = t; if (mo_.some(x => x[0])) { const m = tatca(); mo_.forEach((x, i) => { const e = x[0] && (m.length === mo_.length ? m[i] : m.find(y => y.querySelector('summary')?.textContent === x[1])); if (e) e.open = true; }); } if (go_) { const e = document.getElementById(go_[0]); if (e) { e.focus({ preventScroll: true }); try { e.setSelectionRange(go_[1], go_[2]); } catch { } } } if (XEM) locXem($('#app')); $('#day').hidden = XEM && LX.tt !== 'co';
   $('#day').innerHTML = `<div ${XEM ? 'style="grid-template-columns:1fr 1fr"' : ''}>${muc.map(([k, h, n]) => `<button data-a="tab" data-t="${k}" ${cu === k ? 'aria-current="page"' : ''}>${hinh(h)}${n}</button>`).join('')}</div>`;
   if (len) scrollTo(0, 0);
   const c = $('.cuon'); if (c) { if (cx !== undefined && !len) { c.scrollLeft = cx; c.scrollTop = cy; } else { const d = So.day.find(x => x.id === Xem.day); c.scrollLeft = Math.max(0, ((H.daKhui(d) - 1) % 24 - 2) * 58); } }
@@ -1319,7 +1320,7 @@ const A = {
   xoahet: () => hoiLai('Xóa hết sổ?', `Xóa ${So.day.length} dây hụi, mọi người chơi, chữ ký và link đã gửi, ở mọi máy. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hết', () => { const t = So.nguoi.toi; So = soMoi(t.ten); So.nguoi.toi = t; So.chuKy = {}; try { localStorage.removeItem(KHO + '_hu'); } catch { } di({ tab: 'nay' }); }, { xoa: 1 }),
   dongy: () => { const p = P; if (p.daLam) return; p.daLam = true; p.f.lam(p); luu(); dongHet(); ve(); if (P === null) choVe.size && setTimeout(doiTheo, 0); },
   taifile: () => luuFile(`so-hui-${homNay()}.json`, new Blob([JSON.stringify(So)], { type: 'application/json' })), chepso: () => chep(JSON.stringify(So)), chephu: () => chep(coSoHu()),
-  chotmo: () => { try { const cu = So.mau, x = kiemSo(JSON.parse(P.f.dan)); if (!x.nguoi.toi || x.toi !== 'toi') throw new Error('File này không phải sổ hụi.'); x.mau = cu; x.chuKy = x.chuKy || {}; So = x; } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } luu(); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
+  chotmo: () => { try { const cu = So.mau, x = kiemSo(JSON.parse(P.f.dan)); if (!x.nguoi.toi || x.toi !== 'toi') throw new Error('File này không phải sổ hụi.'); x.mau = cu; x.chuKy = x.chuKy || {}; /* link và phiên bỏ kín gắn với tài khoản: chỉ giữ cái đang có thật trong sổ này */ for (const p of Object.values(x.nguoi)) if (p.link && So.nguoi[p.id]?.link !== p.link) delete p.link; for (const d of x.day) { const c = So.day.find(q => q.id === d.id); if (c?.kin) d.kin = c.kin; else delete d.kin; } So = x; } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } luu(); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
   in: () => { $('#in').innerHTML = $('.to', dlg).outerHTML; document.body.classList.add('dangin'); dlg.close(); try { print(); } catch { } document.body.classList.remove('dangin'); $('#in').innerHTML = ''; dlg.showModal(); }
 };
 function hoiLai(ten_, chu, nut, lam_, them = {}) { mo('xacnhan', { ten: ten_, chu, nut, lam: lam_, ...them }, !!P); }
@@ -1419,7 +1420,7 @@ Object.assign(TAM, {
     dau: p => { const d = dayP(); p.f.k = p.f.k || H.daKhui(d) + 1; const x = kinCua(d, p.f.k), hen = H.ngayKy(d, p.f.k), nay = homNay(), t = new Date(); if (x) { const y = new Date(x.mo); p.f.ngay = isoCua(x.mo); p.f.gio = `${p2(y.getHours())}:${p2(y.getMinutes())}`; theoCo(x.m); if (x.mo <= Date.now()) napKq(x.m); } else { p.f.ngay = hen > nay ? hen : nay; p.f.gio = '19:00'; if (p.f.ngay === nay && t.getHours() >= 18) { const s = new Date(Date.now() + 36e5); p.f.ngay = isoCua(s.getTime()); p.f.gio = `${p2(s.getHours())}:${p2(s.getMinutes())}`; } } },
     than: p => {
       const d = dayP(), x = kinP(), ky = p.f.k; if (!x || p.f.doi) return `${p.f.doi ? '' : `<p>Kỳ này ai muốn hốt thì tự bỏ số tiền kêu, tới giờ mới mở ra xem.</p>${MOKIN}`}<div class="cap">${oChu('ngay', 'Ngày mở', '', 'date')}${oChu('gio', 'Giờ mở', '', 'time')}</div>`;
-      if (x.mo <= Date.now()) { const q = KN.kq[x.m]; return q?.xong ? bangKq(d, ky, q, x.m) : `<p style="text-align:center;padding:24px 0">${q?.loi === 'mang' ? 'Mạng yếu, chưa lấy được kết quả.' : 'Đang mở kết quả'}</p>${q?.loi === 'mang' ? '<button class="nut" data-a="kinlai">Thử lại</button>' : ''}`; }
+      if (x.mo <= Date.now()) { const q = KN.kq[x.m]; return q?.xong ? bangKq(d, ky, q, x.m) : `<p style="text-align:center;padding:24px 0">${q?.loi === 'mang' ? 'Mạng yếu, chưa lấy được kết quả.' : 'Đang mở kết quả'}</p>${q?.loi === 'mang' ? '<button class="nut" data-a="kinlai">Thử lại</button>' : ''}${q?.loi === 'chua' && Date.now() - x.mo > 6e5 ? '<p>Phiên bỏ kín này không còn trên máy chủ, thường là do sổ vừa chuyển sang tài khoản khác.</p><button class="nut" data-a="bokin">Bỏ phiên này</button>' : ''}`; }
       const co = KN.co[x.m] || {}, ds = nguoiKeu(d), da = ds.filter(v => co[v.k]).length;
       return `<div class="kq" style="text-align:center"><p>Mở lúc <b>${gioVN(x.mo)}</b></p><p class="lon so" id="kindem">${conLai(x.mo - Date.now())}</p><p>${da} trên ${ds.length} người đã bỏ</p></div>
       <ul class="ds goi">${ds.map(v => { const c = co[v.k], la = v.id === So.toi; return `<li><span class="giua"><b>${esc(v.ten)}</b><br><span class="nho">${c ? `${c.b === 'chu' && !la ? 'Bạn ghi giùm' : 'Đã bỏ'} lúc ${gioVN(c.t)}` : 'Chưa bỏ'}${c?.lan > 1 ? `, link đổi máy ${c.lan - 1} lần` : ''}</span></span>${v.id && !la ? `<button class="nut gon" data-a="guikin" data-n="${v.id}">Gửi link</button>` : ''}${!c || c.b === 'chu' ? `<button class="nut gon" data-a="kinkeu" data-d="${d.id}" data-k="${ky}" data-n="${v.k}">${la ? (c ? 'Đổi số của tôi' : 'Bỏ số của tôi') : c ? 'Ghi lại' : 'Ghi giùm'}</button>` : ''}</li>`; }).join('')}</ul>
@@ -1439,9 +1440,10 @@ Object.assign(TAM, {
   kinkq: { ten: p => `Kết quả bỏ kín kỳ ${p.f.k}`, dau: p => { const x = kinP(); if (x) napKq(x.m); }, than: p => { const d = dayP(), x = kinP(), q = x && KN.kq[x.m]; return !x ? '<p>Kỳ này không bỏ kín.</p>' : q?.xong ? bangKq(d, p.f.k, q, x.m) : `<p>${q?.loi === 'mang' ? 'Mạng yếu, chưa lấy được kết quả.' : 'Đang mở kết quả'}</p>${q?.loi === 'mang' ? '<button class="nut" data-a="kinlai">Thử lại</button>' : ''}`; } }
 });
 function loiKeu(p) { const d = dayP(), t = +p.f.t || 0, so = songKin(d, chanKin(d, p.f.n, p.f.k), p.f.k)[0]; return !so ? 'Không còn chân sống để kêu.' : t >= d.P ? 'Tiền kêu phải nhỏ hơn tiền một phần hụi.' : d.san && t < d.san ? `Thấp nhất phải kêu ${tien(d.san)}.` : d.tran && t > d.tran ? `Cao nhất chỉ được kêu ${tien(d.tran)}.` : H.tienHot(d, p.f.k, t) - H.coKy(d, p.f.k, so) < 0 ? 'Tiền cò lớn hơn tiền hốt.' : ''; }
+const khoaMay = p => p.f.khoa !== 'may' ? '' : `<div class="viec gap"><h3>Link này đang do máy khác giữ</h3><p>${p.f.gt ? `Giữ từ ${gioVN(p.f.gt)}. ` : ''}Bạn vừa đổi điện thoại, hoặc lần trước mở bằng Zalo mà giờ mở chỗ khác, thì bấm nút dưới. Nếu không phải bạn thì hỏi chủ hụi ngay.</p><button class="nut" data-a="dungmay">Đúng là tôi, dùng máy này</button></div>`;
 function baoDaBo(p) {
   const x = kinP(), c = x && KN.co[x.m]?.[p.f.n], minh = XEM && x && nhoKeu(x.m), ra = [];
-  if (p.f.khoa === 'may') ra.push(`<div class="viec gap"><h3>Link này đang do máy khác giữ</h3><p>${p.f.gt ? `Giữ từ ${gioVN(p.f.gt)}. ` : ''}Bạn vừa đổi điện thoại, hoặc lần trước mở bằng Zalo mà giờ mở chỗ khác, thì bấm nút dưới. Nếu không phải bạn thì hỏi chủ hụi ngay.</p><button class="nut" data-a="dungmay">Đúng là tôi, dùng máy này</button></div>`);
+  ra.push(khoaMay(p));
   if (XEM && c?.b === 'chu') ra.push(`<p>Chủ hụi đã ghi giùm bạn lúc ${gioVN(c.t)}. Bạn tự bỏ thì số của bạn thay số đó.</p>`);
   else if (XEM && c && !minh) ra.push(`<div class="viec gap"><h3>Đã có số bỏ từ link này lúc ${gioVN(c.t)}</h3><p>Không phải bằng máy này. Nếu không phải bạn bỏ thì báo chủ hụi hủy phiên này, mở lại phiên khác.</p></div>`);
   else if (c) ra.push(`<p class="khop">Đã bỏ lúc ${gioVN(c.t)}${minh ? `: ${minh.tien ? tien(minh.tien) : 'không kêu'}` : ''}. Muốn đổi thì gõ số mới.</p>`);
@@ -1496,6 +1498,7 @@ Object.assign(A, {
     try { await fb.F.updateDoc(fb.F.doc(fb.db, 'hui_khui', sidKin(x.m)), { huy: true, t: fb.F.serverTimestamp() }); } catch (e) { return bao(e.code === 'permission-denied' ? 'Đã tới giờ mở nên không hủy được nữa.' : 'Mạng yếu, chưa hủy được.'); }
     const d = So.day.find(q => q.id === f.d); if (!d) return; d.kin = { ...d.kin, [f.k]: cacKin(d, f.k).map(q => q.m === x.m ? { ...q, huy: 1 } : q) }; ghi(d, `Hủy bỏ kín kỳ ${f.k}`); luu(d); KN.tat[x.m]?.(); delete KN.tat[x.m]; donPhien(sidKin(x.m)).catch(() => { }); if (!P) ve(); bao('Đã hủy bỏ kín');
   }, { xoa: 1 }); },
+  bokin: () => { const f = P.f, d = dayP(), x = kinP(); d.kin = { ...d.kin, [f.k]: cacKin(d, f.k).map(q => q.m === x.m ? { ...q, huy: 1 } : q) }; ghi(d, `Bỏ phiên bỏ kín kỳ ${f.k} không còn trên máy chủ`); luu(d); dongHet(); ve(); },
   guikin: async b => { const d = dayP(), t = loiKin(d, kinP(), b.n); guiNhanh(); if (!khung && navigator.share) { try { return await navigator.share({ text: t }); } catch (e) { if (e.name === 'AbortError') return; } } chep(t); },
   kinkeu: b => mo('kinkeu', { d: b.d, k: +b.k, n: b.n }, !!P), chotkeu: () => { if (!loiKeu(P) && +P.f.t > 0) boSo(P, +P.f.t); }, khongkeu: () => boSo(P, 0),
   dungmay: async () => { const p = P; try { await giuMay(true); if (p) delete p.f.khoa; bao('Máy này đang giữ link của bạn.'); } catch { bao('Mạng yếu, bấm lại.'); } if (P !== p) return; p ? veTam() : ve(); },
@@ -1874,7 +1877,7 @@ function theoDangNhap() {
     if (u && (u.isAnonymous || !u.email)) u = null;
     Object.assign(TK, { u, san: true, l: undefined, mc: false, ngoai: false, acc: null, ly: '', ck: false, tin: null }); donCuoi = ''; window.__ERR_UID = u ? u.uid : '';
     if (!u) { if (DL.uid) raSo(); else ve(); return; }
-    if (P?.loai === 'dangnhap') dongHet();
+    if (P?.loai === 'dangnhap') dongHet(); TK.gg = false; if (laChuPM()) u.getIdTokenResult().then(x => { if (TK.u === u && x.signInProvider && x.signInProvider !== 'password') { TK.gg = true; if (!P) ve(); } }, () => { });
     const g = LS('hui_gp', null); if (g?.uid === u.uid && g.l && Date.now() - g.ok < 7 * NGAY) TK.l = g.l;
     if (!laChuPM()) {
       nhoMay(u.uid); let co = false; TK.hen = setTimeout(() => { if (!co) licMatMang(u); }, 9000);
@@ -1933,6 +1936,7 @@ function daiBao() {
     else if (DL.loi === 'mang' && conCho()) dai(`Chưa có mạng. Còn ${conCho()} chỗ chưa gửi lên, có mạng là tự gửi.`);
     if (!luuDuoc) dai('<b>Máy đang không cho cất sổ. Đừng đóng trang khi chưa có mạng.</b>');
   }
+  if (TK.gg) dai('Tài khoản chủ phần mềm phải vào bằng email và mật khẩu, vào bằng Google thì máy chủ không cho ghi.', 'dangxuat', 'Đăng xuất');
   if (TK.tin) dai(esc(TK.tin.chu), 'xemtin', TK.tin.loai === 'rl' ? 'Cập nhật' : 'Đã đọc');
   return ra.join('');
 }
@@ -2077,8 +2081,8 @@ function mucGiayXem(d) {
 function locXem(g) { g.querySelectorAll('[data-a]').forEach(b => { if (!XEMDUOC.has(b.dataset.a)) b.remove(); }); g.querySelectorAll('section').forEach(s => { if (!s.textContent.trim() && !s.querySelector('img,svg,canvas')) s.remove(); }); }
 TAM.kylink = {
   ten: p => ({ thoa: 'Ký giấy thỏa thuận', nhan: 'Ký nhận tiền', dong: 'Ký đã đóng tiền' }[p.f.loai]), dau: p => { p.f.ky = null; },
-  than: p => { const d = dayP(), k = p.f.k ? kyP() : null; return `${p.f.loai === 'thoa' ? `<div class="to">${GIAY.thoa(d)}</div>` : ''}<p style="font-size:19px"><b>${esc(ndKy(d, p.f.loai, k, p.f.so))}</b></p>${oKy('Bạn')}<p class="nho">Ký xong là gửi thẳng về sổ của chủ hụi, kèm ngày giờ. Đọc kỹ rồi hãy ký.</p>`; },
-  chan: () => nutChinh('Ký tên và gửi', 'guiky'), sau: ganKy
+  than: p => { const d = dayP(), k = p.f.k ? kyP() : null; return `<div id="kinbao">${khoaMay(p)}</div>${p.f.loai === 'thoa' ? `<div class="to">${GIAY.thoa(d)}</div>` : ''}<p style="font-size:19px"><b>${esc(ndKy(d, p.f.loai, k, p.f.so))}</b></p>${oKy('Bạn')}<p class="nho">Ký xong là gửi thẳng về sổ của chủ hụi, kèm ngày giờ. Đọc kỹ rồi hãy ký.</p>`; },
+  chan: p => p.f.khoa ? '' : nutChinh('Ký tên và gửi', 'guiky'), sau: ganKy
 };
 Object.assign(A, {
   xemlai: () => location.reload(), kylink: b => mo('kylink', { d: b.d, loai: b.loai, k: b.k ? +b.k : 0, so: b.so ? +b.so : 0 }, !!P),
@@ -2089,7 +2093,7 @@ Object.assign(A, {
     const d = dayP(), k = f.k ? kyP() : null, sid = sidKy(d, f.loai, k, f.so), id = docKyId(sid), x = { loai: f.loai, day: d.id, ky: k ? k.so : 0, lan: k ? lanKy(d, k.so) : 0, chan: f.loai === 'dong' ? f.so : k ? k.chan : 0, tien: f.loai === 'nhan' ? H.daGiao(k) : f.loai === 'dong' ? H.daDong(k, f.so) : 0, luat: maLuat(d), ten: LX.dau.ten, ng: LX.dau.ng, nd: ndKy(d, f.loai, k, f.so).slice(0, 700), net, luc: Date.now(), ua: navigator.userAgent.slice(0, 160) }, s = JSON.stringify(x), n = $('#chot');
     f.dang = true; n.disabled = true; n.textContent = 'Đang gửi';
     const { F, db } = fb; let loi = '', r;
-    try { await vaoLang(); r = F.doc(db, 'sohui', LX.chu, 'doc', id); await F.setDoc(r, { v: 1, f: { x: s }, xoa: false, t: F.serverTimestamp(), may: 'link', ban: BAN }); LX.ky[id] = s; }
+    try { const g = await giuMay(); if (g.khac) { f.dang = false; f.khoa = 'may'; f.gt = g.t; if (P === p) { veTam(); $('.dth', dlg).scrollTop = 0; } return; } r = F.doc(db, 'sohui', LX.chu, 'doc', id); await F.setDoc(r, { v: 1, f: { x: s }, xoa: false, t: F.serverTimestamp(), may: 'link', ban: BAN }); LX.ky[id] = s; }
     catch (e) { try { const q = await F.getDocFromServer(r); if (q.exists() && !q.data().xoa) LX.ky[id] = q.data().f.x; else throw e; } catch (e2) { loi = e?.code === 'permission-denied' ? 'Chưa gửi được. Chủ hụi đã tắt link, hoặc gói của chủ hụi hết hạn. Gọi chủ hụi giúp.' : 'Mạng yếu, chưa gửi được. Bấm lại lần nữa.'; } }
     f.dang = false; if (loi) { bao(loi); if (P === p) { n.disabled = false; n.textContent = 'Ký tên và gửi'; } return; }
     LG('hui_daky', LX.ky); if (P === p) dongHet(); ve(); bao('Đã ký. Chủ hụi thấy chữ ký của bạn rồi.');
@@ -2126,7 +2130,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2026-12-31-HUI2";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2026-12-31-HUI3";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -2208,7 +2212,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2026-12-31-HUI2", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2026-12-31-HUI3", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -3177,7 +3181,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2026-12-31-HUI2", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2026-12-31-HUI3", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
