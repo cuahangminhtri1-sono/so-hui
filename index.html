@@ -187,7 +187,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2027-01-01-HUI15";
+window.APP_BUILD = "2027-01-01-HUI16";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -3024,7 +3024,7 @@ if (!khung && 'serviceWorker' in navigator && location.protocol === 'https:') na
 if (window.claude?.hot?.ready) window.claude.hot.ready(batDau); else batDau(window.claude?.hot?.data);
 </script>
 <script>
-/* ═══ [CVT1] 📍 CHỌN VỊ TRÍ TRÊN BẢN ĐỒ — khối dùng chung mọi app. Cách gắn: xem CACH-GAN.md. Không sửa tay trong từng app. ═══
+/* ═══ [CVT1] (bản 2) 📍 CHỌN VỊ TRÍ TRÊN BẢN ĐỒ — khối dùng chung mọi app. Cách gắn: xem CACH-GAN.md. Không sửa tay trong từng app. ═══
    Không khoá, không tốn tiền. 3 cách: lấy chỗ đang đứng · dán link Google Maps · tự ghim trên bản đồ.
    Dữ liệu: 1 trường trong chính hồ sơ: {lat,lng} hoặc {link,ten} (link rút gọn của Google Maps) · không có vị trí = null.
    Xoá hồ sơ là vị trí mất theo, không có kho phụ nào. */
@@ -3315,7 +3315,7 @@ if (window.claude?.hot?.ready) window.claude.hot.ready(batDau); else batDau(wind
   }
 
   /* ── bản đồ: chỉ tải khi bấm vào ── */
-  var TAI = null;
+  var TAI = null, XEM = null;
   function taiLF(){
     if(W.L && W.L.map) return Promise.resolve(W.L);
     if(TAI) return TAI;
@@ -3348,19 +3348,19 @@ if (window.claude?.hot?.ready) window.claude.hot.ready(batDau); else batDau(wind
     taiLF().then(function(L){
       if(S !== s || s.man !== 'ghim' || s.map) return;
       var v = s.vt && s.vt.lat != null ? s.vt : null;
-      var m = s.map = L.map(q('#cvt-map'), {zoomControl:false, attributionControl:true, maxZoom:19, minZoom:5});
+      var m = s.map = L.map(q('#cvt-map'), {zoomControl:false, attributionControl:true, maxZoom:19, minZoom:8});
       m.attributionControl.setPrefix(false);
       L.control.zoom({position:'bottomright', zoomInTitle:'Phóng to', zoomOutTitle:'Thu nhỏ'}).addTo(m);
       var lop = L.tileLayer(O_BAN_DO, {maxZoom:19, crossOrigin:'anonymous', referrerPolicy:'strict-origin-when-cross-origin', attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'}).addTo(m), dem = 0, duoc = false;
       lop.on('tileload', function(){ duoc = true; dem = 0; if(/Bản đồ chưa tải/.test((q('.cvt-bao') || {}).textContent || '')) bao(''); });
       lop.on('tileerror', function(){ if(S === s && s.man === 'ghim' && !duoc && ++dem > 2) bao('Bản đồ chưa tải được. Xem lại mạng, hoặc quay lại dùng hai cách kia.'); });
-      m.setView(v ? [v.lat, v.lng] : [16, 107.3], v ? 18 : 5);
+      m.setView(v ? [v.lat, v.lng] : XEM ? XEM.c : [10.35, 105.95], v ? 18 : XEM ? XEM.z : 9);   /* mở sẵn trong đất liền, mức gần; lần sau mở lại chỗ vừa xem (chỉ nhớ trong lúc app đang mở) */
       var gh = q('.cvt-ghim'); if(gh) gh.removeAttribute('hidden');
       var n = q('[data-l="chot"]'); if(n) n.removeAttribute('disabled');
       bao(''); setTimeout(function(){ try{ if(s.map) s.map.invalidateSize(); }catch(e){} }, 60);
     }, function(){ if(S === s && s.man === 'ghim') bao('Chưa mở được bản đồ. Xem lại mạng, hoặc quay lại dùng hai cách kia.'); });
   }
-  function dungMap(){ if(S && S.map){ try{ S.map.remove(); }catch(e){} S.map = null; donKho(); } if(S && S.gps){ S.gps(); S.gps = null; } }
+  function dungMap(){ if(S && S.map){ try{ XEM = {c:S.map.getCenter().wrap(), z:Math.min(13, S.map.getZoom())}; }catch(e){} try{ S.map.remove(); }catch(e){} S.map = null; donKho(); } if(S && S.gps){ S.gps(); S.gps = null; } }
   function chotGhim(){
     if(!S.map) return;
     if(S.map.getZoom() < ZOOM_LUU){ bao('Bấm + phóng to thêm, tới khi thấy rõ đường nhỏ, rồi kéo bản đồ cho trúng.'); return; }
@@ -3444,7 +3444,7 @@ if (window.claude?.hot?.ready) window.claude.hot.ready(batDau); else batDau(wind
     else W.addEventListener('popstate', function(e){ if(nghePop(e)) e.stopImmediatePropagation(); }, true);
   }
 
-  W.ChonViTri = {ban:1, o:o, lay:lay, dat:dat, mo:mo, nut:nut, url:url, urlXem:urlXem, sach:sach, doc:doc};
+  W.ChonViTri = {ban:2, o:o, lay:lay, dat:dat, mo:mo, nut:nut, url:url, urlXem:urlXem, sach:sach, doc:doc};
 })();
 /* ═══ HẾT [CVT1] ═══ */
 </script>
@@ -3458,7 +3458,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI15";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI16";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3540,7 +3540,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI15", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI16", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -4509,7 +4509,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI15", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI16", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
