@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script>window.__cvtNghe=1;window.addEventListener("popstate",function(e){try{if(window.__cvtPop&&window.__cvtPop(e))e.stopImmediatePropagation();}catch(x){}},true);</script>
 <meta charset="utf-8">
 <title>Sổ hụi rõ từng đồng</title>
 <meta name="claude:search" content="Sổ hụi điện thoại bằng tiếng Việt cho chủ hụi và hụi viên. Ghi dây hụi, khui từng kỳ, thu tiền, giao tiền, xem ai sống ai chết, ai lời ai lỗ. Có vòng hụi, tấm bảng cả dây, phiếu, giấy thỏa thuận và mã đối chiếu. Có phần trả góp bảy cách trả: cho mượn tiền, bán hàng góp, thiếu tiền hụi trả dần. Mở ra thấy sổ mẫu với ba dây hụi đặt ra, nền trắng kẻ ô, đầu trang đỏ. Còn gọi là sổ họ, biêu, phường, ROSCA ledger.">
@@ -52,6 +53,7 @@ html{--duoi:env(safe-area-inset-bottom,0px)}
 .mau{background:var(--vang);color:#231a00;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;flex-wrap:wrap}
 .mau+.mau{border-top:1px solid #0003}
 .mau button{background:#231a00;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-weight:700}
+.mau .nhe{background:none;color:#231a00;border:2px solid #231a00}
 .mau.cai{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--vien);justify-content:flex-start;gap:10px 12px;padding:14px 16px;max-width:760px;margin:0 auto}
 .mau.cai img{border-radius:11px;width:48px;height:48px}.mau.cai>span{flex:1 1 180px;line-height:1.35}.mau.cai b{font-size:17px}.mau.cai>div{display:flex;gap:10px;flex:1 0 100%}
 .mau.cai button{background:var(--mucnen);color:#fff;flex:2;min-height:48px;font-size:17px}.mau.cai .sau{background:none;color:var(--muc);border:2px solid var(--muc);flex:1}
@@ -134,6 +136,7 @@ dialog::backdrop{background:#000a}
 .dth{padding:16px 18px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:14px;align-content:start;flex:1}
 .dch{padding:12px 18px calc(12px + var(--duoi));border-top:1px solid var(--vien);display:grid;gap:10px}
 .dch:empty{display:none}
+.vt{display:grid;gap:5px}.vt .cvt-o{margin:4px 0 0}
 label.o{display:grid;gap:5px;font-weight:600}
 label.o small,.chu{font-weight:400;color:var(--mo);font-size:15px;line-height:1.4}
 input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{width:100%;min-height:52px;border:1.5px solid var(--vien);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:19px}
@@ -184,7 +187,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2027-01-01-HUI14";
+window.APP_BUILD = "2027-01-01-HUI15";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -456,6 +459,16 @@ const HUI = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = HUI;
 
+/* ---------- Tên tỉnh: 34 tỉnh, thành hiện nay, kèm tên cũ đã nhập vào (Nghị quyết 202/2025/QH15) ---------- */
+const TT = (() => {
+  const NHAP = { 'Tuyên Quang': ['Hà Giang'], 'Lào Cai': ['Yên Bái'], 'Thái Nguyên': ['Bắc Kạn'], 'Phú Thọ': ['Vĩnh Phúc', 'Hòa Bình'], 'Bắc Ninh': ['Bắc Giang'], 'Hưng Yên': ['Thái Bình'], 'Hải Phòng': ['Hải Dương'], 'Ninh Bình': ['Hà Nam', 'Nam Định'], 'Quảng Trị': ['Quảng Bình'], 'Đà Nẵng': ['Quảng Nam'], 'Quảng Ngãi': ['Kon Tum'], 'Gia Lai': ['Bình Định'], 'Khánh Hòa': ['Ninh Thuận'], 'Lâm Đồng': ['Đắk Nông', 'Bình Thuận'], 'Đắk Lắk': ['Phú Yên'], 'Hồ Chí Minh': ['Bình Dương', 'Bà Rịa Vũng Tàu'], 'Đồng Nai': ['Bình Phước'], 'Tây Ninh': ['Long An'], 'Cần Thơ': ['Sóc Trăng', 'Hậu Giang'], 'Vĩnh Long': ['Bến Tre', 'Trà Vinh'], 'Đồng Tháp': ['Tiền Giang'], 'Cà Mau': ['Bạc Liêu'], 'An Giang': ['Kiên Giang'], 'Cao Bằng': [], 'Điện Biên': [], 'Hà Tĩnh': [], 'Lai Châu': [], 'Lạng Sơn': [], 'Nghệ An': [], 'Quảng Ninh': [], 'Thanh Hóa': [], 'Sơn La': [], 'Hà Nội': [], 'Huế': [] };
+  const moi = {}; for (const k in NHAP) for (const x of [k, ...NHAP[k]]) moi[x] = k;
+  const nhan = x => x === 'Hồ Chí Minh' ? 'Hồ Chí Minh (Sài Gòn)' : x === 'Huế' ? 'Huế (Thừa Thiên Huế)' : moi[x] === x ? x : `${x} (nay là ${moi[x]})`;
+  const ds = Object.keys(moi).sort((a, b) => a.localeCompare(b, 'vi'));
+  return { ds, nhan, moi: x => moi[x] || '', dung: x => typeof x === 'string' && Object.prototype.hasOwnProperty.call(moi, x) ? x : '', NHAP };
+})();
+if (typeof module !== 'undefined') module.exports = TT;
+
 /* ---------- Đồng bộ: chẻ sổ ra từng mảnh nhỏ, máy nào đổi chỗ nào thì chỉ gửi đúng chỗ đó ---------- */
 const DB = (() => {
   const AB = '0123456789abcdefghijklmnopqrstuvwxyz', NHOM = 50;
@@ -563,8 +576,8 @@ const DB = (() => {
   function gopSo(a, b) {
     const doi = {}, nho = t => t.trim().toLowerCase(), ten = new Map(Object.values(a.nguoi).map(p => [nho(p.ten), p.id]));
     for (const p of Object.values(b.nguoi)) {
-      if (p.id === b.toi) { doi[p.id] = a.toi; const q = a.nguoi[a.toi]; for (const k of ['sdt', 'cccd', 'sinh', 'o']) if (!q[k] && p[k]) q[k] = p[k]; if (q.ten === 'Tôi') q.ten = p.ten; continue; }
-      const c = ten.get(nho(p.ten)); if (c && c !== a.toi) { doi[p.id] = c; const q = a.nguoi[c]; for (const k of ['sdt', 'cccd', 'sinh', 'o']) if (!q[k] && p[k]) q[k] = p[k]; } else { doi[p.id] = p.id; const { link, ...x } = p; a.nguoi[p.id] = x; }
+      if (p.id === b.toi) { doi[p.id] = a.toi; const q = a.nguoi[a.toi]; for (const k of ['sdt', 'cccd', 'sinh', 'o', 'tinh', 'viTri']) if (!q[k] && p[k]) q[k] = p[k]; if (q.ten === 'Tôi') q.ten = p.ten; continue; }
+      const c = ten.get(nho(p.ten)); if (c && c !== a.toi) { doi[p.id] = c; const q = a.nguoi[c]; for (const k of ['sdt', 'cccd', 'sinh', 'o', 'viTri']) if (!q[k] && p[k]) q[k] = p[k]; } else { doi[p.id] = p.id; const { link, ...x } = p; a.nguoi[p.id] = x; }
     }
     const co = new Set(a.day.map(d => d.id)), v = id => id === null ? null : doi[id] ?? null;
     for (const d0 of b.day) { if (co.has(d0.id)) continue; const d = JSON.parse(S(d0)); d.chu = v(d.chu); d.chan.forEach(c => c.chu.forEach(o => o.id = v(o.id))); d.ky.forEach(k => (k.keu || []).forEach(o => o.id = v(o.id))); a.day.push(d); }
@@ -781,7 +794,8 @@ function kiemSo(x) {
   const iso = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && H.cong(v, 0) === v, chu = v => v == null || typeof v === 'string';
   const sai = t => { throw new Error('File này không phải sổ hụi, hoặc đã bị hư (' + t + ').'); };
   if (!x || x.v !== 1 || !x.nguoi || !Array.isArray(x.day) || !x.nguoi[x.toi]) sai('đầu sổ');
-  for (const [k, p] of Object.entries(x.nguoi)) if (!id(k) || p.id !== k || typeof p.ten !== 'string' || ![p.sdt, p.cccd, p.sinh, p.o].every(chu)) sai('người chơi');
+  for (const [k, p] of Object.entries(x.nguoi)) if (!id(k) || p.id !== k || typeof p.ten !== 'string' || ![p.sdt, p.cccd, p.sinh, p.o, p.tinh].every(chu)) sai('người chơi');
+  for (const p of Object.values(x.nguoi)) if (p.viTri != null && (typeof p.viTri !== 'object' || Array.isArray(p.viTri))) sai('vị trí');
   const coNguoi = v => v === null || !!x.nguoi[v];
   const net = v => v == null || (Array.isArray(v) && v.length < 200 && v.every(a => Array.isArray(a) && a.every(b => Number.isFinite(b))));
   if (x.chuKy !== undefined && (typeof x.chuKy !== 'object' || !x.chuKy || Object.entries(x.chuKy).some(([k, v]) => !/^y_[A-Za-z0-9]{20,40}__[a-z0-9_]{5,90}$/.test(k) || typeof v !== 'string' || v.length > 20000))) sai('chữ ký');
@@ -1042,7 +1056,7 @@ function trangNguoi() {
   const p = nguoi(Xem.nguoi); if (!p) { Xem.nguoi = null; return trangNguois(); }
   const a = cuaNguoi(p.id), t = H.tong(a, x => x.thieu), cho = H.tong(a, x => x.cho), toi = p.id === So.toi;
   return dau(esc(p.ten) + (toi ? ' (tôi)' : ''), p.sdt ? 'Điện thoại ' + esc(p.sdt) : 'Chưa ghi số điện thoại', true) + `<div class="ro"><section><div class="bon"><div><span>Còn thiếu tiền đóng</span><b class="so ${t ? 'dodo' : ''}">${tien(t)}</b></div><div><span>Chờ được giao tiền hốt</span><b class="so">${tien(cho)}</b></div></div></section>
-  <section><div class="cap">${!toi && p.sdt ? `<a class="nut" href="tel:${esc(p.sdt.replace(/[^\d+]/g, ''))}">Gọi</a>` : ''}${a.length || coGop(p.id) ? `<button class="nut" data-a="phieunguoi" data-n="${p.id}">Phiếu tổng để gửi</button>` : ''}${!toi && (a.some(x => laChu(x.d)) || coGop(p.id)) ? `<button class="nut" data-a="guilink" data-n="${p.id}">Gửi link xem sổ</button>` : ''}<button class="nut" data-a="suanguoi" data-n="${p.id}">Sửa thông tin</button></div>${!toi && noHui(p.id).length ? `<div class="doc" style="margin-top:10px"><button class="nut" data-a="nogop" data-n="${p.id}">Cho trả góp số tiền hụi còn thiếu</button></div>` : ''}</section>
+  <section><div class="cap">${!toi && p.sdt ? `<a class="nut" href="tel:${esc(p.sdt.replace(/[^\d+]/g, ''))}">Gọi</a>` : ''}${nutDuong(p)}${a.length || coGop(p.id) ? `<button class="nut" data-a="phieunguoi" data-n="${p.id}">Phiếu tổng để gửi</button>` : ''}${!toi && (a.some(x => laChu(x.d)) || coGop(p.id)) ? `<button class="nut" data-a="guilink" data-n="${p.id}">Gửi link xem sổ</button>` : ''}<button class="nut" data-a="suanguoi" data-n="${p.id}">Sửa thông tin</button></div>${!toi && noHui(p.id).length ? `<div class="doc" style="margin-top:10px"><button class="nut" data-a="nogop" data-n="${p.id}">Cho trả góp số tiền hụi còn thiếu</button></div>` : ''}</section>
   ${So.gop.some(l => l.ng === p.id) ? `<section><h2>Trả góp</h2><ul class="ds">${So.gop.filter(l => l.ng === p.id).map(theGop).join('')}</ul></section>` : ''}
   ${a.map(({ d, giu, thieu: th }) => { const K = H.daKhui(d), sap = conChay(d) ? H.ngayKy(d, K + 1) : ''; return `<section><h2>${esc(d.ten)}</h2><ul class="ds">${giu.map(so => { const L = H.loiLo(d, so); return `<li><button class="ca" data-a="chan" data-d="${d.id}" data-so="${so}"><span class="huy ${L.xong ? 'chet' : ''}">${so}</span><span class="giua"><b>Chân ${so}: ${L.xong ? `đã hốt kỳ ${L.ky}` : 'còn sống'}</b><br><span class="nho">${L.xong ? (L.conKy - (K - L.ky) > 0 ? `Còn đóng ${L.conKy - (K - L.ky)} kỳ, mỗi kỳ ${tien(d.P)}` : 'Đã đóng hết các kỳ') : `Còn ${H.soChan(d) - K} kỳ chờ hốt`}</span></span><b class="so ${L.loi < 0 ? 'dodo' : 'xanh'}">${L.loi ? loLo(L.loi) : 'Huề'}</b></button></li>`; }).join('') || `<li>${d.chu === p.id ? 'Là chủ hụi, không giữ chân nào' : 'Đã sang tên chân cho người khác'}</li>`}</ul>${th ? `<p class="dodo"><b>Đang thiếu ${tien(th)} ở dây này</b></p>` : ''}${sap && giu.length ? `<p class="nho">Kỳ tới ${ng(sap)}, ${cachNgay(sap)}.</p>` : ''}</section>`; }).join('') || (coGop(p.id) ? '' : '<section><p>Người này không chơi dây nào.</p></section>')}</div>`;
 }
@@ -1067,6 +1081,8 @@ const CAMNANG = [
   ['Lấy sổ ra Excel được không?', 'Được. Vào Giúp đỡ, chỗ Cất giữ sổ, bấm Xuất ra bảng tính.', ['File có 9 tờ: tổng, dây hụi, từng kỳ, từng chân, lần đóng và giao, trả góp, lịch trả, lần trả, người. Mở bằng Excel hay Google Trang tính đều được.', 'Căn cước, chỗ ở, chữ ký không ghi vào file này. File bảng tính không mở lại thành sổ được, muốn cất sổ thì dùng <b>Lưu sổ ra file</b>.']],
   ['Trả góp ghi sao?', 'Vào Trả góp ở hàng dưới, bấm Ghi khoản trả góp mới.', ['Dùng cho ba chuyện: cho mượn tiền, bán hàng trả góp, và người thiếu tiền hụi xin trả dần. Bạn đi mượn người khác cũng ghi được.', 'Có 7 cách trả: <b>Góp đều</b>, <b>Gốc đều lời giảm dần</b>, <b>Trả đều kiểu ngân hàng</b>, <b>Trả lời trước gốc sau</b>, <b>Trả một lần</b>, <b>Tự hẹn từng kỳ</b>, <b>Có nhiêu trả nhiêu</b>. Chọn cách nào thì sổ ghi ngay bên dưới cách đó là sao, và mỗi kỳ trả bao nhiêu.', 'Trả mỗi ngày, mỗi tuần, nửa tháng, mỗi tháng, mấy tháng một lần đều được, theo lịch dương hay lịch âm.', 'Ai đưa tiền thì mở khoản đó, bấm <b>Ghi nhận tiền trả</b>. Trả thiếu, trả đủ, dồn mấy kỳ đều ghi được. Tiền trừ vào kỳ cũ trước.', '<b>Trả hết sớm</b>: sổ tính lời tới hôm nay rồi cho biết còn trả bao nhiêu. <b>Trả bớt gốc</b>: các kỳ sau nhẹ hơn, có ở ba cách tính lời trên số còn nợ.', '<b>Cho khất</b>: người ta xin trễ thì hẹn lại ngày cho một kỳ, hoặc lùi hết các kỳ còn lại. Muốn tính thêm lời thì ghi, không thì để trống. Khất rồi thì kỳ đó không còn bị coi là trễ.', '<b>Cho mượn thêm</b>: khoản có nhiêu trả nhiêu thì cộng thẳng vào gốc. Khoản có lịch trả sẵn thì sổ khép khoản cũ, mở khoản mới gồm gốc còn nợ và tiền mượn thêm. Tiền lời tới hôm đó trả riêng, vì luật không cho lời đẻ lời.', 'Người trả góp được hốt hụi thì trừ tiền hốt vào khoản trả góp được, hai bên sổ cùng ghi.', 'Người thiếu tiền hụi: mở tên người đó, bấm <b>Cho trả góp số tiền hụi còn thiếu</b>.', 'Có <b>Giấy trả góp</b> ghi sẵn chữ, ký ngay trên máy hoặc gửi link cho họ ký.', 'Lời cao hơn 20% một năm thì luật không công nhận phần vượt. Bạn cho mượn thì sổ không cho ghi quá mức đó, có nút lấy mức cao nhất luật cho.']],
   ['Gói tháng tính sao?', 'Vào Giúp đỡ, bấm Gói tháng và gia hạn.', ['Tài khoản mới được dùng thử, không mất tiền.', 'Quét mã chuyển tiền đúng số và đúng nội dung, bấm <b>Tôi đã chuyển tiền</b>. Duyệt xong là gói tự mở.', 'Hết hạn thì sổ không mất. Vẫn xem được, gia hạn xong ghi tiếp.']],
+  ['Ghi vị trí nhà người chơi trên Google Maps ra sao?', 'Mở tên người đó, bấm Sửa thông tin, chỗ Vị trí nhà bấm Chọn vị trí trên Google Maps.', ['Có ba cách. Đang đứng ở nhà họ thì bấm <b>Lấy chỗ tôi đang đứng</b>. Không thì bấm <b>Tìm trên Google Maps</b> rồi dán link về, hoặc bấm <b>Tự ghim trên bản đồ</b>.', 'Ghi rồi thì mở tên người đó, bấm <b>Chỉ đường</b> là Google Maps dẫn tới nhà. Khoản trả góp và bảng nhắc người chưa đóng cũng có nút này.', 'Chỉ sổ của bạn thấy vị trí, link gửi cho hụi viên không có. Xóa người đó thì vị trí mất theo.']],
+  ['Sao app hỏi tôi ở tỉnh nào?', 'Để chủ phần mềm biết vùng nào nhiều người dùng. Không chọn cũng được.', ['Muốn chọn hay đổi thì vào Giúp đỡ, chỗ Tài khoản, bấm <b>Chọn tỉnh</b>. Muốn bỏ thì chọn lại chữ <b>Chưa chọn</b>.', 'Tên tỉnh không hiện trên link, phiếu, giấy tờ. App không tự lấy định vị của máy.']],
   ['Tôi chỉ là hụi viên, dùng được không?', 'Được. Khi ghi dây, chọn chủ hụi là Người khác.', ['Mỗi kỳ ghi ai hốt, kêu bao nhiêu. Sổ tính ra tôi phải đóng bao nhiêu.', 'Sổ chỉ theo dõi thiếu đủ phần của tôi, không theo dõi người khác.']]
 ];
 const NGUON = [['Nghị định 19/2019/NĐ-CP về họ, hụi, biêu, phường', 'https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-19-2019-ND-CP-quy-dinh-ve-ho-hui-bieu-phuong-386324.aspx'], ['Mức phạt về hụi theo Nghị định 282/2025/NĐ-CP', 'https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/phat-hanh-chinh-len-den-20-trieu-dong-neu-vi-pham-ve-choi-hui-175725-198791.html'], ['Bản án 53/2024/DS-ST, số dùng để thử cách tính', 'https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hui-so-532024dsst-368295']];
@@ -1344,7 +1360,7 @@ const TAM = {
 
   nguoi: {
     ten: p => p.f.id ? 'Sửa thông tin' : 'Thêm người',
-    than: p => `${theTinMoi(nguoi(p.f.id))}${oChu('ten', 'Tên hay gọi')}${oChu('sdt', 'Số điện thoại', '', 'tel')}${oChu('cccd', 'Số căn cước', 'Luật buộc ghi trong sổ hụi. Không hiện trên link gửi cho người khác.', 'text', 'inputmode="numeric"')}${oChu('sinh', 'Ngày sinh', 'Ví dụ 02/09/1970')}${oChu('o', 'Chỗ ở')}`,
+    than: p => `${theTinMoi(nguoi(p.f.id))}${oChu('ten', 'Tên hay gọi')}${oChu('sdt', 'Số điện thoại', '', 'tel')}${oChu('cccd', 'Số căn cước', 'Luật buộc ghi trong sổ hụi. Không hiện trên link gửi cho người khác.', 'text', 'inputmode="numeric"')}${oChu('sinh', 'Ngày sinh', 'Ví dụ 02/09/1970')}${oChu('o', 'Chỗ ở')}${oViTri(p)}`,
     duoc: p => !!(p.f.ten || '').trim(), kq: () => '', chan: p => nutChinh('Lưu lại', 'chotnguoi', !(p.f.ten || '').trim()) + (p.f.id && p.f.id !== So.toi && !cuaNguoi(p.f.id).length && !coGop(p.f.id) ? `<button class="nut xoa" data-a="xoanguoi">Xóa người này</button>` : '')
   },
 
@@ -1353,7 +1369,7 @@ const TAM = {
   luatday: { ten: 'Luật của dây', than: p => { const d = dayP(), n = H.soChan(d); return ctiet([['Kiểu chơi', KIEU[d.loai].split(' (')[0]], ['Tiền một phần', tien(d.P)], ['Số chân, số kỳ', n], ...(d.loai === 'deu' ? [['Tiền lời mỗi kỳ', tien(d.deu)]] : []), ['Tiền cò', d.coKieu === 'khong' ? 'Không lấy' : tien(H.tienCo(d))], ...(d.loai === 'khong' ? [] : [['Chủ hụi hốt kỳ đầu', d.dauThao ? 'Có' : 'Không']]), ...(d.san ? [['Kêu thấp nhất', tien(d.san)]] : []), ...(d.tran ? [['Kêu cao nhất', tien(d.tran)]] : []), ['Lời khi đóng trễ', d.tre ? d.tre + '% một năm' : 'Không tính'], ['Kỳ 1', ng(H.ngayKy(d, 1))], ['Mãn hụi', ng(H.ngayKy(d, n))]]) + `<p>${tenLich(d)}.</p><details><summary>Xem hết ngày khui</summary><div>${ctiet(Array.from({ length: n }, (_, i) => { const x = d.ky[i]?.ngay || H.ngayKy(d, i + 1); return [`Kỳ ${i + 1}, ${thu(x).toLowerCase()} ${ng(x)}`, am(x)]; }))}</div></details>`; } },
   nhatky: { ten: 'Nhật ký', than: p => `<ul class="ds">${[...(p.f.g ? gopP() : dayP()).nhatKy].reverse().map(x => `<li><span class="giua">${esc(x.chu)}<br><span class="nho">${esc(x.t)}</span></span></li>`).join('')}</ul>` },
   tenday: { ten: 'Đổi tên dây', than: () => oChu('ten', 'Tên dây', '', 'text', 'maxlength="80"'), kq: () => '', duoc: p => !!p.f.ten.trim(), chan: () => nutChinh('Lưu lại', 'chotten') },
-  nhac: { ten: 'Nhắc người chưa đóng', than: p => { const d = dayP(), k = kyP(), m = new Map(); let chua = 0; d.chan.forEach(c => { const t = H.thieu(d, k, c.so); if (t > 0) { const id = H.chuChan(d, c.so, k.so); if (!id) chua++; else if (id !== So.toi) m.set(id, (m.get(id) || 0) + t); } }); const thieuTen = chua ? `<p>Còn ${chua} chân chưa có tên người chơi nên chưa nhắc được.</p>` : ''; if (!m.size && chua) return thieuTen; if (!m.size) return '<p>Chỉ còn phần của tôi chưa đóng.</p>'; return `${thieuTen}<p>Sổ không tự gửi. Chép lời nhắn rồi dán vào Zalo, hoặc bấm nhắn tin.</p><ul class="ds">${[...m].map(([id, t]) => { const chu = `${tenN(id)} ơi, ${d.ten} kỳ ${k.so} (${ng(k.ngay)}) còn ${tien(t)} chưa đóng. Khi nào tiện đóng giúp mình nhé. Mã đối chiếu kỳ ${k.so}: ${H.ma(d, k.so)}.${coLink() && laChu(d) && nguoi(id)?.link ? ' Xem sổ của bạn: ' + diaChi(nguoi(id).link, `ky.${d.id}.${k.so}`) : ''}`, s = (nguoi(id).sdt || '').replace(/[^\d+]/g, ''); return `<li style="flex-wrap:wrap"><span class="giua" style="flex-basis:100%"><b>${esc(tenN(id))}</b>, thiếu <b class="so dodo">${tien(t)}</b><br><span class="nho">${esc(chu)}</span></span><button class="nut gon" data-a="chep" data-chu="${esc(chu)}">Chép lời nhắn</button>${s ? `<a class="nut gon" href="sms:${s}?body=${encodeURIComponent(chu)}">Nhắn tin</a>` : ''}</li>`; }).join('')}</ul>`; } },
+  nhac: { ten: 'Nhắc người chưa đóng', than: p => { const d = dayP(), k = kyP(), m = new Map(); let chua = 0; d.chan.forEach(c => { const t = H.thieu(d, k, c.so); if (t > 0) { const id = H.chuChan(d, c.so, k.so); if (!id) chua++; else if (id !== So.toi) m.set(id, (m.get(id) || 0) + t); } }); const thieuTen = chua ? `<p>Còn ${chua} chân chưa có tên người chơi nên chưa nhắc được.</p>` : ''; if (!m.size && chua) return thieuTen; if (!m.size) return '<p>Chỉ còn phần của tôi chưa đóng.</p>'; return `${thieuTen}<p>Sổ không tự gửi. Chép lời nhắn rồi dán vào Zalo, hoặc bấm nhắn tin.</p><ul class="ds">${[...m].map(([id, t]) => { const chu = `${tenN(id)} ơi, ${d.ten} kỳ ${k.so} (${ng(k.ngay)}) còn ${tien(t)} chưa đóng. Khi nào tiện đóng giúp mình nhé. Mã đối chiếu kỳ ${k.so}: ${H.ma(d, k.so)}.${coLink() && laChu(d) && nguoi(id)?.link ? ' Xem sổ của bạn: ' + diaChi(nguoi(id).link, `ky.${d.id}.${k.so}`) : ''}`, s = (nguoi(id).sdt || '').replace(/[^\d+]/g, ''); return `<li style="flex-wrap:wrap"><span class="giua" style="flex-basis:100%"><b>${esc(tenN(id))}</b>, thiếu <b class="so dodo">${tien(t)}</b><br><span class="nho">${esc(chu)}</span></span><button class="nut gon" data-a="chep" data-chu="${esc(chu)}">Chép lời nhắn</button>${s ? `<a class="nut gon" href="sms:${s}?body=${encodeURIComponent(chu)}">Nhắn tin</a>` : ''}${nutDuong(nguoi(id)).replace('class="nut"', 'class="nut gon"')}</li>`; }).join('')}</ul>`; } },
   phieu: { ten: p => p.f.ph.tieu, than: p => `<img class="phieu" alt="${esc(chuPhieu(p.f.ph))}" src="${vePhieu(p.f.ph)}"><p class="nho">Bấm giữ vào hình để lưu hoặc gửi.</p>`, chan: p => `${coLink() && p.f.ph.lk ? `<button class="nut chinh" data-a="guilink" data-n="${p.f.ph.lk[0]}" data-to="${p.f.ph.lk[1]}">Gửi link để xem và ký</button>` : ''}<div class="cap"><button class="nut ${coLink() && p.f.ph.lk ? '' : 'chinh'}" data-a="guiphieu">${!khung && navigator.canShare ? 'Gửi hình' : 'Lưu hình'}</button><button class="nut" data-a="chepphieu">Chép chữ</button></div>` },
   giay: { ten: p => ({ thoa: 'Giấy thỏa thuận', so: 'Sổ hụi từng kỳ', xa: 'Giấy báo xã' }[p.f.loai]), than: p => `${p.f.loai === 'thoa' && !XEM ? `<div class="doc"><button class="nut chinh" data-a="dienthoa" data-d="${p.f.d}">Điền thông tin vào giấy</button><button class="nut chinh" data-a="aiky" data-d="${p.f.d}">Ký tên trên giấy (${demKy(dayP())})</button></div>` : ''}<p class="nho">Mẫu để tham khảo, soạn theo Nghị định 19/2019, chưa có luật sư xem lại. ${XEM || p.f.loai === 'so' ? '' : p.f.loai === 'xa' ? ' Chỗ chấm chấm là chỗ chưa ghi trong sổ.' : nguoiKy(dayP()).some(thieuTinCua) ? ' Chỗ còn chấm chấm là căn cước, ngày sinh, chỗ ở chưa ghi. Bấm Điền thông tin vào giấy để ghi, hoặc gửi link để từng người tự ghi.' : ''}</p><div class="to">${GIAY[p.f.loai](dayP())}</div>`, chan: p => (XEM && p.f.loai === 'thoa' ? nutThoaX(dayP()) : '') + (coLink() && p.f.loai !== 'xa' && laChu(dayP()) ? `<button class="nut chinh" data-a="link" data-d="${p.f.d}" data-to="${p.f.loai}.${p.f.d}">Gửi link cho từng người</button>` : '') + (khung ? '<p class="nho">Trang xem thử này không in được. Mở trang thật rồi in.</p>' : `<button class="nut" data-a="in">In hoặc lưu PDF</button>`) },
   batdau: { ten: 'Dùng sổ của tôi', than: () => `<p>Đây là bản xem thử nên không đăng nhập được. Mở trang thật để tạo tài khoản và dùng sổ của bạn:</p><p><a href="${TRANG}" target="_blank" rel="noopener">${TRANG}</a></p>` },
@@ -1530,11 +1546,11 @@ const A = {
   chotten: () => { const d = dayP(); lam(d, `Đổi tên dây từ ${d.ten}`); d.ten = P.f.ten.trim(); luu(); dongHet(); ve(); },
   xoaday: b => { const d = So.day.find(x => x.id === b.d), ids = new Set(d.chan.flatMap(c => c.chu.map(o => o.id)).concat(d.chu)), rieng = [...ids].filter(i => i && i !== So.toi && !coGop(i) && !So.day.some(q => q !== d && (q.chu === i || q.chan.some(c => c.chu.some(o => o.id === i))))); hoiLai('Xóa hẳn dây này?', `Xóa <b>${esc(d.ten)}</b> cùng mọi lần đóng, lần giao, hình, chữ ký và nhật ký. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hẳn', p => { So.day = So.day.filter(q => q !== d); for (const id in So.chuKy || {}) if (docKy(So.chuKy[id])?.day === d.id) delete So.chuKy[id]; if (p.f.tichv) rieng.forEach(i => delete So.nguoi[i]); Xem.day = null; di({ tab: 'day' }); }, { xoa: 1, tich: rieng.length ? `Xóa luôn ${rieng.length} người chỉ chơi dây này` : '', tichv: true }); },
   dontrong: () => { const a = Object.values(So.nguoi).filter(p => p.id !== So.toi && !cuaNguoi(p.id).length && !coGop(p.id)); hoiLai('Dọn người không còn dùng?', `Xóa ${a.length} người: ${a.map(p => esc(p.ten)).join(', ')}.`, 'Xóa', () => a.forEach(p => delete So.nguoi[p.id]), { xoa: 1 }); }, xoanguoi: () => { const id = P.f.id; delete So.nguoi[id]; luu(); dongHet(); di({ tab: 'nguoi' }); },
-  chotnguoi: () => { const f = P.f, t = f.ten.trim(), trung = Object.values(So.nguoi).find(x => x.id !== f.id && x.ten.toLowerCase() === t.toLowerCase()); if (trung) return bao('Đã có người tên này. Ghi thêm cho khác, ví dụ: Chị Ba chợ.'); const id = f.id || maMoi(); So.nguoi[id] = { ...So.nguoi[id], id, ten: t.slice(0, 60), sdt: (f.sdt || '').trim(), cccd: (f.cccd || '').trim(), sinh: (f.sinh || '').trim(), o: (f.o || '').trim() }; luu(); if (choChong.length) { ve(); dongTam(); } else { dongHet(); if (Xem.nguoi || f.id) ve(); else di({ tab: 'nguoi', nguoi: id }); } bao('Đã lưu'); },
+  chotnguoi: () => { const f = P.f, t = f.ten.trim(), trung = Object.values(So.nguoi).find(x => x.id !== f.id && x.ten.toLowerCase() === t.toLowerCase()); if (trung) return bao('Đã có người tên này. Ghi thêm cho khác, ví dụ: Chị Ba chợ.'); const id = f.id || maMoi(); So.nguoi[id] = { ...So.nguoi[id], id, ten: t.slice(0, 60), sdt: (f.sdt || '').trim(), cccd: (f.cccd || '').trim(), sinh: (f.sinh || '').trim(), o: (f.o || '').trim() }; ganViTri(So.nguoi[id], f.viTri); luu(); if (choChong.length) { ve(); dongTam(); } else { dongHet(); if (Xem.nguoi || f.id) ve(); else di({ tab: 'nguoi', nguoi: id }); } bao('Đã lưu'); },
   xoahet: () => hoiLai('Xóa hết sổ?', `Xóa ${So.day.length} dây hụi, ${So.gop.length} khoản trả góp, mọi người chơi, hình, chữ ký và link đã gửi, ở mọi máy. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hết', () => { const t = So.nguoi.toi; So = soMoi(t.ten); So.nguoi.toi = t; So.chuKy = {}; try { localStorage.removeItem(KHO + '_hu'); } catch { } di({ tab: 'nay' }); }, { xoa: 1 }),
   dongy: () => { const p = P; if (p.daLam) return; p.daLam = true; p.f.lam(p); luu(); dongHet(); ve(); if (P === null) choVe.size && setTimeout(doiTheo, 0); },
   taifile: () => luuFile(`so-hui-${homNay()}.json`, new Blob([soRaChu()], { type: 'application/json' })), chepso: () => chep(soRaChu()), chephu: () => chep(coSoHu()),
-  chotmo: () => { try { const cu = So.mau, x = kiemSo(JSON.parse(P.f.dan)); if (!x.nguoi.toi || x.toi !== 'toi') throw new Error('File này không phải sổ hụi.'); x.mau = cu; x.chuKy = x.chuKy || {}; delete x.nguoi.toi.khoa; if (So.nguoi.toi?.khoa) x.nguoi.toi.khoa = So.nguoi.toi.khoa; /* link và phiên bỏ kín gắn với tài khoản: chỉ giữ cái đang có thật trong sổ này */ for (const p of Object.values(x.nguoi)) if (p.link && So.nguoi[p.id]?.link !== p.link) delete p.link; for (const d of x.day) { const c = So.day.find(q => q.id === d.id); if (c?.kin) d.kin = c.kin; else delete d.kin; } So = x; } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } /* lỡ mở nhầm file thì còn 2 ngày để mở lại sổ kia mà hình vẫn còn */ luu(undefined, 2 * NGAY); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
+  chotmo: () => { try { const cu = So.mau, x = kiemSo(JSON.parse(P.f.dan)); if (!x.nguoi.toi || x.toi !== 'toi') throw new Error('File này không phải sổ hụi.'); x.mau = cu; x.chuKy = x.chuKy || {}; delete x.nguoi.toi.khoa; if (!x.nguoi.toi.tinh && So.nguoi.toi?.tinh !== undefined) x.nguoi.toi.tinh = So.nguoi.toi.tinh; if (So.nguoi.toi?.khoa) x.nguoi.toi.khoa = So.nguoi.toi.khoa; /* link và phiên bỏ kín gắn với tài khoản: chỉ giữ cái đang có thật trong sổ này */ for (const p of Object.values(x.nguoi)) if (p.link && So.nguoi[p.id]?.link !== p.link) delete p.link; for (const d of x.day) { const c = So.day.find(q => q.id === d.id); if (c?.kin) d.kin = c.kin; else delete d.kin; } So = x; } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } /* lỡ mở nhầm file thì còn 2 ngày để mở lại sổ kia mà hình vẫn còn */ luu(undefined, 2 * NGAY); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
   in: () => { if (TRONGAPP) return bao(LOIAPP); $('#in').innerHTML = $('.to', dlg).outerHTML; document.body.classList.add('dangin'); try { print(); } catch { bao('Máy này không in được. Mở sổ bằng Chrome rồi in.'); } }
 };
 function hoiLai(ten_, chu, nut, lam_, them = {}) { mo('xacnhan', { ten: ten_, chu, nut, lam: lam_, ...them }, !!P); }
@@ -1977,7 +1993,7 @@ function trangGop() {
   const kq = x.xong ? `<div class="kq"><p>${x.du ? `Ghi dư <b class="dodo">${tien(x.du)}</b>. Gạch bỏ một lần trả ghi trùng.` : 'Đã trả xong'}</p><p class="lon so xanh">${tien(GOP.daTra(l))}</p></div>`
     : `<div class="kq" style="background:var(${x.tre ? '--donhat' : '--vangnhat'})"><p>${cho ? `${ten_} còn phải trả` : `Tôi còn phải trả ${ten_}`}</p><p class="lon so">${tien(x.con)}</p><p class="nho">${l.cach === 'tudo' ? `Gốc ${tien(x.goc)}, lời tới hôm nay ${tien(x.loi)}.` : `Đã trả ${tien(x.phai - x.con)} trên ${tien(x.phai)}.`}</p>${x.tre ? `<p class="dodo" style="margin-top:6px"><b>${l.cach === 'tudo' ? 'Quá ngày hẹn' : `Trễ ${x.soTre} kỳ, ${tien(x.tre)}`}, trễ ${x.treNgay} ngày</b></p>${tre ? `<p class="nho">Lời trễ hẹn tới hôm nay là ${tien(tre)}, chưa cộng vào số trên.</p>` : ''}` : x.toi ? `<p style="margin-top:6px">Kỳ ${x.toi.so}: <b class="so">${tien(x.toi.thieu)}</b>, ${ng(x.toi.ngay)}, ${cachNgay(x.toi.ngay)}</p>` : l.ngayDau ? `<p style="margin-top:6px">Hẹn trả xong ngày ${ng(l.ngayDau)}, ${cachNgay(l.ngayDau)}</p>` : ''}</div>`;
   const sdt = (nguoi(l.ng).sdt || '').replace(/[^\d+]/g, ''), botGoc = duocBotGoc(l);
-  const nutTra = x.xong ? (l.cach === 'tudo' && !x.du ? `<div class="cap" style="margin-top:12px">${nutDoi(l)}</div>` : '') : `<div class="doc" style="margin:12px 0 10px"><button class="nut chinh" data-a="tragop" data-g="${l.id}">${cho ? 'Ghi nhận tiền trả' : 'Ghi đã trả tiền'}</button></div><div class="cap">${l.cach === 'tudo' ? '' : `<button class="nut" data-a="trahet" data-g="${l.id}">Trả hết sớm</button>`}${botGoc ? `<button class="nut" data-a="botgoc" data-g="${l.id}">Trả bớt gốc</button>` : ''}${cho ? `<button class="nut" data-a="nhacgop" data-g="${l.id}">Nhắc trả</button>` : ''}${nutDoi(l)}${sdt && !XEM ? `<a class="nut" href="tel:${esc(sdt)}">Gọi</a>` : ''}</div>`;
+  const nutTra = x.xong ? (l.cach === 'tudo' && !x.du ? `<div class="cap" style="margin-top:12px">${nutDoi(l)}</div>` : '') : `<div class="doc" style="margin:12px 0 10px"><button class="nut chinh" data-a="tragop" data-g="${l.id}">${cho ? 'Ghi nhận tiền trả' : 'Ghi đã trả tiền'}</button></div><div class="cap">${l.cach === 'tudo' ? '' : `<button class="nut" data-a="trahet" data-g="${l.id}">Trả hết sớm</button>`}${botGoc ? `<button class="nut" data-a="botgoc" data-g="${l.id}">Trả bớt gốc</button>` : ''}${cho ? `<button class="nut" data-a="nhacgop" data-g="${l.id}">Nhắc trả</button>` : ''}${nutDoi(l)}${sdt && !XEM ? `<a class="nut" href="tel:${esc(sdt)}">Gọi</a>` : ''}${cho ? nutDuong(nguoi(l.ng)) : ''}</div>`;
   const ds = x.ky, i0 = Math.max(0, ds.findIndex(k => k.thieu > 0) - 1), hien = Xem.nhieu ? ds : ds.slice(i0, i0 + 6);
   const hang = k => `<li><span class="huy ${k.thieu <= 0 ? '' : k.ngay < homNay() ? 'no' : 'chet'}">${k.thieu <= 0 ? hinh('xong', 24) : k.so}</span><span class="giua"><b>Kỳ ${k.so}, ${ng(k.ngay)}</b><br><span class="nho">${k.loi ? `Gốc ${tien(k.goc)}, lời ${tien(k.loi)}` : ''}${k.da && k.thieu > 0 ? `${k.loi ? '. ' : ''}Đã trả ${tien(k.da)}` : ''}${k.ngay > k.den ? `${k.loi || (k.da && k.thieu > 0) ? '. ' : ''}Khất từ ngày ${ng(k.den)}` : ''}</span></span><b class="so ${k.thieu > 0 && k.ngay < homNay() ? 'dodo' : ''}">${tien(k.thieu > 0 && k.da ? k.thieu : k.tien)}</b></li>`;
   const lanTra = l.tra.map((p, i) => ({ p, i })).sort((a, b) => a.p.ngay === b.p.ngay ? b.i - a.i : a.p.ngay < b.p.ngay ? 1 : -1);
@@ -2055,7 +2071,7 @@ Object.assign(TAM, {
       const qua = mucQua(l), max = qua ? GOP.loiCaoNhat(l) : 0, cho = l.chieu === 'cho'; let s = '';
       if (l.cach === 'tudo') s = `<div class="kq"><p>Gốc <b class="so">${tien(l.goc)}</b></p><p class="nho">${GOP.nam(l) ? `Lời mỗi ngày lúc đầu khoảng ${tien(Math.round(l.goc * GOP.nam(l) / 365))}, trả bớt gốc thì lời giảm theo.` : 'Không tính lời.'}</p></div>`;
       else { const a = GOP.lichTra(l), T = H.tong(a, x => x.tien), bang = a.length > 1 && a.slice(0, -1).every(x => x.tien === a[0].tien), m = GOP.mucLoi(l);
-        s = `<div class="kq"><p>${a.length === 1 ? `Ngày ${ng(a[0].ngay)} trả` : bang ? 'Mỗi kỳ trả' : 'Kỳ đầu trả'}</p><p class="lon so">${tien(a[0].tien)}</p><p class="nho">${a.length > 1 ? `${a[a.length - 1].tien !== a[0].tien ? `Kỳ chót ${tien(a[a.length - 1].tien)}. ` : ''}${a.length} kỳ, từ ${ng(a[0].ngay)} tới ${ng(a[a.length - 1].ngay)}. ` : ''}Trả cả thảy ${tien(T)}${T > l.goc ? `, trong đó lời ${tien(T - l.goc)}, tính ra khoảng ${ptChu(m)} một năm` : ', không lời'}.</p></div>${a.length > 1 ? `<details><summary>Xem từng kỳ</summary><div>${ctiet(a.map(x => [`Kỳ ${x.so}, ${ng(x.ngay)}`, tien(x.tien)]))}</div></details>` : ''}`; }
+        s = `<div class="kq"><p>${a.length === 1 ? `Ngày ${ng(a[0].ngay)} trả` : bang ? 'Mỗi kỳ trả' : 'Kỳ đầu trả'}</p><p class="lon so">${tien(a[0].tien)}</p><p class="nho">${a.length > 1 ? `${a[a.length - 1].tien !== a[0].tien ? `Kỳ chót ${tien(a[a.length - 1].tien)}. ` : ''}${a.length} kỳ, từ ${ng(a[0].ngay)} tới ${ng(a[a.length - 1].ngay)}. ` : ''}Trả cả thảy ${tien(T)}${T > l.goc ? `, trong đó lời ${tien(T - l.goc)}${Number.isFinite(m) ? `, tính ra khoảng ${ptChu(m)} một năm` : ''}` : ', không lời'}.</p></div>${a.length > 1 ? `<details><summary>Xem từng kỳ</summary><div>${ctiet(a.map(x => [`Kỳ ${x.so}, ${ng(x.ngay)}`, tien(x.tien)]))}</div></details>` : ''}`; }
       if (qua) s = `<div class="viec gap" style="margin-bottom:10px"><h3>Lời này cao hơn mức 20% một năm của luật</h3><p>${cho ? 'Tính trên số tiền còn nợ, vì trả góp thì gốc nhỏ dần. Phần vượt không được luật công nhận, nên sổ không ghi được.' : 'Tính trên số tiền còn nợ, vì trả góp thì gốc nhỏ dần. Phần vượt không được luật công nhận. Sổ vẫn ghi để bạn theo dõi.'}${max && l.cach !== 'tudo' ? ` Cách trả này lời cao nhất là ${tien(max)}.` : ''}</p>${cho && l.cach !== 'tay' ? '<button class="nut" data-a="loitoida">Lấy mức cao nhất luật cho</button>' : ''}</div>` + s;
       return s;
     },
@@ -2090,7 +2106,7 @@ Object.assign(TAM, {
     duoc: p => p.f.tien > 0 && p.f.tien < xetG(gopP()).goc, chan: () => nutChinh('Ghi vào sổ', 'chotbot'), sau: ganKy
   },
   nhacgop: { ten: 'Nhắc trả góp', than: p => { const l = gopP(), x = xetG(l), id = l.ng, s = (nguoi(id).sdt || '').replace(/[^\d+]/g, ''), t = nguoi(id).ten, chu = `${t} ơi, khoản trả góp${tenKhoan(l)} ${x.tre ? `đã tới hẹn mà còn ${tien(x.tre)} chưa trả` : x.toi ? `kỳ ${x.toi.so} ngày ${ng(x.toi.ngay)} là ${tien(x.toi.thieu)}` : `còn ${tien(x.con)}`}. Khi nào tiện trả giúp mình nhé.${coLink() && nguoi(id).link ? ' Xem sổ của bạn: ' + diaChi(nguoi(id).link, 'vay.' + l.id) : ''}`; return `<p>Sổ không tự gửi. Chép lời nhắn rồi dán vào Zalo, hoặc bấm nhắn tin.</p><p class="kq">${esc(chu)}</p><div class="cap"><button class="nut chinh" data-a="chep" data-chu="${esc(chu)}">Chép lời nhắn</button>${s ? `<a class="nut" href="sms:${s}?body=${encodeURIComponent(chu)}">Nhắn tin</a>` : ''}</div>`; } },
-  luatgop: { ten: 'Đã hẹn thế nào', than: p => { const l = gopP(), a = GOP.lichTra(GOP.hen(l)), T = H.tong(a, x => x.tien); return `${ctiet([[l.lyDo === 'hang' ? 'Giá món hàng' : 'Số tiền', tien(l.lyDo === 'hang' ? l.gia : l.goc)], ...(l.lyDo === 'hang' ? [['Đưa trước', tien(l.truoc)], ['Còn góp', tien(l.goc)]] : []), ['Ngày đưa', ng(l.ngay)], ['Cách trả', CT[l.cach][0]], ...(l.cach === 'tudo' || l.cach === 'cuoi' ? [] : [['Số kỳ', l.n]]), ...(a.length ? [['Trả cả thảy', tien(T)], ['Tiền lời', tien(T - l.goc)]] : []), ...(a.length && T > l.goc ? [['Tính ra một năm khoảng', ptChu(GOP.mucLoi(l))]] : []), ['Lời khi trả trễ', l.tre ? l.tre + '% một năm' : 'Không tính']])}<p>${taCach(l.cach, l.loi.kieu !== 'khong')}${nhipGop(l) ? ' ' + nhipGop(l) + '.' : ''}${chuLoi(l) ? ' ' + chuLoi(l) + '.' : ''}</p>${GOP.quaMuc(l) ? '<p class="dodo"><b>Lời cao hơn mức 20% một năm của luật.</b> Phần vượt không được luật công nhận.</p>' : ''}`; } }
+  luatgop: { ten: 'Đã hẹn thế nào', than: p => { const l = gopP(), a = GOP.lichTra(GOP.hen(l)), T = H.tong(a, x => x.tien); return `${ctiet([[l.lyDo === 'hang' ? 'Giá món hàng' : 'Số tiền', tien(l.lyDo === 'hang' ? l.gia : l.goc)], ...(l.lyDo === 'hang' ? [['Đưa trước', tien(l.truoc)], ['Còn góp', tien(l.goc)]] : []), ['Ngày đưa', ng(l.ngay)], ['Cách trả', CT[l.cach][0]], ...(l.cach === 'tudo' || l.cach === 'cuoi' ? [] : [['Số kỳ', l.n]]), ...(a.length ? [['Trả cả thảy', tien(T)], ['Tiền lời', tien(T - l.goc)]] : []), ...(a.length && T > l.goc && Number.isFinite(GOP.mucLoi(l)) ? [['Tính ra một năm khoảng', ptChu(GOP.mucLoi(l))]] : []), ['Lời khi trả trễ', l.tre ? l.tre + '% một năm' : 'Không tính']])}<p>${taCach(l.cach, l.loi.kieu !== 'khong')}${nhipGop(l) ? ' ' + nhipGop(l) + '.' : ''}${chuLoi(l) ? ' ' + chuLoi(l) + '.' : ''}</p>${GOP.quaMuc(l) ? '<p class="dodo"><b>Lời cao hơn mức 20% một năm của luật.</b> Phần vượt không được luật công nhận.</p>' : ''}`; } }
 });
 function loiTra(p) {
   const l = gopP(), f = p.f, v = f.tien || 0, n = loiNgay(f.ngay); if (n) return n; if (f.ngay < l.ngay) return 'Ngày trả đang trước ngày đưa tiền.'; if (!v) return 'Chưa ghi số tiền.';
@@ -2353,6 +2369,27 @@ const mucCai = () => XEM || khung || laCai() ? '' : `<section><h2>Cài app vào 
 /* Android mở app tràn xuống dưới hàng nút của máy mà không báo bề cao thì tự chừa chỗ, kẻo hàng nút dưới bị che */
 function chuaDay() { try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;bottom:0;width:0;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.append(d); const co = parseFloat(getComputedStyle(d).paddingBottom) || 0; d.remove(); const hut = (screen.height || 0) - (innerHeight || 0); document.documentElement.style.setProperty('--duoi', laAndroid && laCai() && co <= 20 && innerHeight > innerWidth && hut < 56 ? '48px' : 'env(safe-area-inset-bottom,0px)'); } catch { } }
 chuaDay(); addEventListener('resize', chuaDay);
+
+/* ---------- Khách tự chọn tỉnh. Không bắt buộc, không lấy định vị. Chỉ cất trong sổ của tài khoản đó, App Quản Trị đọc được ---------- */
+/* toi.tinh: chưa có ô là chưa hỏi, '' là đã hỏi mà không chọn */
+const oTinh = () => `<label class="o">Bạn ở tỉnh nào<small>Tên cũ hay tên mới đều được. Không chọn cũng được.</small><select id="o-tinh" data-f="tinh"><option value="">Chưa chọn</option>${TT.ds.map(x => `<option value="${x}" ${P.f.tinh === x ? 'selected' : ''}>${TT.nhan(x)}</option>`).join('')}</select></label>`;
+const GHITINH = 'Chỉ chủ phần mềm xem được, để biết vùng nào nhiều người dùng. Không hiện trên link, phiếu, giấy tờ.';
+const coTinh = () => !XEM && !khung && !So?.mau && !!DL.uid && duocGhi();
+const daiTinh = () => coTinh() && !laChuPM() && DL.daNhan && !DL.taiDau && So.nguoi.toi.ten !== 'Tôi' && So.nguoi.toi.tinh === undefined && !dangMoi() ? '<div class="mau"><span>Bạn đang ở tỉnh nào?</span><button data-a="suatinh">Chọn tỉnh</button><button class="nhe" data-a="botinh">Bỏ qua</button></div>' : '';
+const dongTinh = () => coTinh() ? `<p class="nho">Tỉnh: ${esc(TT.dung(So.nguoi.toi.tinh) ? TT.nhan(So.nguoi.toi.tinh) : 'chưa chọn')}</p>` : '';
+const nutTinh = () => coTinh() ? `<button class="nut" data-a="suatinh">${TT.dung(So.nguoi.toi.tinh) ? 'Đổi tỉnh' : 'Chọn tỉnh'}</button>` : '';
+TAM.tinhtoi = { ten: 'Tỉnh của bạn', dau: p => { p.f.tinh = TT.dung(So.nguoi.toi.tinh); }, than: () => `${oTinh()}<p class="nho">${GHITINH}</p>`, kq: () => '', duoc: () => true, chan: () => nutChinh('Lưu lại', 'chottinh') };
+Object.assign(A, {
+  suatinh: () => { if (coTinh()) mo('tinhtoi'); },
+  chottinh: () => { const t = TT.dung(P.f.tinh); So.nguoi.toi.tinh = t; luu(); dongHet(); ve(); bao(t ? 'Đã lưu' : 'Đã bỏ tên tỉnh'); },
+  botinh: () => { So.nguoi.toi.tinh = ''; luu(); ve(); }
+});
+
+/* ---------- Vị trí nhà người chơi. Cất ngay trong người đó nên xóa người là mất theo. Chỉ sổ của chủ thấy, không chép vào link ---------- */
+const CVT = () => window.ChonViTri, oViTri = p => CVT() ? `<div class="o vt"><b>Vị trí nhà</b><small class="chu">Chỉ bạn thấy, không hiện trên link. Không chọn cũng được.</small>${CVT().o('o-vitri', p.f.viTri, { dc: '#o-o', nhan: 'Vị trí nhà', rong: 'Chọn vị trí trên Google Maps' })}</div>` : '';
+const nutDuong = (p, chu = 'Chỉ đường') => { const u = CVT() && !XEM && p?.viTri ? CVT().url(p.viTri) : ''; return u ? `<a class="nut" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${chu}</a>` : ''; };
+const ganViTri = (q, v) => { const x = v && CVT()?.sach(v); if (x) q.viTri = x; else delete q.viTri; };
+document.addEventListener('change', e => { if (e.target?.id === 'o-vitri' && P) P.f.viTri = CVT().lay('o-vitri'); });
 
 /* ---------- Máy tự báo ngày khui, ngày trả góp ---------- */
 /* Sổ ghi sẵn một tờ nhắc trong máy này. Phần chạy nền (sw.js) thỉnh thoảng thức dậy, đọc tờ đó rồi báo. Không qua máy chủ nào. */
@@ -2795,7 +2832,7 @@ function daiBao() {
   }
   if (TK.gg) dai('Tài khoản chủ phần mềm phải vào bằng email và mật khẩu, vào bằng Google thì máy chủ không cho ghi.', 'dangxuat', 'Đăng xuất');
   if (TK.tin) dai(esc(TK.tin.chu), 'xemtin', TK.tin.loai === 'rl' ? 'Cập nhật' : 'Đã đọc');
-  return ra.join('');
+  return ra.join('') + (ra.length ? '' : daiTinh());
 }
 const tinhTrang = () => DL.loi === 'dong' ? 'Máy chủ chưa mở cho sổ hụi' : DL.loi === 'hu' ? 'Có chỗ gửi không được' : conCho() ? `Còn ${conCho()} chỗ đang chờ gửi lên` : DL.daNhan ? 'Đã đồng bộ, các máy đều giống nhau' : 'Đang nối máy chủ';
 function trangTai() {
@@ -2805,7 +2842,7 @@ function mucTaiKhoan() {
   if (!COMANG) return `<section><h2>Tài khoản</h2><p>Bản xem thử này không đăng nhập được. Mở trang thật để dùng: <a href="${TRANG}" target="_blank" rel="noopener">${TRANG}</a></p></section>`;
   if (!TK.u) return `<section><h2>Tài khoản</h2><p style="margin-bottom:12px">Đăng nhập thì sổ nằm trên mạng. Mở bằng máy nào cũng thấy như nhau, mất máy không mất sổ.</p><div class="doc"><button class="nut chinh" data-a="dangnhap">Đăng nhập hoặc tạo tài khoản</button></div></section>`;
   const g = goiTT(), t = { mienphi: 'Đang mở miễn phí', chu: 'Tài khoản chủ phần mềm', cho: 'Đang kiểm tra gói', chua: 'Chưa mở gói', khoa: 'Gói đang bị khóa', vv: 'Gói không thời hạn', tam: 'Gói đã hết, đang cho dùng tạm lúc mất mạng', het: 'Gói đã hết hạn', thu: 'Đang dùng thử, còn ' + Math.max(0, g.con) + ' ngày', tra: 'Gói còn ' + Math.max(0, g.con) + ' ngày' }[g.ma];
-  return `<section><h2>Tài khoản</h2><div class="kq" id="tinh" style="margin-bottom:12px"><p><b>${esc(TK.u.email)}</b></p><p>${t}</p><p class="nho">${tinhTrang()}</p></div><div class="doc"><button class="nut" data-a="goi">Gói tháng và gia hạn</button><button class="nut" data-a="doimk">Đổi mật khẩu</button><button class="nut" data-a="dangxuat">Đăng xuất</button></div></section>`;
+  return `<section><h2>Tài khoản</h2><div class="kq" id="tinh" style="margin-bottom:12px"><p><b>${esc(TK.u.email)}</b></p><p>${t}</p><p class="nho">${tinhTrang()}</p>${dongTinh()}</div><div class="doc"><button class="nut" data-a="goi">Gói tháng và gia hạn</button>${nutTinh()}<button class="nut" data-a="doimk">Đổi mật khẩu</button><button class="nut" data-a="dangxuat">Đăng xuất</button></div></section>`;
 }
 
 Object.assign(TAM, {
@@ -2815,7 +2852,7 @@ Object.assign(TAM, {
     kq: p => p.f.loi ? `<p class="loibao">${esc(p.f.loi)}</p>` : '', duoc: p => !p.f.dang,
     chan: p => nutChinh(p.f.moi ? 'Tạo tài khoản' : 'Đăng nhập', 'chotdn') + `<button class="nut" data-a="dngoogle">Vào bằng Google</button>` + (p.f.moi ? '' : '<button class="nut" data-a="quenmk">Quên mật khẩu</button>')
   },
-  tentoi: { ten: 'Tên của bạn', dau: p => { p.f.ten = ''; }, than: () => `<p>Tên này ghi vào phiếu, giấy tờ và link gửi cho hụi viên.</p>${oChu('ten', 'Tên hay gọi', 'Ví dụ: Chị Tư Lúa')}${oChu('sdt', 'Số điện thoại', 'Để hụi viên bấm gọi khi mở link. Không ghi cũng được.', 'tel')}`, kq: () => '', duoc: p => !!p.f.ten.trim(), chan: () => nutChinh('Xong', 'chottentoi', true) },
+  tentoi: { ten: 'Tên của bạn', dau: p => { p.f.ten = ''; p.f.tinh = TT.dung(So.nguoi.toi.tinh); }, than: () => `<p>Tên này ghi vào phiếu, giấy tờ và link gửi cho hụi viên.</p>${oChu('ten', 'Tên hay gọi', 'Ví dụ: Chị Tư Lúa')}${oChu('sdt', 'Số điện thoại', 'Để hụi viên bấm gọi khi mở link. Không ghi cũng được.', 'tel')}${oTinh()}<p class="nho">${GHITINH}</p>`, kq: () => '', duoc: p => !!p.f.ten.trim(), chan: () => nutChinh('Xong', 'chottentoi', true) },
   goi: {
     ten: 'Gói Sổ Hụi', dau: p => { p.f.thang = p.f.thang || 1; },
     than: p => {
@@ -2877,7 +2914,7 @@ Object.assign(A, {
   dangxuat: () => hoiLai('Đăng xuất?', `${conCho() ? `Còn ${conCho()} chỗ chưa gửi lên mạng. Sổ giữ lại trong máy này, đăng nhập lại đúng tài khoản là gửi tiếp. ` : 'Sổ vẫn còn trên mạng, đăng nhập lại là thấy. '}Các app khác của Minh Trí trên máy này cũng đăng xuất theo.`, 'Đăng xuất', () => { if (fb) fb.U.signOut(fb.auth).catch(() => { }); else raSo(); }),
   chepnd: () => chep(noiDung()), chepstk: () => chep(nganHang().so), dachuyen: async () => { if (await ghiDon(+P.f.thang, true)) { TK.ck = true; if (P?.loai === 'goi') veTam(); } else bao('Chưa báo được, mạng yếu. Bấm lại.'); },
   xemtin: () => { const t = TK.tin; if (!t) return; const x = LS('hui_xem', {}) || {}; x[t.loai] = t.id; LG('hui_xem', x); TK.tin = null; if (t.loai === 'rl') return taiBanMoi(); ve(); },
-  chottentoi: () => { const q = So.nguoi.toi; q.ten = P.f.ten.trim().slice(0, 60); q.sdt = (P.f.sdt || '').trim().slice(0, 20); luu(); dongHet(); ve(); if (!duocGhi()) moGoi(); },
+  chottentoi: () => { const q = So.nguoi.toi; q.ten = P.f.ten.trim().slice(0, 60); q.sdt = (P.f.sdt || '').trim().slice(0, 20); q.tinh = TT.dung(P.f.tinh); luu(); dongHet(); ve(); if (!duocGhi()) moGoi(); },
   link: b => mo('link', { d: b.d, to: b.to || '' }, !!P), cheplink: b => chep(loiLink(b.n, taoLink(b.n, P?.f.to), P?.f.to)),
   guilink: async b => { if (!coLink()) return bao('Sổ mẫu thì không gửi link được. Đăng nhập rồi ghi sổ của bạn là gửi được.'); const to = b.to || (P?.loai === 'link' && P.f.to) || '', u = taoLink(b.n, to), t = loiLink(b.n, u, to); guiNhanh(); if (P?.loai === 'link') veTam(); else ve(); if (!khung && navigator.share) { try { return await navigator.share({ text: t }); } catch (e) { if (e.name === 'AbortError') return; } } chep(t); },
   tatlink: b => hoiLai('Tắt link này?', `Link đã gửi cho ${esc(nguoi(b.n).ten)} sẽ không mở được nữa. Chữ ký đã có vẫn còn trong sổ. Muốn gửi lại thì bấm Gửi link, sổ tạo link mới.`, 'Tắt link', () => { delete nguoi(b.n).link; luu(); }, { xoa: 1 }),
@@ -2986,6 +3023,431 @@ window.claude?.hot?.snapshot?.(() => ({ xem: Xem }));
 if (!khung && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 if (window.claude?.hot?.ready) window.claude.hot.ready(batDau); else batDau(window.claude?.hot?.data);
 </script>
+<script>
+/* ═══ [CVT1] 📍 CHỌN VỊ TRÍ TRÊN BẢN ĐỒ — khối dùng chung mọi app. Cách gắn: xem CACH-GAN.md. Không sửa tay trong từng app. ═══
+   Không khoá, không tốn tiền. 3 cách: lấy chỗ đang đứng · dán link Google Maps · tự ghim trên bản đồ.
+   Dữ liệu: 1 trường trong chính hồ sơ: {lat,lng} hoặc {link,ten} (link rút gọn của Google Maps) · không có vị trí = null.
+   Xoá hồ sơ là vị trí mất theo, không có kho phụ nào. */
+(function(){
+  'use strict';
+  if(window.ChonViTri) return;
+  var D = document, W = window;
+  var LF = [['https://unpkg.com/leaflet@1.9.4/dist/leaflet'], ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet']];
+  var SRI_JS = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=', SRI_CSS = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+  var O_BAN_DO = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', TIM = 'https://nominatim.openstreetmap.org/search';
+  var ZOOM_LUU = 16;
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function so6(n){ return Math.round(n * 1e6) / 1e6; }
+  function okSo(a, b){ return typeof a === 'number' && typeof b === 'number' && isFinite(a) && isFinite(b) && Math.abs(a) <= 90 && Math.abs(b) <= 180 && !(a === 0 && b === 0); }
+
+  /* ── chỉ nhận link thật của Google Maps ── */
+  function linkSach(s){
+    var u; try{ u = new URL(String(s)); }catch(e){ return ''; }
+    if(u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+    if(u.username || u.password || u.port) return '';
+    var h = u.hostname.toLowerCase(), p = u.pathname;
+    var ok = (h === 'maps.app.goo.gl' && p.length > 1)
+          || (h === 'goo.gl' && /^\/maps\/./.test(p))
+          || (/^(www\.)?google\.(com|com\.vn|vn)$/.test(h) && /^\/maps(\/|$)/.test(p))
+          || /^maps\.google\.(com|com\.vn|vn)$/.test(h);
+    if(!ok) return '';
+    u.protocol = 'https:';
+    if(h === 'maps.app.goo.gl' || h === 'goo.gl'){ u.search = ''; u.hash = ''; }
+    return u.href.length <= 900 ? u.href : '';
+  }
+  /* ── làm sạch trước khi lưu / trước khi hiện ── */
+  function sach(v){
+    if(typeof v === 'string'){ try{ v = JSON.parse(v); }catch(e){ return null; } }
+    if(!v || typeof v !== 'object') return null;
+    if(okSo(v.lat, v.lng)) return {lat:so6(v.lat), lng:so6(v.lng)};
+    var l = v.link ? linkSach(v.link) : '';
+    if(!l) return null;
+    var r = {link:l}, t = String(v.ten || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if(t) r.ten = t;
+    return r;
+  }
+
+  /* ── đọc chữ người dùng dán vào: link dài, link rút gọn, toạ độ kiểu nào cũng được ── */
+  function cap(a, b){
+    a = parseFloat(String(a).replace(',', '.')); b = parseFloat(String(b).replace(',', '.'));
+    if(Math.abs(a) > 90 && Math.abs(b) <= 90){ var t = a; a = b; b = t; }   /* dán ngược */
+    return okSo(a, b) ? {lat:so6(a), lng:so6(b)} : null;
+  }
+  function doDMS(s){
+    var re = /(\d{1,3})\s*°\s*(\d{1,2})\s*['′’]\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:["″”]|'')?\s*([NSEWBĐT])?/gi, m, k = [];
+    while((m = re.exec(s)) && k.length < 2){
+      var n = (+m[1]) + (+m[2]) / 60 + parseFloat(m[3].replace(',', '.')) / 3600, c = (m[4] || '').toUpperCase();
+      k.push((c === 'S' || c === 'W' || c === 'T') ? -n : n);
+    }
+    return k.length === 2 ? cap(k[0], k[1]) : null;
+  }
+  function doSo(s){
+    var m = /(-?\d{1,3}\.\d{2,})\s*°?\s*[,; ]\s*(-?\d{1,3}\.\d{2,})/.exec(s);
+    if(!m) m = /(-?\d{1,3},\d{3,})\s*[,;]?\s+(-?\d{1,3},\d{3,})/.exec(s) || /(-?\d{1,3},\d{3,})\s*;\s*(-?\d{1,3},\d{3,})/.exec(s);
+    return m ? cap(m[1], m[2]) : null;
+  }
+  function doc(chu){
+    var s = String(chu == null ? '' : chu).replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, '').trim();
+    if(!s) return {loi:'trong'};
+    var g = /^geo:(-?[\d.]+),(-?[\d.]+)(?:\?q=(-?[\d.]+),(-?[\d.]+))?/i.exec(s), r;
+    if(g && (r = (g[3] ? cap(g[3], g[4]) : null) || cap(g[1], g[2]))) return {vt:r};
+    var m = /(?:https?:\/\/)?(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.|maps\.)?google\.(?:com\.vn|com|vn))[^\s<>"]*/i.exec(s);
+    if(m){
+      var raw = m[0].replace(/[.,;)\]]+$/, ''), l = linkSach(/^https?:/i.test(raw) ? raw : 'https://' + raw);
+      if(!l) return {loi:'link'};
+      var x = l; try{ x = decodeURIComponent(l.replace(/\+/g, ' ')); }catch(e){}
+      var a = null, k, re = /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/g;
+      while((k = re.exec(x))) a = k;
+      if(a && (r = cap(a[1], a[2]))) return {vt:r};
+      if((k = /[?&](?:q|query|ll|destination|daddr|center)=(?:loc:)?\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)(?=$|[&\s(#])/i.exec(x)) && (r = cap(k[1], k[2]))) return {vt:r};
+      if((k = /\/maps\/(?:place|search|dir\/[^\/]*)\/\s*(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(x)) && (r = cap(k[1], k[2]))) return {vt:r};
+      if(/\/maps\/place\//.test(x) && (r = doDMS(x))) return {vt:r};
+      if(!/\/maps\/(place|dir|search)\//.test(x) && (k = /@(-?\d{1,3}\.\d+),(-?\d{1,3}\.\d+)/.exec(x)) && (r = cap(k[1], k[2]))) return {vt:r};
+      if(/^https:\/\/((www\.)?google\.[a-z.]+\/maps\/?|maps\.google\.[a-z.]+\/?(maps\/?)?)([?#]|$)/.test(l) && !/[?&](q|query|cid|ftid|daddr|destination)=/.test(l)) return {loi:'link'};   /* chỉ là trang đầu Google Maps */
+      var ten = s.slice(0, m.index).replace(/https?:\/\/\S*/g, '').split(/\n/).map(function(t){ return t.trim(); }).filter(Boolean)[0] || '';
+      if(!ten && (k = /\/maps\/place\/([^\/@]+)/.exec(x))) ten = k[1];
+      if((r = sach({link:l, ten:ten}))) return {vt:r};
+      return {loi:'link'};
+    }
+    if(/https?:\/\//i.test(s)) return {loi:'link'};
+    if((r = doDMS(s) || doSo(s))) return {vt:r};
+    return {loi:'chu'};
+  }
+
+  function url(v){ v = sach(v); return !v ? '' : v.link ? v.link : 'https://www.google.com/maps/dir/?api=1&destination=' + v.lat + ',' + v.lng; }
+  function urlXem(v){ v = sach(v); return !v ? '' : v.link ? v.link : 'https://www.google.com/maps/search/?api=1&query=' + v.lat + ',' + v.lng; }
+  function urlTim(c){ c = String(c || '').replace(/\s+/g, ' ').trim().slice(0, 200); return c ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c) : 'https://www.google.com/maps'; }
+
+  /* ───── kiểu dáng ───── */
+  var CSS = ''
+  + '.cvt-o{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;font-size:15px;line-height:1.35}'
+  + '.cvt-o .cvt-tt{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}'
+  + '.cvt-o button.cvt-b,.cvt-o a.cvt-b,a.cvt-di{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid currentColor;font:600 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;-webkit-tap-highlight-color:transparent}'
+  + '.cvt-o button.cvt-b.cvt-rong{width:100%}'
+  + 'a.cvt-di{min-height:40px;padding:6px 12px;font-size:14px}'
+  + '.cvt-o button.cvt-b:focus-visible,.cvt-o a.cvt-b:focus-visible,a.cvt-di:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}'
+  + '#cvt-nen{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.5);display:flex;justify-content:center;align-items:stretch;color-scheme:light}'
+  + 'dialog#cvt-nen{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;flex-direction:row}dialog#cvt-nen::backdrop{background:none}'
+  + '#cvt-nen,#cvt-nen *{box-sizing:border-box}'
+  + '#cvt-to{background:#fff;color:#1c1f23;width:100%;max-width:560px;height:100%;display:flex;flex-direction:column;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}'
+  + '#cvt-to .cvt-dau{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 8px 10px 16px;border-bottom:1px solid #dfe3e8}'
+  + '#cvt-to .cvt-dau b{flex:1;min-width:0;font-size:19px;font-weight:700;color:#1c1f23}'
+  + '#cvt-to .cvt-than{flex:1;min-height:0;overflow:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}'
+  + '#cvt-to .cvt-cuoi{flex:none;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #dfe3e8;background:#fff}'
+  + '#cvt-to button,#cvt-to a.cvt-nut{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:10px 14px;border-radius:12px;font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;color:#1c1f23;background:#eef1f5;-webkit-tap-highlight-color:transparent}'
+  + '#cvt-to a.cvt-nut{display:flex;align-items:center;justify-content:center}#cvt-to [hidden]{display:none!important}'
+  + '#cvt-to button:focus-visible,#cvt-to a.cvt-nut:focus-visible,#cvt-to input:focus-visible{outline:3px solid #8ab4f8;outline-offset:1px}'
+  + '#cvt-to button[disabled]{opacity:.45;cursor:default}'
+  + '#cvt-to button.cvt-x{min-width:48px;padding:8px;background:none;font-size:22px}'
+  + '#cvt-to button.cvt-chinh,#cvt-to a.cvt-chinh{background:#1558b0;color:#fff}'
+  + '#cvt-to button.cvt-bo{color:#b3261e;background:#fdecea}'
+  + '#cvt-to .cvt-cuoi button{flex:1}'
+  + '#cvt-to button.cvt-cach{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;background:#f3f6fb;border:1.5px solid #c9d4e4}'
+  + '#cvt-to button.cvt-cach b{display:block;font-size:17px;font-weight:700;color:#123e78}'
+  + '#cvt-to button.cvt-cach span{display:block;font-weight:400;font-size:15px;color:#4a5260;margin-top:2px}'
+  + '#cvt-to .cvt-kq{border-radius:12px;padding:12px 14px;margin:0 0 14px;background:#f5f5f5;color:#4a5260;overflow-wrap:anywhere}'
+  + '#cvt-to .cvt-kq.co{background:#e6f4ea;color:#14532d;font-weight:600}'
+  + '#cvt-to .cvt-kq a.cvt-nut{width:100%;margin-top:10px;background:#fff;border:1.5px solid #14532d;color:#14532d}'
+  + '#cvt-to .cvt-bao{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff4e0;color:#6b4300}'
+  + '#cvt-to .cvt-bao:empty{display:none}'
+  + '#cvt-to ol{margin:0 0 12px;padding:0 0 0 24px;list-style:decimal}#cvt-to li{margin:0 0 10px;display:list-item}'
+  + '#cvt-to li a.cvt-nut{margin-top:8px}'
+  + '#cvt-to input{all:unset;box-sizing:border-box;display:block;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #9aa5b5;border-radius:12px;background:#fff;color:#1c1f23;font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:text;-webkit-user-select:text;user-select:text}'
+  + '#cvt-to input::placeholder{color:#6b7480}'
+  + '#cvt-to .cvt-hang{display:flex;gap:8px;margin:0 0 10px}#cvt-to .cvt-hang input{flex:1;min-width:0;width:auto}#cvt-to .cvt-hang button{flex:none}'
+  + '#cvt-to .cvt-than.cvt-bd{display:flex;flex-direction:column;overflow:hidden;padding:10px 12px}'
+  + '#cvt-to .cvt-khung{position:relative;flex:1;min-height:180px;border-radius:12px;overflow:hidden;background:#dfe6ee;isolation:isolate}'
+  + '#cvt-to #cvt-map{position:absolute;inset:0;z-index:0}'
+  + '#cvt-to .cvt-ghim{position:absolute;left:50%;top:50%;width:40px;height:52px;margin:-50px 0 0 -20px;z-index:5;pointer-events:none}'
+  + '#cvt-to #cvt-map a{all:revert;text-decoration:none}#cvt-to #cvt-map .leaflet-control-zoom a{width:44px;height:44px;line-height:44px;font-size:24px;display:block;text-align:center;background:#fff;color:#1c1f23;border-bottom:1px solid #ccc}'
+  + '#cvt-to .cvt-ds{flex:none;max-height:34%;overflow:auto;margin:0 0 8px}#cvt-to .cvt-ds button{display:block;width:100%;text-align:left;font-weight:400;font-size:15px;margin:0 0 6px}'
+  + '#cvt-to .cvt-nho{flex:none;margin:0 0 8px;font-size:15px;color:#4a5260}';
+  function kieu(){ if(D.getElementById('cvt-css')) return; var s = D.createElement('style'); s.id = 'cvt-css'; s.textContent = CSS; (D.head || D.documentElement).appendChild(s); }
+
+  /* ───── ô trong form ───── */
+  function ruot(v, rong){
+    if(!v) return '<button type="button" class="cvt-b cvt-rong" data-cvt="mo">📍 ' + esc(rong || 'Chọn vị trí trên bản đồ') + '</button>';
+    return '<span class="cvt-tt">✅ ' + (v.ten ? esc(v.ten) : 'Đã có vị trí') + '</span>'
+      + '<a class="cvt-b" data-cvt="xem" target="_blank" rel="noopener noreferrer" href="' + esc(urlXem(v)) + '">Xem</a>'
+      + '<button type="button" class="cvt-b" data-cvt="mo">Đổi</button>';
+  }
+  function o(id, v, t){
+    kieu(); t = t || {}; v = sach(v);
+    return '<div class="cvt-o" data-cvt-o="' + esc(id) + '" data-cvt-dc="' + esc(t.dc || '') + '" data-cvt-nhan="' + esc(t.nhan || '') + '" data-cvt-rong="' + esc(t.rong || '') + '">'
+      + '<input type="hidden" id="' + esc(id) + '" value="' + esc(v ? JSON.stringify(v) : '') + '"><span class="cvt-r" style="display:contents">' + ruot(v, t.rong) + '</span></div>';
+  }
+  function oCua(id){ return D.getElementById(id); }
+  function lay(id){ var i = oCua(id); return i && i.value ? sach(i.value) : null; }
+  function dat(id, v){
+    var i = oCua(id); if(!i) return; v = sach(v);
+    i.value = v ? JSON.stringify(v) : '';
+    var h = i.parentNode, r = h && h.querySelector('.cvt-r');
+    if(r) r.innerHTML = ruot(v, h.getAttribute('data-cvt-rong'));
+    try{ i.dispatchEvent(new Event('input', {bubbles:true})); i.dispatchEvent(new Event('change', {bubbles:true})); }catch(e){}
+  }
+  function nut(v, chu){ v = sach(v); if(!v) return ''; kieu(); return '<a class="cvt-di" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + esc(url(v)) + '">📍 ' + esc(chu || 'Chỉ đường') + '</a>'; }
+  W.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.cvt-o [data-cvt="mo"]') : null;
+    if(!t) return;
+    e.preventDefault(); e.stopPropagation();
+    var h = t.closest('.cvt-o'), id = h.getAttribute('data-cvt-o'), sel = h.getAttribute('data-cvt-dc'), dc = '';
+    if(sel) try{ dc = [].map.call(D.querySelectorAll(sel), function(x){ return (x.value != null ? x.value : x.textContent) || ''; }).filter(Boolean).join(', '); }catch(x){}
+    mo({viTri:lay(id), diaChi:dc, tieuDe:h.getAttribute('data-cvt-nhan'), xong:function(v){ dat(id, v); }});
+  }, true);
+
+  /* ───── bảng chọn vị trí ───── */
+  var S = null;      /* phiên đang mở */
+  var LUOT = {co:false, bo:0, ma:'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)};
+  function q(s){ return S && S.el ? S.el.querySelector(s) : null; }
+  function bao(s){ var b = q('.cvt-bao'); if(b) b.textContent = s || ''; if(b && s) try{ b.scrollIntoView({block:'nearest'}); }catch(e){} }
+
+  function coModal(){
+    return [].some.call(D.querySelectorAll('dialog[open]'), function(x){ try{ return typeof x.showModal === 'function' && x.matches(':modal'); }catch(e){ return true; } });
+  }
+  function mo(t){
+    t = t || {}; kieu();
+    if(S) dong();
+    var chong = coModal(), el = D.createElement(chong ? 'dialog' : 'div'); el.id = 'cvt-nen';
+    el.innerHTML = '<div id="cvt-to" role="dialog" aria-modal="true" aria-label="Chọn vị trí"></div>';
+    S = {el:el, xong:t.xong, diaChi:String(t.diaChi || '').trim(), tieuDe:t.tieuDe || 'Chọn vị trí', goc:sach(t.viTri), vt:sach(t.viTri), sai:0, man:'', truoc:D.activeElement, cuon:D.body.style.overflow};
+    D.body.appendChild(el); D.body.style.overflow = 'hidden';
+    if(chong){                                            /* form của app là <dialog> showModal: bảng này phải là <dialog> mở chồng, không thì nằm chìm phía dưới */
+      el.addEventListener('cancel', function(e){ e.preventDefault(); e.stopPropagation(); if(S && S.el === el) lui(); });   /* nút Trở về, phím Esc */
+      el.addEventListener('close', function(e){ e.stopPropagation(); if(S && S.el === el) dong(); });
+      try{ el.showModal(); }catch(x){}
+    }
+    ['click','mousedown','touchstart','pointerdown','input','change','keyup'].forEach(function(k){ el.addEventListener(k, function(e){ e.stopPropagation(); }, {passive:true}); });
+    el.addEventListener('click', bam);
+    D.addEventListener('keydown', phim, true);
+    themLuot(); veChinh();
+  }
+  function phim(e){
+    if(!S) return;
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); lui(); return; }
+    if(e.key === 'Enter' && e.target && e.target.id === 'cvt-tim'){ e.preventDefault(); e.stopPropagation(); timCho(); return; }
+    if(e.key === 'Enter' && e.target && e.target.id === 'cvt-dan'){ e.preventDefault(); e.stopPropagation(); nhanDan(); return; }
+    if(e.key === 'Tab' && S.el){
+      var f = [].filter.call(S.el.querySelectorAll('button,a[href],input'), function(x){ return !x.disabled && x.offsetParent !== null; });
+      if(!f.length) return;
+      var d = D.activeElement;
+      if(!S.el.contains(d)){ e.preventDefault(); f[0].focus(); }
+      else if(e.shiftKey && d === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+      else if(!e.shiftKey && d === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+    }
+  }
+  function khung(dau, than, cuoi, lop){
+    dungMap();
+    S.el.firstChild.innerHTML = '<div class="cvt-dau"><b>' + esc(dau) + '</b><button type="button" class="cvt-x" data-l="dong" aria-label="Đóng">✕</button></div>'
+      + '<div class="cvt-than ' + (lop || '') + '">' + than + '</div><div class="cvt-cuoi">' + cuoi + '</div>';
+  }
+  function chuKq(){
+    var v = S.vt; if(!v) return 'Chưa có vị trí. Chọn một trong ba cách dưới đây.';
+    return '✅ ' + (v.link ? (v.ten ? 'Đã nhận chỗ: ' + v.ten : 'Đã nhận link Google Maps') : 'Đã có vị trí' + (S.sai ? ' (có thể lệch khoảng ' + S.sai + ' mét)' : ''));
+  }
+  function veChinh(b){
+    S.man = 'chinh';
+    khung(S.tieuDe,
+      '<div class="cvt-kq' + (S.vt ? ' co' : '') + '">' + esc(chuKq()) + (S.vt ? '<a class="cvt-nut" target="_blank" rel="noopener noreferrer" href="' + esc(urlXem(S.vt)) + '">Xem thử trên Google Maps</a>' : '') + '</div>'
+      + '<div class="cvt-bao" role="status">' + esc(b || '') + '</div>'
+      + '<button type="button" class="cvt-cach" data-l="gps"><b>📍 Lấy chỗ tôi đang đứng</b><span>Dùng khi bạn đang ở ngay chỗ đó</span></button>'
+      + '<button type="button" class="cvt-cach" data-l="gg"><b>🔎 Tìm trên Google Maps</b><span>Tìm đúng chỗ rồi dán link về đây</span></button>'
+      + '<button type="button" class="cvt-cach" data-l="ghim"><b>👆 Tự ghim trên bản đồ</b><span>Kéo bản đồ tới đúng chỗ cần ghim</span></button>',
+      (S.goc || S.vt ? '<button type="button" class="cvt-bo" data-l="bo">Bỏ vị trí</button>' : '<button type="button" data-l="dong">Hủy</button>')
+      + '<button type="button" class="cvt-chinh" data-l="luu"' + (S.vt ? '' : ' disabled') + '>Lưu vị trí</button>');
+  }
+  function veGG(){
+    S.man = 'gg';
+    khung('Tìm trên Google Maps',
+      '<div class="cvt-bao" role="status"></div><ol>'
+      + '<li>Mở Google Maps, tìm rồi chạm vào đúng chỗ cho hiện ghim đỏ.<a class="cvt-nut cvt-chinh" target="_blank" rel="noopener noreferrer" href="' + esc(urlTim(S.diaChi)) + '">Mở Google Maps</a></li>'
+      + '<li>Ở Google Maps, bấm <b>Chia sẻ</b>, rồi bấm <b>Sao chép</b>.</li>'
+      + '<li>Quay lại đây, bấm nút <b>Dán</b>.</li></ol>'
+      + '<div class="cvt-hang"><input id="cvt-dan" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link Google Maps" placeholder="Link Google Maps"><button type="button" class="cvt-chinh" data-l="dan">Dán</button></div>',
+      '<button type="button" data-l="ve">Quay lại</button><button type="button" class="cvt-chinh" data-l="nhan">Lấy vị trí này</button>');
+  }
+  function nhanDan(){
+    var i = q('#cvt-dan'), r = doc(i ? i.value : '');
+    if(r.vt){ S.vt = r.vt; S.sai = 0; veChinh(ngoaiVN(r.vt) ? 'Chỗ này nằm ngoài Việt Nam. Bấm Xem thử để coi lại cho chắc.' : ''); return; }
+    bao(r.loi === 'trong' ? 'Ô link còn trống. Sao chép link ở Google Maps rồi bấm Dán.'
+      : 'Chưa đọc được vị trí. Ở Google Maps, chạm vào đúng chỗ, bấm Chia sẻ, Sao chép, rồi dán lại.');
+  }
+  function dan(){
+    var i = q('#cvt-dan'), s = S, hong = function(){ if(S !== s || !i.isConnected) return; bao('Máy chưa cho dán tự động. Chạm giữ vào ô trống rồi chọn Dán.'); i.focus(); };
+    if(i.value.trim()){ var cu = i.value; i.value = ''; }   /* dán lần nữa là thay cái cũ */
+    if(!navigator.clipboard || !navigator.clipboard.readText){ if(cu) i.value = cu; hong(); return; }
+    navigator.clipboard.readText().then(function(t){ if(S !== s || !i.isConnected) return; i.value = String(t || '').slice(0, 3000); nhanDan(); }, function(){ if(cu) i.value = cu; hong(); });
+  }
+  function ngoaiVN(v){ return !!v && v.lat != null && !(v.lat >= 6 && v.lat <= 23.6 && v.lng >= 102 && v.lng <= 118); }
+
+  /* ── định vị: nghe tối đa 12 giây, lấy lần chính xác nhất ── */
+  function gps(ok, loi, tien){
+    if(!('geolocation' in navigator)){ loi('Máy này không có định vị. Dùng hai cách còn lại.'); return function(){}; }
+    var tot = null, id = null, het = false, h;
+    function thoi(){ if(het) return false; het = true; clearTimeout(h); try{ navigator.geolocation.clearWatch(id); }catch(e){} return true; }
+    function chot(){ if(!thoi()) return; if(tot) ok(tot); else loi('Chưa bắt được vị trí. Bật định vị của điện thoại, ra chỗ thoáng rồi bấm lại.'); }
+    h = setTimeout(chot, 12000);
+    id = navigator.geolocation.watchPosition(function(p){
+      if(het) return; var c = p.coords;
+      if(!okSo(c.latitude, c.longitude)) return;
+      if(!tot || c.accuracy < tot.sai) tot = {lat:so6(c.latitude), lng:so6(c.longitude), sai:Math.max(1, Math.round(c.accuracy || 0))};
+      if(tien) tien(tot);
+      if(tot.sai <= 15) chot();
+    }, function(e){
+      if(het) return;
+      if(e && e.code === 1){ thoi(); loi('Điện thoại đang chặn định vị của app. Mở Cài đặt điện thoại, vào Ứng dụng, chọn Chrome, vào Quyền, bật Vị trí rồi bấm lại.'); }
+      else if(tot) chot();
+      else if(e && e.code === 2){ thoi(); loi('Chưa bắt được vị trí. Bật định vị của điện thoại, ra chỗ thoáng rồi bấm lại.'); }
+    }, {enableHighAccuracy:true, maximumAge:0, timeout:12000});
+    if(het) try{ navigator.geolocation.clearWatch(id); }catch(e){}
+    return thoi;
+  }
+  function layDung(nutEl){
+    var s = S; if(s.gps) return;
+    nutEl.setAttribute('disabled', ''); bao('Đang lấy vị trí, đứng yên chừng 10 giây…');
+    s.gps = gps(function(p){
+      s.gps = null; if(S !== s) return;
+      if(s.man === 'ghim'){ nutEl.removeAttribute('disabled'); bao(''); if(s.map) s.map.setView([p.lat, p.lng], 18); return; }
+      if(s.man !== 'chinh') return;
+      s.vt = {lat:p.lat, lng:p.lng}; s.sai = p.sai;
+      veChinh(p.sai > 100 ? 'Vị trí còn lệch nhiều. Ra chỗ thoáng bấm lại, hoặc bấm Tự ghim trên bản đồ để chỉnh.' : '');
+    }, function(c){ s.gps = null; if(S !== s) return; nutEl.removeAttribute('disabled'); bao(c); });
+  }
+
+  /* ── bản đồ: chỉ tải khi bấm vào ── */
+  var TAI = null;
+  function taiLF(){
+    if(W.L && W.L.map) return Promise.resolve(W.L);
+    if(TAI) return TAI;
+    function mot(i){
+      return new Promise(function(ok, no){
+        var c = D.createElement('link'); c.rel = 'stylesheet'; c.href = LF[i][0] + '.css'; c.integrity = SRI_CSS; c.crossOrigin = ''; 
+        var j = D.createElement('script'); j.src = LF[i][0] + '.js'; j.integrity = SRI_JS; j.crossOrigin = ''; j.async = true;
+        var h = setTimeout(function(){ hong(); }, 12000), xc = false, xj = false;
+        function hong(){ clearTimeout(h); c.remove(); j.remove(); no(new Error('leaflet')); }
+        function du(){ if(xc && xj){ clearTimeout(h); W.L && W.L.map ? ok(W.L) : hong(); } }
+        c.onload = function(){ xc = true; du(); }; j.onload = function(){ xj = true; du(); }; c.onerror = j.onerror = hong;
+        D.head.appendChild(c); D.head.appendChild(j);
+      });
+    }
+    TAI = mot(0).catch(function(){ return mot(1); });
+    TAI.catch(function(){ TAI = null; });
+    return TAI;
+  }
+  function veGhim(){
+    S.man = 'ghim'; var s = S;
+    khung('Tự ghim trên bản đồ',
+      '<div class="cvt-bao" role="status"></div>'
+      + '<div class="cvt-hang"><input id="cvt-tim" type="text" enterkeyhint="search" autocomplete="off" aria-label="Tìm chỗ gần đó" placeholder="Gõ tên xã, chợ gần đó"><button type="button" data-l="tim">Tìm</button></div>'
+      + '<div class="cvt-ds" hidden></div>'
+      + '<p class="cvt-nho">Kéo bản đồ cho <b>mũi ghim đỏ</b> nằm đúng chỗ. Bấm + để phóng to.</p>'
+      + '<div class="cvt-khung"><div id="cvt-map"></div><svg class="cvt-ghim" viewBox="0 0 40 52" aria-hidden="true" hidden><path d="M20 50C20 50 37 30 37 18A17 17 0 1 0 3 18C3 30 20 50 20 50Z" fill="#d93025" stroke="#fff" stroke-width="2"/><circle cx="20" cy="18" r="6.5" fill="#fff"/></svg></div>'
+      + '<button type="button" data-l="gps" style="flex:none;margin-top:10px">📍 Tới chỗ tôi đang đứng</button>',
+      '<button type="button" data-l="ve">Quay lại</button><button type="button" class="cvt-chinh" data-l="chot" disabled>Lấy chỗ này</button>', 'cvt-bd');
+    bao('Đang mở bản đồ…');
+    taiLF().then(function(L){
+      if(S !== s || s.man !== 'ghim' || s.map) return;
+      var v = s.vt && s.vt.lat != null ? s.vt : null;
+      var m = s.map = L.map(q('#cvt-map'), {zoomControl:false, attributionControl:true, maxZoom:19, minZoom:5});
+      m.attributionControl.setPrefix(false);
+      L.control.zoom({position:'bottomright', zoomInTitle:'Phóng to', zoomOutTitle:'Thu nhỏ'}).addTo(m);
+      var lop = L.tileLayer(O_BAN_DO, {maxZoom:19, crossOrigin:'anonymous', referrerPolicy:'strict-origin-when-cross-origin', attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'}).addTo(m), dem = 0, duoc = false;
+      lop.on('tileload', function(){ duoc = true; dem = 0; if(/Bản đồ chưa tải/.test((q('.cvt-bao') || {}).textContent || '')) bao(''); });
+      lop.on('tileerror', function(){ if(S === s && s.man === 'ghim' && !duoc && ++dem > 2) bao('Bản đồ chưa tải được. Xem lại mạng, hoặc quay lại dùng hai cách kia.'); });
+      m.setView(v ? [v.lat, v.lng] : [16, 107.3], v ? 18 : 5);
+      var gh = q('.cvt-ghim'); if(gh) gh.removeAttribute('hidden');
+      var n = q('[data-l="chot"]'); if(n) n.removeAttribute('disabled');
+      bao(''); setTimeout(function(){ try{ if(s.map) s.map.invalidateSize(); }catch(e){} }, 60);
+    }, function(){ if(S === s && s.man === 'ghim') bao('Chưa mở được bản đồ. Xem lại mạng, hoặc quay lại dùng hai cách kia.'); });
+  }
+  function dungMap(){ if(S && S.map){ try{ S.map.remove(); }catch(e){} S.map = null; donKho(); } if(S && S.gps){ S.gps(); S.gps = null; } }
+  function chotGhim(){
+    if(!S.map) return;
+    if(S.map.getZoom() < ZOOM_LUU){ bao('Bấm + phóng to thêm, tới khi thấy rõ đường nhỏ, rồi kéo bản đồ cho trúng.'); return; }
+    var c = S.map.getCenter().wrap(); S.vt = {lat:so6(c.lat), lng:so6(c.lng)}; S.sai = 0;
+    veChinh(ngoaiVN(S.vt) ? 'Chỗ này nằm ngoài Việt Nam. Bấm Xem thử để coi lại cho chắc.' : '');
+  }
+  function timCho(){
+    var s = S, i = q('#cvt-tim'), ds = q('.cvt-ds'), c = i ? i.value.trim() : ''; if(!s.map) return;
+    if(c.length < 2){ bao('Gõ tên xã, chợ hay trường học gần đó rồi bấm Tìm.'); return; }
+    var r = doc(c); if(r.vt && r.vt.lat != null){ bao(''); s.map.setView([r.vt.lat, r.vt.lng], 18); return; }
+    if(s.dangTim) return; s.dangTim = true; bao('Đang tìm…'); i.blur();
+    var ac = W.AbortController ? new AbortController() : null, h = setTimeout(function(){ if(ac) ac.abort(); }, 12000);
+    fetch(TIM + '?format=jsonv2&limit=5&countrycodes=vn&accept-language=vi&q=' + encodeURIComponent(c.slice(0, 150)), {signal:ac ? ac.signal : undefined, credentials:'omit', cache:'no-store'})
+      .then(function(x){ if(!x.ok) throw 0; return x.json(); }).then(function(k){
+        if(S !== s || s.man !== 'ghim') return;
+        k = (Array.isArray(k) ? k : []).filter(function(x){ return okSo(+x.lat, +x.lon); });
+        if(!k.length){ ds.hidden = true; bao('Không thấy chỗ này trên bản đồ. Gõ tên xã hoặc huyện thử lại.'); return; }
+        bao('');
+        if(k.length === 1){ ds.hidden = true; s.map.setView([+k[0].lat, +k[0].lon], 16); return; }
+        ds.innerHTML = k.map(function(x){ return '<button type="button" data-l="toi" data-a="' + (+x.lat) + '" data-b="' + (+x.lon) + '">' + esc(String(x.display_name || '').slice(0, 120)) + '</button>'; }).join('');
+        ds.hidden = false; setTimeout(function(){ if(s.map) s.map.invalidateSize(); }, 50);
+      }).catch(function(){ if(S === s && s.man === 'ghim') bao('Chưa tìm được. Xem lại mạng rồi bấm Tìm lần nữa.'); })
+      .then(function(){ clearTimeout(h); s.dangTim = false; donKho(); });
+  }
+  /* mảnh bản đồ và lời tìm không để lại trong kho đệm của app (tránh phình máy) */
+  function donKho(){
+    setTimeout(function(){
+      try{ if(!W.caches) return; caches.keys().then(function(ks){ ks.forEach(function(k){ caches.open(k).then(function(c){ c.keys().then(function(rs){ rs.forEach(function(r){ if(/^https:\/\/([a-c]\.)?(tile|nominatim)\.openstreetmap\.org\//.test(r.url)) c.delete(r); }); }); }).catch(function(){}); }); }).catch(function(){}); }catch(e){}
+    }, 1500);
+  }
+
+  function bam(e){
+    if(!S) return;
+    if(e.target === S.el) return;                         /* chạm nhầm ra ngoài: không đóng, khỏi mất công làm lại */
+    var b = e.target.closest ? e.target.closest('[data-l]') : null; if(!b || b.hasAttribute('disabled')) return;
+    var l = b.getAttribute('data-l');
+    if(l !== 'dong' && l !== 'luu' && l !== 'bo') themLuot();
+    if(l === 'dong') dong();
+    else if(l === 've') veChinh();
+    else if(l === 'gps') layDung(b);
+    else if(l === 'gg') veGG();
+    else if(l === 'dan') dan();
+    else if(l === 'nhan') nhanDan();
+    else if(l === 'ghim') veGhim();
+    else if(l === 'tim') timCho();
+    else if(l === 'toi'){ q('.cvt-ds').hidden = true; if(S.map){ S.map.invalidateSize(); S.map.setView([+b.getAttribute('data-a'), +b.getAttribute('data-b')], 16); } }
+    else if(l === 'chot') chotGhim();
+    else if(l === 'luu'){ if(S.vt) tra(S.vt); }
+    else if(l === 'bo') tra(null);
+  }
+  function tra(v){ var f = S.xong; v = sach(v); dong(); if(typeof f === 'function') f(v); }
+  function lui(){ if(S && S.man !== 'chinh') veChinh(); else dong(); }
+  function dong(tuLuot){
+    if(!S) return; var s = S; dungMap(); S = null;
+    D.removeEventListener('keydown', phim, true);
+    try{ if(s.el.open && s.el.close) s.el.close(); }catch(e){}
+    s.el.remove(); D.body.style.overflow = s.cuon;
+    try{ if(s.truoc && s.truoc.isConnected && s.truoc.focus) s.truoc.focus({preventScroll:true}); }catch(e){}
+    if(!tuLuot) boLuot();
+  }
+  /* ── nút Trở về ◁ của điện thoại: đang ở trang con thì về trang chọn, đang ở trang chọn thì đóng; app không nghe lượt này ── */
+  function cuaTa(){ try{ return !!(history.state && history.state.cvt === LUOT.ma); }catch(e){ return false; } }
+  function themLuot(){ if(LUOT.co || LUOT.bo) return; try{ if(!cuaTa()) history.pushState({cvt:LUOT.ma}, ''); LUOT.co = true; }catch(e){} }
+  function boLuot(){
+    if(!LUOT.co) return; LUOT.co = false;
+    if(cuaTa()){ LUOT.bo++; setTimeout(function(){ LUOT.bo = 0; }, 1500); try{ history.back(); }catch(e){ LUOT.bo = 0; } }
+  }
+  function nghePop(e){                                    /* true = lượt Trở về này của khối, app đừng nghe */
+    if(LUOT.bo > 0){ LUOT.bo--; return true; }
+    if(!S) return false;
+    if(!LUOT.co){ dong(true); return false; }             /* chưa kịp có lượt riêng ⇒ đóng bảng, app vẫn nghe như thường */
+    if(cuaTa()) return false;                             /* lượt của khối khác nằm trên lượt này */
+    LUOT.co = false;
+    if(S.man !== 'chinh') veChinh(); else dong(true);     /* lượt mới thêm lại ở cú chạm kế tiếp (Chrome bỏ qua lượt thêm không do người chạm) */
+    return true;
+  }
+  /* popstate trên window chạy theo thứ tự đăng ký ⇒ phải nghe ở đầu trang: app có sẵn khối nhỏ [MT1] thì nối vào đó; app chưa có thì gắn DAU-TRANG (xem CACH-GAN.md) */
+  W.__cvtPop = nghePop;
+  if(!W.__cvtNghe){
+    if(W.__mtbNghe){ var mtb = W.__mtbPop; W.__mtbPop = function(e){ return nghePop(e) || !!(mtb && mtb.call(W, e)); }; }
+    else W.addEventListener('popstate', function(e){ if(nghePop(e)) e.stopImmediatePropagation(); }, true);
+  }
+
+  W.ChonViTri = {ban:1, o:o, lay:lay, dat:dat, mo:mo, nut:nut, url:url, urlXem:urlXem, sach:sach, doc:doc};
+})();
+/* ═══ HẾT [CVT1] ═══ */
+</script>
 <script type="module">
 import * as Ap from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import * as U from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -2996,7 +3458,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI14";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI15";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3078,7 +3540,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI14", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI15", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -4047,7 +4509,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI14", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI15", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
