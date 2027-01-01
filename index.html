@@ -52,11 +52,11 @@ html{--duoi:env(safe-area-inset-bottom,0px)}
 .mau{background:var(--vang);color:#231a00;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;flex-wrap:wrap}
 .mau+.mau{border-top:1px solid #0003}
 .mau button{background:#231a00;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-weight:700}
-.mau.cai{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--vien);flex-wrap:nowrap;justify-content:flex-start;gap:12px;padding:12px 16px;max-width:760px;margin:0 auto}
-.mau.cai img{border-radius:10px;flex:none}.mau.cai>span{flex:1;line-height:1.35}.mau.cai b{font-size:17px}.mau.cai>div{display:grid;gap:6px;flex:none}
-.mau.cai button{background:var(--mucnen);color:#fff}.mau.cai .sau{background:none;color:inherit;font-weight:600;min-height:36px;text-decoration:underline}
-.caigiua{text-align:center;display:grid;gap:12px;justify-items:center}.caigiua img{border-radius:22px}
-.buoccai{list-style:none;counter-reset:b;display:grid;gap:12px;padding:0;margin:0}.buoccai li{counter-increment:b;display:flex;gap:12px;align-items:flex-start}.buoccai li:before{content:counter(b);flex:none;width:32px;height:32px;border-radius:50%;background:var(--do);color:#fff;font-weight:800;display:grid;place-items:center}.buoccai span{padding-top:3px}
+.mau.cai{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--vien);justify-content:flex-start;gap:10px 12px;padding:14px 16px;max-width:760px;margin:0 auto}
+.mau.cai img{border-radius:11px;width:48px;height:48px}.mau.cai>span{flex:1 1 180px;line-height:1.35}.mau.cai b{font-size:17px}.mau.cai>div{display:flex;gap:10px;flex:1 0 100%}
+.mau.cai button{background:var(--mucnen);color:#fff;flex:2;min-height:48px;font-size:17px}.mau.cai .sau{background:none;color:var(--muc);border:2px solid var(--muc);flex:1}
+.caigiua{text-align:center;display:grid;gap:12px;justify-items:center}.caigiua img{border-radius:22px;width:96px;height:96px}
+.buoccai{list-style:none;counter-reset:b;display:grid;gap:12px;padding:0;margin:0 0 14px}.buoccai li{counter-increment:b;display:flex;gap:12px;align-items:flex-start}.buoccai li:before{content:counter(b);flex:none;width:32px;height:32px;border-radius:50%;background:var(--do);color:#fff;font-weight:800;display:grid;place-items:center}.buoccai span{padding-top:3px}
 .ro{padding:0 16px}
 .giay{background-color:var(--bg);background-image:linear-gradient(var(--o) 1px,transparent 1px),linear-gradient(90deg,var(--o) 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid var(--vien)}
 section{padding:18px 0 4px}
@@ -184,7 +184,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2027-01-01-HUI13";
+window.APP_BUILD = "2027-01-01-HUI14";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -2339,7 +2339,7 @@ const buocCai = () => trongApp ? [`Bấm dấu <b>ba chấm</b> ở góc trên b
   : laAndroid ? ['Mở trang này bằng <b>Chrome</b>, bấm dấu <b>ba chấm</b> ở góc trên bên phải.', 'Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.', 'Bấm <b>Cài đặt</b>. Chờ một chút là có hình Sổ Hụi ngoài màn hình.']
   : ['Mở trang này bằng <b>Chrome</b>, <b>Edge</b> hoặc <b>Cốc Cốc</b>.', 'Bấm hình <b>cài đặt</b> ở cuối thanh địa chỉ. Không thấy thì bấm dấu <b>ba chấm</b>, tìm chữ <b>Cài đặt trang này</b>.', 'Bấm <b>Cài đặt</b>.'];
 TAM.caiapp = { ten: () => trongApp ? `Mở bằng ${laIOS ? 'Safari' : 'Chrome'}` : 'Cài app Sổ Hụi', than: () => moiCai
-  ? '<div class="caigiua"><img src="icon-192.png" alt="" width="96" height="96"><p>Cài xong, hình này nằm ngoài màn hình như các app khác. Bấm vô là mở, không còn thanh địa chỉ, mất mạng vẫn xem được.</p><p class="nho">App nhẹ, không tốn tiền. Sổ của bạn vẫn còn nguyên.</p></div>'
+  ? '<div class="caigiua"><img src="icon-192.png" alt="" width="96" height="96"><p>Cài xong, hình này nằm ngoài màn hình như các app khác. Bấm vô là mở, không còn thanh địa chỉ, mất mạng vẫn xem được.</p><p class="nho">Cài không tốn tiền. Sổ của bạn vẫn còn nguyên.</p></div>'
   : `<ol class="buoccai">${buocCai().map(x => `<li><span>${x}</span></li>`).join('')}</ol>${trongApp ? '' : '<p class="nho">Ngoài màn hình có sẵn hình Sổ Hụi rồi thì khỏi cài lại, cứ mở bằng hình đó.</p>'}`,
   chan: () => moiCai ? '<button class="nut chinh" data-a="caingay">Cài ngay</button>' : trongApp ? '<button class="nut chinh" data-a="chepdc">Chép địa chỉ</button>' : '<button class="nut chinh" data-a="dongtam">Tôi hiểu rồi</button>' };
 Object.assign(A, {
@@ -2996,7 +2996,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI13";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI14";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3078,7 +3078,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI13", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI14", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -4047,7 +4047,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI13", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI14", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
