@@ -174,7 +174,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2027-01-01-HUI10";
+window.APP_BUILD = "2027-01-01-HUI11";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -1046,9 +1046,9 @@ const CAMNANG = [
   ['Có người nghỉ ngang thì sao?', 'Đổi người giữ chân, để dây hụi vẫn đủ người.', ['Vào <b>Giấy tờ</b>, bấm <b>Đổi người giữ chân</b>.', 'Sổ cho biết người cũ đã đóng bao nhiêu để hai bên tính với nhau.', 'Ai thiếu các kỳ trước khi đổi thì người đó vẫn mang phần thiếu.']],
   ['Bể hụi thì tính sao?', 'Vào Giấy tờ, bấm Nếu ngưng dây hôm nay.', ['Sổ tính hai cách: trả đủ phần có lời, hoặc ai đang cầm bao nhiêu trả lại bấy nhiêu.', 'Cả hai cách cộng lại đều bằng không, không dư không thiếu đồng nào.', 'Chọn cách nào là do hai bên thỏa thuận. Không xong thì nhờ Tòa án.']],
   ['Mã đối chiếu dùng làm gì?', 'Để người chơi tự biết chủ hụi có nói với ai cũng như nhau không.', ['Mỗi kỳ có một mã 6 số, làm ra từ tiền một phần, số chân, ngày khui đầu, chân nào hốt và kêu bao nhiêu.', 'Đổi một kỳ cũ thì mã các kỳ sau đổi theo.', 'Mã không cho biết người chơi có thật hay không. Chuyện đó phải hỏi và gặp mặt.']],
-  ['Ghi lộn thì sửa sao?', 'Gạch bỏ rồi ghi lại. Sổ giữ dấu trong nhật ký.', ['Lộn một lần đóng hay giao tiền: mở ô đó, bấm <b>Gạch bỏ</b>.', 'Lộn người hốt hay tiền kêu: vào <b>Giấy tờ</b>, bấm <b>Gạch bỏ kỳ</b>. Chỉ gạch được kỳ mới khui sau cùng.']],
+  ['Ghi lộn thì sửa sao?', 'Gạch bỏ rồi ghi lại. Khoản gạch bỏ còn một dòng chữ gạch ngang và dấu trong nhật ký, để sau này khỏi cãi. Hình và chữ ký kèm theo khoản đó thì xóa hẳn.', ['Lộn một lần đóng hay giao tiền: mở ô đó, bấm <b>Gạch bỏ</b>.', 'Lộn người hốt hay tiền kêu: vào <b>Giấy tờ</b>, bấm <b>Gạch bỏ kỳ</b>. Chỉ gạch được kỳ mới khui sau cùng.']],
   ['Trong sổ còn gì nữa?', 'Bốn chỗ hay dùng, mở dây hụi là thấy.', ['<b>Hỏi sổ</b>: bấm vào câu hỏi như ai chưa đóng, tới giờ tôi lời hay lỗ. Sổ trả lời, có nút đọc cho nghe.', '<b>Tính thử nếu hốt kỳ này</b>: hiện ở kỳ chưa khui. Ghi thử tiền kêu để biết cầm về bao nhiêu, rốt cuộc lời hay lỗ.', '<b>Báo cho cả dây</b> và <b>Phiếu</b>: ra hình hoặc chữ để gửi Zalo.', '<b>Cả dây</b>: một tấm bảng, thấy hết mọi chân, mọi kỳ.']],
-  ['Mở sổ trên nhiều máy được không?', 'Được. Máy nào cũng đăng nhập cùng một tài khoản là thấy như nhau.', ['Máy này ghi xong, máy kia tự đổi theo trong giây lát.', 'Mất mạng vẫn ghi được. Có mạng lại là sổ tự gửi lên. Lần đầu mở trên máy mới thì phải có mạng.', 'Hai máy cùng thu tiền của hai người khác nhau thì sổ giữ đủ cả hai. Lỡ hai máy ghi trùng một khoản, trang Hôm nay chỉ ra chỗ dư để gạch bớt.', 'Bao nhiêu dây, bao nhiêu người chơi cũng ghi được. Một dây tới 1.000 chân.', 'Lúc ghi đóng tiền hay giao tiền, bấm <b>Chụp hoặc chọn hình</b> để kèm biên nhận, hình chuyển khoản. Hình nằm ở kho riêng trên máy chủ nên sổ không nặng thêm. Hình của khoản đã xóa thì sổ tự dọn.']],
+  ['Mở sổ trên nhiều máy được không?', 'Được. Máy nào cũng đăng nhập cùng một tài khoản là thấy như nhau.', ['Máy này ghi xong, máy kia tự đổi theo trong giây lát.', 'Mất mạng vẫn ghi được. Có mạng lại là sổ tự gửi lên. Lần đầu mở trên máy mới thì phải có mạng.', 'Hai máy cùng thu tiền của hai người khác nhau thì sổ giữ đủ cả hai. Lỡ hai máy ghi trùng một khoản, trang Hôm nay chỉ ra chỗ dư để gạch bớt.', 'Bao nhiêu dây, bao nhiêu người chơi cũng ghi được. Một dây tới 1.000 chân.', 'Lúc ghi đóng tiền hay giao tiền, bấm <b>Chụp hoặc chọn hình</b> để kèm biên nhận, hình chuyển khoản. Hình nằm ở kho riêng trên máy chủ nên sổ không nặng thêm. Bấm Bỏ hình, đóng bảng mà chưa ghi, gạch bỏ khoản tiền, xóa dây hay xóa khoản trả góp thì hình cũng xóa khỏi kho, không để sót. Đang mất mạng thì có mạng lại là xóa.']],
   ['Gửi link cho hụi viên xem và ký ra sao?', 'Mở dây, vào Giấy tờ, bấm Link cho hụi viên xem và ký.', ['Bấm <b>Gửi link</b> ở tên từng người rồi chọn Zalo. Người đó không cần tài khoản, bấm link là mở.', 'Người đó tự điền căn cước, ngày sinh, chỗ ở được. Gửi đi có khóa lại, chỉ sổ của bạn mở được. Chỗ nào sổ còn trống thì tự điền vào, chỗ nào khác với sổ thì sổ hỏi bạn chọn.', 'Họ thấy phần của mình, đọc giấy thỏa thuận, ký bằng ngón tay: ký thỏa thuận, ký đã đóng, ký đã nhận tiền hốt. Chữ ký về sổ của bạn liền.', 'Sổ đổi tới đâu, link đổi tới đó, khỏi gửi lại.', 'Máy nào ký hay bỏ số đầu tiên thì giữ link đó. Có máy khác giành link thì người đó mở link ra là thấy.', 'Link không hiện số điện thoại, căn cước, tiền thiếu của người khác. Tên người khác chỉ hiện khi bạn cho phép.', 'Giấy nào cũng gửi bằng link được: giấy thỏa thuận, sổ từng kỳ, phiếu đóng tiền, phiếu giao tiền. Bấm <b>Gửi link</b> ở tờ nào thì link mở đúng tờ đó. Riêng giấy báo xã có số căn cước nên chỉ in.', 'Lỡ gửi nhầm thì bấm <b>Tắt link</b>.', 'Đổi luật của dây hoặc đổi số tiền thì chữ ký cũ không còn tính cho chỗ đó, phải ký lại.']],
   ['Điền và ký giấy thỏa thuận ra sao?', 'Mở dây, vào Giấy tờ, bấm Giấy thỏa thuận dây hụi.', ['Sổ tự ghi sẵn ngày, nơi làm giấy, câu người chưa hốt muốn rút và số bản. Chưa đúng ý thì bấm <b>Điền thông tin vào giấy</b> để sửa.', 'Căn cước, ngày sinh, chỗ ở thì sổ không tự biết. Bạn ghi một lần, dây nào cũng có. Người chơi thì bạn ghi giùm, hoặc gửi link để họ tự ghi.', 'Bấm <b>Ký tên trên giấy</b>. Chủ hụi, người chơi, người làm chứng ngồi cạnh thì bấm <b>Ký tại đây</b>, ký bằng ngón tay ngay trên máy này.', 'Ai ở xa thì bấm <b>Gửi link</b>, họ điền và ký trên máy của họ.', 'Ký lộn thì bấm <b>Xóa chữ ký</b> rồi ký lại. Đổi tiền, số chân hay luật của dây thì mọi người phải ký lại.', 'Muốn có bản giấy thì bấm <b>In hoặc lưu PDF</b>, chữ ký in ra theo.']],
   ['Bỏ kín tiền kêu là sao?', 'Tay em tự gõ số tiền kêu trên điện thoại của mình, tới giờ mới mở ra.', ['Mở dây, tới kỳ sắp khui, bấm <b>Cho tay em bỏ kín qua link</b>, chọn ngày giờ mở rồi gửi link cho từng người.', 'Trước giờ mở, chủ hụi chỉ thấy ai đã bỏ, không thấy số. Máy chủ khóa số lại chứ không phải chỉ giấu trên màn hình.', 'Tới giờ là khóa sổ. Ai có link cũng thấy đủ mọi số, bấm <b>Khui theo kết quả này</b> là xong.', 'Kêu bằng nhau thì ai bỏ trước được hốt.', 'Mỗi link do một điện thoại giữ. Có máy khác mở link rồi giành bỏ số thì người đó thấy ngay, và lúc mở kết quả ai cũng thấy link đã đổi máy.', 'Người không xài điện thoại thông minh thì bấm <b>Ghi giùm</b>. Số ghi giùm thì chủ hụi biết, và kết quả ghi rõ là ghi giùm.']],
@@ -1110,7 +1110,7 @@ const dlg = $('#tam');
 let P = null, choChong = [];
 function mo(loai, f = {}, chong) {
   if (chong && P) choChong.push(P); else if (!chong) choChong = [];
-  P = { loai, f }; if (TAM[loai].dau) TAM[loai].dau(P);
+  setTimeout(donTam, 0); P = { loai, f }; if (TAM[loai].dau) TAM[loai].dau(P);
   if (!dlg.open) dlg.showModal(); /* mở tấm trước rồi mới vẽ, vì khung ký phải đo được bề rộng */
   veTam();
 }
@@ -1123,7 +1123,7 @@ function veTam() {
   veKq(); if (T.sau) T.sau(P);
 }
 function veKq() { const T = TAM[P.loai]; if (T.kq) { const k = $('#kq'); if (k) k.innerHTML = T.kq(P); const n = $('#chot'); if (n && T.duoc) n.disabled = !T.duoc(P); } }
-function dongTam() { noi(''); if (choChong.length) { P = choChong.pop(); P.daVe = false; veTam(); return; } P = null; if (dlg.open) dlg.close(); $('#tamthan').innerHTML = $('#tamchan').innerHTML = ''; donIn(); if (choVe.size) setTimeout(doiTheo, 0); if (XEM && LX.cu) { LX.cu = false; setTimeout(() => { if (!P) ve(); }, 0); } }
+function dongTam() { setTimeout(donTam, 0); noi(''); if (choChong.length) { P = choChong.pop(); P.daVe = false; veTam(); return; } P = null; if (dlg.open) dlg.close(); $('#tamthan').innerHTML = $('#tamchan').innerHTML = ''; donIn(); if (choVe.size) setTimeout(doiTheo, 0); if (XEM && LX.cu) { LX.cu = false; setTimeout(() => { if (!P) ve(); }, 0); } }
 function dongHet() { choChong = []; if (P) dongTam(); }
 dlg.addEventListener('cancel', e => { e.preventDefault(); dongTam(); });
 dlg.addEventListener('close', () => { if (!P || dlg.open) return; choChong = []; dongTam(); ve(); });
@@ -1515,21 +1515,21 @@ const A = {
   guiphieu: async () => { const b = blobAnh($('img.phieu').src), f = P.f.ph.tieu.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-') + '.png'; if (!khung && navigator.canShare) { try { const x = new File([b], f, { type: 'image/png' }); if (navigator.canShare({ files: [x] })) return await navigator.share({ files: [x] }); } catch (e) { if (e.name === 'AbortError') return; } } luuFile(f, b); }, chepphieu: () => chep(chuPhieu(P.f.ph)),
   chotdoi: () => { const d = dayP(), so = +P.f.so, c = d.chan[so - 1], cu = H.chuChan(d, so), tu = H.daKhui(d) + 1; if (d.dauThao && so === 1 && tu === 1) return bao('Chân số 1 là phần đầu thảo của chủ hụi, khui kỳ 1 xong mới đổi được.'); const id = timNguoi(P.f.tenMoi); if (id === cu) return bao('Người này đang giữ chân đó rồi.'); if (cu === null) c.chu[c.chu.length - 1].id = id; else { const x = c.chu.find(o => o.tuKy === tu); if (x) x.id = id; else c.chu.push({ tuKy: tu, id }); } lam(d, `Chân ${so} đổi từ ${tenN(cu) || 'chưa ghi tên'} sang ${tenN(id)}, từ kỳ ${tu}`); dongHet(); ve(); bao('Đã đổi người giữ chân ' + so); },
   ngungthat: () => { const d = dayP(); hoiLai('Ngưng dây này?', 'Dây sẽ không khui thêm kỳ nào. Vẫn xem được sổ và ghi các khoản còn thiếu. Muốn chạy lại thì bấm Cho dây chạy lại.', 'Ngưng dây', () => { d.ngung = { ngay: homNay() }; lam(d, 'Ngưng dây hụi'); }, { xoa: 1 }); }, chaylai: () => { const d = dayP(); d.ngung = null; lam(d, 'Cho dây chạy lại'); dongHet(); ve(); },
-  gachky: b => { const d = So.day.find(x => x.id === b.d), K = H.daKhui(d), k = d.ky[K - 1], vuong = khoanTu(Object.values(k.gop).flat()); if (vuong) return bao(`Kỳ này có tiền thiếu đã chuyển sang trả góp của ${nguoi(vuong.ng).ten}. Xóa khoản trả góp đó trước rồi mới gạch bỏ kỳ.`); const traG = k.giao.some(g => g.cach === 'trừ trả góp' && !g.huy), dinh = d.ky.some(q => q !== k && [...Object.values(q.gop).flat()].some(x => !x.huy && x.tru && k.giao.some(g => g.tru === x.tru && !g.huy))); hoiLai(`Gạch bỏ kỳ ${K}?`, `${esc(ten(d, k.chan))} hốt, kêu ${tien(k.T)}. Đã thu ${tien(H.daThuKy(d, k))}, đã giao ${tien(H.daGiao(k))}. Gạch bỏ là các khoản này không còn tính, phải ghi lại từ đầu.${dinh ? ' Phần trừ nợ kỳ trước cũng bỏ theo.' : ''}${traG ? ' Phần trừ vào trả góp cũng bỏ theo.' : ''} Nhật ký vẫn giữ dấu.`, 'Gạch bỏ kỳ này', () => { const maTru = new Set(k.giao.map(g => g.tru).filter(Boolean)); d.ky.forEach(q => Object.values(q.gop).flat().forEach(x => { if (maTru.has(x.tru)) x.huy = luc(); })); So.gop.forEach(l => l.tra.forEach(x => { if (x.tru && maTru.has(x.tru) && !x.huy) { x.huy = luc(); ghi(l, `Gạch bỏ lần trả ${tien(x.tien)} vì kỳ hụi đã gạch bỏ`); } })); for (const id in So.chuKy || {}) { const y = docKy(So.chuKy[id]); if (y && y.day === d.id && y.ky === K && y.loai !== 'thoa') delete So.chuKy[id]; } const n = `Gạch bỏ kỳ ${K}: ${ten(d, k.chan, K)} hốt, kêu ${tien(k.T)}, đã thu ${tien(H.daThuKy(d, k))}, đã giao ${tien(H.daGiao(k))}`; d.ky.pop(); d.lan = { ...d.lan, [K]: (d.lan?.[K] || 0) + 1 }; d.chan.forEach(c => { c.chu.forEach(o => { if (o.tuKy > K) o.tuKy = K; }); c.chu = c.chu.filter((o, i, a) => i === a.length - 1 || a[i + 1].tuKy !== o.tuKy); }); lam(d, n); Xem.ky = K; }, { xoa: 1 }); },
+  gachky: b => { const d = So.day.find(x => x.id === b.d), K = H.daKhui(d), k = d.ky[K - 1], vuong = khoanTu(Object.values(k.gop).flat()); if (vuong) return bao(`Kỳ này có tiền thiếu đã chuyển sang trả góp của ${nguoi(vuong.ng).ten}. Xóa khoản trả góp đó trước rồi mới gạch bỏ kỳ.`); const traG = k.giao.some(g => g.cach === 'trừ trả góp' && !g.huy), dinh = d.ky.some(q => q !== k && [...Object.values(q.gop).flat()].some(x => !x.huy && x.tru && k.giao.some(g => g.tru === x.tru && !g.huy))); hoiLai(`Gạch bỏ kỳ ${K}?`, `${esc(ten(d, k.chan))} hốt, kêu ${tien(k.T)}. Đã thu ${tien(H.daThuKy(d, k))}, đã giao ${tien(H.daGiao(k))}. Gạch bỏ là các khoản này không còn tính, phải ghi lại từ đầu.${dinh ? ' Phần trừ nợ kỳ trước cũng bỏ theo.' : ''}${traG ? ' Phần trừ vào trả góp cũng bỏ theo.' : ''} Hình và chữ ký của kỳ này cũng xóa hẳn. Nhật ký vẫn giữ dấu.`, 'Gạch bỏ kỳ này', () => { const maTru = new Set(k.giao.map(g => g.tru).filter(Boolean)); d.ky.forEach(q => Object.values(q.gop).flat().forEach(x => { if (maTru.has(x.tru) && !x.huy) huyDi(x, luc()); })); So.gop.forEach(l => l.tra.forEach(x => { if (x.tru && maTru.has(x.tru) && !x.huy) { huyDi(x, luc()); ghi(l, `Gạch bỏ lần trả ${tien(x.tien)} vì kỳ hụi đã gạch bỏ`); } })); for (const id in So.chuKy || {}) { const y = docKy(So.chuKy[id]); if (y && y.day === d.id && y.ky === K && y.loai !== 'thoa') delete So.chuKy[id]; } const n = `Gạch bỏ kỳ ${K}: ${ten(d, k.chan, K)} hốt, kêu ${tien(k.T)}, đã thu ${tien(H.daThuKy(d, k))}, đã giao ${tien(H.daGiao(k))}`; d.ky.pop(); d.lan = { ...d.lan, [K]: (d.lan?.[K] || 0) + 1 }; d.chan.forEach(c => { c.chu.forEach(o => { if (o.tuKy > K) o.tuKy = K; }); c.chu = c.chu.filter((o, i, a) => i === a.length - 1 || a[i + 1].tuKy !== o.tuKy); }); donKyHuy(); lam(d, n); Xem.ky = K; }, { xoa: 1 }); },
   chotten: () => { const d = dayP(); lam(d, `Đổi tên dây từ ${d.ten}`); d.ten = P.f.ten.trim(); luu(); dongHet(); ve(); },
-  xoaday: b => { const d = So.day.find(x => x.id === b.d), ids = new Set(d.chan.flatMap(c => c.chu.map(o => o.id)).concat(d.chu)), rieng = [...ids].filter(i => i && i !== So.toi && !coGop(i) && !So.day.some(q => q !== d && (q.chu === i || q.chan.some(c => c.chu.some(o => o.id === i))))); hoiLai('Xóa hẳn dây này?', `Xóa <b>${esc(d.ten)}</b> cùng mọi lần đóng, lần giao, chữ ký và nhật ký. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hẳn', p => { So.day = So.day.filter(q => q !== d); for (const id in So.chuKy || {}) if (docKy(So.chuKy[id])?.day === d.id) delete So.chuKy[id]; if (p.f.tichv) rieng.forEach(i => delete So.nguoi[i]); Xem.day = null; di({ tab: 'day' }); }, { xoa: 1, tich: rieng.length ? `Xóa luôn ${rieng.length} người chỉ chơi dây này` : '', tichv: true }); },
+  xoaday: b => { const d = So.day.find(x => x.id === b.d), ids = new Set(d.chan.flatMap(c => c.chu.map(o => o.id)).concat(d.chu)), rieng = [...ids].filter(i => i && i !== So.toi && !coGop(i) && !So.day.some(q => q !== d && (q.chu === i || q.chan.some(c => c.chu.some(o => o.id === i))))); hoiLai('Xóa hẳn dây này?', `Xóa <b>${esc(d.ten)}</b> cùng mọi lần đóng, lần giao, hình, chữ ký và nhật ký. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hẳn', p => { So.day = So.day.filter(q => q !== d); for (const id in So.chuKy || {}) if (docKy(So.chuKy[id])?.day === d.id) delete So.chuKy[id]; if (p.f.tichv) rieng.forEach(i => delete So.nguoi[i]); Xem.day = null; di({ tab: 'day' }); }, { xoa: 1, tich: rieng.length ? `Xóa luôn ${rieng.length} người chỉ chơi dây này` : '', tichv: true }); },
   dontrong: () => { const a = Object.values(So.nguoi).filter(p => p.id !== So.toi && !cuaNguoi(p.id).length && !coGop(p.id)); hoiLai('Dọn người không còn dùng?', `Xóa ${a.length} người: ${a.map(p => esc(p.ten)).join(', ')}.`, 'Xóa', () => a.forEach(p => delete So.nguoi[p.id]), { xoa: 1 }); }, xoanguoi: () => { const id = P.f.id; delete So.nguoi[id]; luu(); dongHet(); di({ tab: 'nguoi' }); },
   chotnguoi: () => { const f = P.f, t = f.ten.trim(), trung = Object.values(So.nguoi).find(x => x.id !== f.id && x.ten.toLowerCase() === t.toLowerCase()); if (trung) return bao('Đã có người tên này. Ghi thêm cho khác, ví dụ: Chị Ba chợ.'); const id = f.id || maMoi(); So.nguoi[id] = { ...So.nguoi[id], id, ten: t.slice(0, 60), sdt: (f.sdt || '').trim(), cccd: (f.cccd || '').trim(), sinh: (f.sinh || '').trim(), o: (f.o || '').trim() }; luu(); if (choChong.length) { ve(); dongTam(); } else { dongHet(); if (Xem.nguoi || f.id) ve(); else di({ tab: 'nguoi', nguoi: id }); } bao('Đã lưu'); },
-  xoahet: () => hoiLai('Xóa hết sổ?', `Xóa ${So.day.length} dây hụi, ${So.gop.length} khoản trả góp, mọi người chơi, chữ ký và link đã gửi, ở mọi máy. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hết', () => { const t = So.nguoi.toi; So = soMoi(t.ten); So.nguoi.toi = t; So.chuKy = {}; try { localStorage.removeItem(KHO + '_hu'); } catch { } di({ tab: 'nay' }); }, { xoa: 1 }),
+  xoahet: () => hoiLai('Xóa hết sổ?', `Xóa ${So.day.length} dây hụi, ${So.gop.length} khoản trả góp, mọi người chơi, hình, chữ ký và link đã gửi, ở mọi máy. Không lấy lại được. Nên lưu sổ ra file trước.`, 'Xóa hết', () => { const t = So.nguoi.toi; So = soMoi(t.ten); So.nguoi.toi = t; So.chuKy = {}; try { localStorage.removeItem(KHO + '_hu'); } catch { } di({ tab: 'nay' }); }, { xoa: 1 }),
   dongy: () => { const p = P; if (p.daLam) return; p.daLam = true; p.f.lam(p); luu(); dongHet(); ve(); if (P === null) choVe.size && setTimeout(doiTheo, 0); },
   taifile: () => luuFile(`so-hui-${homNay()}.json`, new Blob([soRaChu()], { type: 'application/json' })), chepso: () => chep(soRaChu()), chephu: () => chep(coSoHu()),
-  chotmo: () => { try { const cu = So.mau, x = kiemSo(JSON.parse(P.f.dan)); if (!x.nguoi.toi || x.toi !== 'toi') throw new Error('File này không phải sổ hụi.'); x.mau = cu; x.chuKy = x.chuKy || {}; delete x.nguoi.toi.khoa; if (So.nguoi.toi?.khoa) x.nguoi.toi.khoa = So.nguoi.toi.khoa; /* link và phiên bỏ kín gắn với tài khoản: chỉ giữ cái đang có thật trong sổ này */ for (const p of Object.values(x.nguoi)) if (p.link && So.nguoi[p.id]?.link !== p.link) delete p.link; for (const d of x.day) { const c = So.day.find(q => q.id === d.id); if (c?.kin) d.kin = c.kin; else delete d.kin; } So = x; } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } luu(); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
+  chotmo: () => { try { const cu = So.mau, x = kiemSo(JSON.parse(P.f.dan)); if (!x.nguoi.toi || x.toi !== 'toi') throw new Error('File này không phải sổ hụi.'); x.mau = cu; x.chuKy = x.chuKy || {}; delete x.nguoi.toi.khoa; if (So.nguoi.toi?.khoa) x.nguoi.toi.khoa = So.nguoi.toi.khoa; /* link và phiên bỏ kín gắn với tài khoản: chỉ giữ cái đang có thật trong sổ này */ for (const p of Object.values(x.nguoi)) if (p.link && So.nguoi[p.id]?.link !== p.link) delete p.link; for (const d of x.day) { const c = So.day.find(q => q.id === d.id); if (c?.kin) d.kin = c.kin; else delete d.kin; } So = x; } catch (e) { P.f.loi = /sổ hụi/.test(e.message) ? e.message : 'File này không phải sổ hụi.'; return veKq(); } /* lỡ mở nhầm file thì còn 2 ngày để mở lại sổ kia mà hình vẫn còn */ luu(undefined, 2 * NGAY); dongHet(); di({ tab: 'nay' }); bao('Đã mở sổ'); },
   in: () => { if (TRONGAPP) return bao(LOIAPP); $('#in').innerHTML = $('.to', dlg).outerHTML; document.body.classList.add('dangin'); try { print(); } catch { bao('Máy này không in được. Mở sổ bằng Chrome rồi in.'); } }
 };
 function hoiLai(ten_, chu, nut, lam_, them = {}) { mo('xacnhan', { ten: ten_, chu, nut, lam: lam_, ...them }, !!P); }
 function gachBo(d, k, x, t) {
   const lo = khoanTu([x]); if (lo) return bao(`Khoản này đã chuyển sang trả góp của ${nguoi(lo.ng).ten}. Muốn bỏ thì xóa khoản trả góp đó.`);
-  hoiLai('Gạch bỏ?', `Gạch bỏ ${esc(t)}. Số tiền này không còn tính nữa.${x.cach === 'trừ trả góp' ? ' Đây là khoản trừ vào trả góp, nên gạch bỏ cả hai bên.' : x.tru && x.cach !== 'chuyển sang trả góp' ? ' Đây là khoản trừ nợ vào tiền hốt, nên gạch bỏ cả hai bên.' : ''}`, 'Gạch bỏ', () => { x.huy = luc(); if (x.cach !== 'chuyển sang trả góp') huyTru(x.tru, x.huy); ghi(d, 'Gạch bỏ ' + t); }, { xoa: 1 });
+  hoiLai('Gạch bỏ?', `Gạch bỏ ${esc(t)}. Số tiền này không còn tính nữa.${x.cach === 'trừ trả góp' ? ' Đây là khoản trừ vào trả góp, nên gạch bỏ cả hai bên.' : x.tru && x.cach !== 'chuyển sang trả góp' ? ' Đây là khoản trừ nợ vào tiền hốt, nên gạch bỏ cả hai bên.' : ''}${chuMat(x)}`, 'Gạch bỏ', () => { huyDi(x, luc()); if (x.cach !== 'chuyển sang trả góp') huyTru(x.tru, x.huy); donKyHuy(); ghi(d, 'Gạch bỏ ' + t); }, { xoa: 1 });
 }
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; e.preventDefault(); const a = b.dataset.a, f = A[a]; if (!f || (XEM && !XEMDUOC.has(a))) return; if (!XEM && CANGHI.has(a) && !duocGhi()) return doiGhi(); if (!XEM && CANTUOI.has(a) && vuaDoi()) { dongHet(); return bao('Máy khác vừa ghi vào đây. Xem lại số rồi bấm lại giúp.'); } if (DEMTEN[a] && !So.mau) try { window.DT1?.dem(DEMTEN[a]); } catch { } f({ ...b.dataset, el: b }); });
@@ -1747,24 +1747,62 @@ const coKho = () => !XEM && !So.mau && !!DL.uid;
 const oHinh = p => !coKho() ? '' : `<div><p style="font-weight:600">Hình biên nhận</p><p class="nho" style="margin-bottom:6px">Chụp biên nhận hoặc hình chuyển khoản. Không có cũng được.</p><div id="ohinh">${veOHinh(p)}</div></div>`;
 const veOHinh = p => p.f.dangHinh ? '<p>Đang gửi hình lên</p>' : p.f.anh ? `<div class="hinhnho"><img src="${esc(p.f.anh.u)}" alt="Hình biên nhận"><button type="button" class="nut gon" data-a="bohinh">Bỏ hình</button></div>` : '<label class="nut" for="o-hinh">Chụp hoặc chọn hình</label><input class="an" type="file" id="o-hinh" accept="image/*">';
 const nutHinh = x => HINHOK(x.anh) && x.anh ? `<button class="nut gon" data-a="xemhinh" data-u="${esc(x.anh.u)}">Hình</button>` : '';
-TAM.xemhinh = { ten: 'Hình biên nhận', than: p => HINHOK({ p: 'a/aaaaaaaaaaaa.jpg', u: p.f.u }) ? `<img class="phieu" alt="Hình biên nhận" src="${esc(p.f.u)}">` : '' };
+TAM.xemhinh = { ten: 'Hình biên nhận', than: p => HINHOK({ p: 'a/aaaaaaaaaaaa.jpg', u: p.f.u }) ? `<img class="phieu" alt="Hình biên nhận" src="${esc(p.f.u)}">` : '', sau: () => { const i = $('#tam img.phieu'); if (i) i.onerror = () => { const t = document.createElement('p'); t.textContent = 'Không mở được hình. Có thể đang mất mạng, hoặc hình đã xóa khỏi kho.'; i.replaceWith(t); }; } };
 const veLaiHinh = p => { if (P === p && $('#ohinh')) $('#ohinh').innerHTML = veOHinh(p); };
 async function guiHinh(file) {
   const p = P; if (!p || !file) return; if (!fb || !navigator.onLine) return bao('Gửi hình thì phải có mạng. Ghi tiền thì không cần, bạn cứ ghi trước.');
-  p.f.dangHinh = true; veLaiHinh(p); let loi = '';
-  try { const b = await nenHinh(file), { S, s } = await moKho(), ten_ = `${p.f.g || p.f.d}/${DB.maDong()}.jpg`, r = S.ref(s, goc(ten_)); await S.uploadBytes(r, b, { contentType: 'image/jpeg' }); p.f.anh = { p: ten_, u: await S.getDownloadURL(r) }; }
+  p.f.dangHinh = true; veLaiHinh(p); let loi = ''; const uid = DL.uid, ten_ = `${p.f.g || p.f.d}/${DB.maDong()}.jpg`; dangTai.add(ten_);
+  try { const b = await nenHinh(file), { S, s } = await moKho(), r = S.ref(s, `u/${uid}/hui/${ten_}`); suaTam(uid, t => t[ten_] = [LUOT, Date.now()]); await S.uploadBytes(r, b, { contentType: 'image/jpeg' }); p.f.anh = { p: ten_, u: await S.getDownloadURL(r) }; }
   catch (e) { loi = e.message === 'hinh' ? 'Không đọc được hình này. Chọn hình khác.' : /unauthorized/.test(e?.code) ? 'Kho hình chưa mở cho sổ hụi. Bạn cứ ghi tiền trước, hình thêm sau.' : 'Mạng yếu, chưa gửi được hình. Thử lại.'; }
-  p.f.dangHinh = false; veLaiHinh(p); if (loi) bao(loi);
+  p.f.dangHinh = false; dangTai.delete(ten_); veLaiHinh(p); if (loi && P === p) bao(loi); donTam();
 }
 document.addEventListener('change', e => { if (e.target.id === 'o-hinh' && e.target.files[0]) guiHinh(e.target.files[0]); });
-Object.assign(A, { bohinh: () => { delete P.f.anh; veLaiHinh(P); }, xemhinh: b => mo('xemhinh', { u: b.u }, !!P) });
-/* mỗi tuần dọn hình không còn khoản tiền nào dùng tới. Hình mới gửi trong 2 ngày thì chừa ra */
-async function donHinh() {
-  const k = LS('hui_donhinh', {}) || {}, uid = DL.uid; if (Date.now() - (k[uid] || 0) < 7 * NGAY || Object.keys(DL.hu).length || conCho()) return;
+Object.assign(A, { bohinh: () => { delete P.f.anh; veLaiHinh(P); donTam(); }, xemhinh: b => mo('xemhinh', { u: b.u }, !!P) });
+/* ---------- Dọn hình: thôi dùng tới là xóa khỏi kho liền, không để hình mồ côi ---------- */
+const TAMANH = 'hui_anhtam', LUOT = Math.random().toString(36).slice(2), dangTai = new Set();
+const RE_HINH = /"p":"([A-Za-z0-9]{1,60}\/[a-z0-9]{12,24}\.jpg)"/g, hinhTrong = s => typeof s === 'string' && s.includes('.jpg') ? [...s.matchAll(RE_HINH)].map(m => m[1]) : [];
+const hinhDung = () => new Set([...So.day.flatMap(d => d.ky.flatMap(k => [...k.giao, ...Object.values(k.gop).flat()])), ...So.gop.flatMap(l => [...l.tra, ...(l.them || [])])].map(x => x.anh?.p).filter(Boolean));
+const suaTam = (uid, f) => { const o = LS(TAMANH, {}) || {}, a = o[uid] || {}; f(a); if (Object.keys(a).length) o[uid] = a; else delete o[uid]; LG(TAMANH, o); };
+const henBo = () => setTimeout(() => boRac(DL), 300);
+/* xếp hàng chờ xóa. cho: bao lâu nữa mới xóa */
+function xepBo(ds, cho = 0) { const co = new Set(DL.boAnh.map(x => x.p || x.s)), moi = ds.filter(x => !co.has(x.p || x.s)); if (!moi.length) return; DL.boAnh.push(...moi.map(x => ({ ...x, t: Date.now() + cho }))); Tu.ghi([['khac', DL.uid, 'boAnh', DL.boAnh]]); henBo(); }
+/* hình đã gửi lên mà chưa ghi vào sổ: tấm ghi còn mở thì giữ, đóng rồi thì bỏ. Lượt mở sổ trước để sót thì qua một ngày mới bỏ, phòng trang kia còn đang ghi */
+function donTam() {
+  const uid = DL.uid; if (!uid || XEM || So.mau) return; const a = (LS(TAMANH, {}) || {})[uid]; if (!a) return;
+  const co = hinhDung(), mo_ = new Set([P, ...choChong].map(q => q?.f.anh?.p).filter(Boolean)), bo = [], quen = [];
+  for (const p in a) { if (dangTai.has(p)) continue; if (co.has(p)) quen.push(p); else if (!mo_.has(p) && (a[p][0] === LUOT || Date.now() - a[p][1] > NGAY)) { bo.push({ p }); quen.push(p); } }
+  if (quen.length) suaTam(uid, t => quen.forEach(p => delete t[p])); if (bo.length) xepBo(bo);
+}
+/* phiên bỏ kín của dây đã xóa: chưa tới giờ mở thì hủy rồi xóa. Đã mở thì máy chủ giữ đủ 90 ngày, lượt dọn sau sẽ xóa */
+async function boPhien(s) { const { F, db } = fb, r = F.doc(db, 'hui_khui', s), q = await F.getDoc(r); if (!q.exists()) return; if (!q.data().huy) try { await F.updateDoc(r, { huy: true, t: F.serverTimestamp() }); } catch (e) { if (e.code === 'permission-denied') return; throw e; } await donPhien(s); }
+/* sổ gửi lên xong hết rồi mới xóa hình, để không máy nào thấy khoản còn mà hình mất */
+let dangBo = false;
+async function boRac(D) {
+  if (dangBo || !fb) return; dangBo = true;
   try {
-    const { S, s } = await moKho(), r = await S.listAll(S.ref(s, goc())); if (DL.uid !== uid) return; const con = new Set(So.day.flatMap(d => d.ky.flatMap(q => [...q.giao, ...Object.values(q.gop).flat()].map(x => x.anh?.p))).concat(So.gop.flatMap(l => [...l.tra, ...(l.them || [])].map(x => x.anh?.p))));
-    for (const t of r.prefixes) for (const f of (await S.listAll(t)).items) { const p = t.name + '/' + f.name; if (DL.uid !== uid) return; if (!con.has(p) && parseInt(f.name.slice(0, 9), 36) < Date.now() - 2 * NGAY) await S.deleteObject(f).catch(() => { }); }
-    k[uid] = Date.now(); LG('hui_donhinh', k);
+    for (;;) {
+      if (DL !== D || !D.uid || !D.daNhan || conCho() || navigator.onLine === false || !duocGhi()) break;
+      const a = D.boAnh.filter(x => x.t <= Date.now()).slice(0, 6); if (!a.length) break; const co = hinhDung(), xong = new Set(), uid = D.uid;
+      await Promise.all(a.map(async x => { try {
+        if (x.s) await boPhien(x.s); else if (!co.has(x.p)) { const { S, s } = await moKho(); await S.deleteObject(S.ref(s, `u/${uid}/hui/${x.p}`)).catch(e => { if (e?.code !== 'storage/object-not-found') throw e; }); }
+        xong.add(x); } catch { } }));
+      if (DL !== D) break; if (xong.size) { D.boAnh = D.boAnh.filter(x => !xong.has(x)); await Tu.ghi([['khac', uid, 'boAnh', D.boAnh]]); } if (xong.size < a.length) break;
+    }
+  } finally { dangBo = false; }
+}
+/* gạch bỏ một khoản: còn dòng chữ gạch ngang, còn hình và chữ ký kèm theo thì xóa hẳn */
+const huyDi = (x, t) => { x.huy = t; delete x.anh; if (x.ky) x.ky = null; };
+const chuMat = x => x.anh || x.ky ? ` ${x.anh && x.ky ? 'Hình và chữ ký' : x.anh ? 'Hình' : 'Chữ ký'} kèm theo cũng xóa hẳn, không lấy lại được.` : '';
+/* chữ ký qua link cho số tiền mà sổ không còn ghi đủ nữa */
+function donKyHuy() { for (const id in So.chuKy || {}) { const x = docKy(So.chuKy[id]); if (!x || (x.loai !== 'dong' && x.loai !== 'nhan')) continue; const d = So.day.find(q => q.id === x.day), k = d?.ky.find(q => q.so === x.ky); if (d && (!k || lanKy(d, x.ky) !== x.lan || (x.loai === 'dong' ? H.daDong(k, x.chan) : H.daGiao(k)) < x.tien)) delete So.chuKy[id]; } }
+/* mỗi tuần soát lại cả kho một lần, phòng máy tắt ngang: hình không khoản nào dùng thì xóa, hình mới gửi chưa quá một ngày thì chừa ra, qua hôm sau soát lại. Chữ ký của dây đã xóa cũng dọn */
+async function donHinh() {
+  LG('hui_donhinh', null); let non = false; const k = LS('hui_soathinh', {}) || {}, uid = DL.uid; if (Date.now() - (k[uid] || 0) < 7 * NGAY || Object.keys(DL.hu).length || conCho()) return;
+  const id_ = new Set([...So.day, ...So.gop].map(d => d.id)), thua = Object.keys(So.chuKy || {}).filter(i => { const x = docKy(So.chuKy[i]); return x && !id_.has(x.day) && x.luc < Date.now() - 2 * NGAY; }); if (thua.length) { thua.forEach(i => delete So.chuKy[i]); luu(); }
+  try {
+    const { S, s } = await moKho(), r = await S.listAll(S.ref(s, goc()));
+    for (const t of r.prefixes) for (const f of (await S.listAll(t)).items) { const p = t.name + '/' + f.name; if (DL.uid !== uid) return; if (hinhDung().has(p) || DL.boAnh.some(x => x.p === p)) continue; if (parseInt(f.name.slice(0, 9), 36) < Date.now() - NGAY) await S.deleteObject(f).catch(() => { }); else non = true; }
+    if (DL.uid !== uid) return; k[uid] = Date.now() - (non ? 6 * NGAY : 0); LG('hui_soathinh', k);
   } catch { }
 }
 
@@ -1951,7 +1989,7 @@ const noHui = id => id === So.toi ? [] : So.day.filter(laChu).flatMap(d => d.ky.
 /* tiền hốt người này đang chờ nhận, để trừ vào khoản trả góp */
 const hotCho = id => So.day.filter(laChu).flatMap(d => d.ky.filter(k => H.chuChan(d, k.chan, k.so) === id && H.conGiao(d, k) > 0).map(k => ({ d, k, con: H.conGiao(d, k) })));
 /* gạch mọi khoản dính chung một mã trừ */
-const huyTru = (ma, luc_) => { if (!ma) return; for (const d of So.day) for (const k of d.ky) for (const y of [...Object.values(k.gop).flat(), ...k.giao]) if (y.tru === ma && !y.huy) y.huy = luc_; for (const l of So.gop) for (const y of l.tra) if (y.tru === ma && !y.huy) y.huy = luc_; };
+const huyTru = (ma, luc_) => { if (!ma) return; for (const d of So.day) for (const k of d.ky) for (const y of [...Object.values(k.gop).flat(), ...k.giao]) if (y.tru === ma && !y.huy) huyDi(y, luc_); for (const l of So.gop) for (const y of l.tra) if (y.tru === ma && !y.huy) huyDi(y, luc_); donKyHuy(); };
 
 /* ---------- Ghi khoản mới ---------- */
 const lichTu = f => f.nhip === 'nua' ? { kieu: 'nua', am: f.am === '1' } : f.nhip === 'thang' ? { kieu: 'thang', moi: 1, am: f.am === '1' } : f.nhip === 'mua' ? { kieu: 'thang', moi: f.moi || 0, am: f.am === '1' } : { kieu: 'ngay', moi: f.nhip === 'tu' ? f.moi || 0 : +f.nhip };
@@ -2072,9 +2110,9 @@ Object.assign(A, {
   chothet: () => { const f = P.f, l = gopP(), bot = f.bot || 0, v = f.t.giay - bot; if (f.dangHinh) return bao('Đang gửi hình, chờ chút.'); if (v < 0) return; const x = { m: DB.maDong(), tien: v, ...(bot ? { bot } : {}), ngay: homNay(), cach: f.cach, ky: kyGon(f.ky), ...(f.anh ? { anh: f.anh } : {}) }; l.tra.push(x); ghi(l, `Trả hết sớm: ${tien(v)}${bot ? `, bớt cho ${tien(bot)}` : ''}`); luu(l); dongHet(); ve(); mo('phieu', { ph: phTra(l, x) }); bao('Đã trả xong khoản này'); },
   chotbot: () => { const f = P.f, l = gopP(); if (f.dangHinh) return bao('Đang gửi hình, chờ chút.'); if (!(f.tien > 0) || f.tien >= xetG(l).goc || !duocBotGoc(l)) return; const x = { m: DB.maDong(), tien: f.tien, g: 1, ngay: homNay(), cach: f.cach, ky: kyGon(f.ky), ...(f.anh ? { anh: f.anh } : {}) }; l.tra.push(x); ghi(l, `Trả bớt gốc ${tien(f.tien)}`); luu(l); dongHet(); ve(); mo('phieu', { ph: phTra(l, x) }); bao('Đã ghi vào sổ'); },
   phieutra: b => { const l = gopCua(b.g); mo('phieu', { ph: phTra(l, l.tra[b.i]) }); },
-  gachtra: b => { const l = gopCua(b.g), x = l.tra[b.i]; if (khoanCuaMa(l, x)) return bao('Khoản này đã gộp sang khoản mới. Xóa khoản mới trước thì khoản này tự mở lại.'); const t = `lần trả ${tien(x.tien)} ngày ${ng(x.ngay)}`; hoiLai('Gạch bỏ?', `Gạch bỏ ${t}. Số tiền này không còn tính nữa.${x.tru ? ' Lần này trừ vào tiền hốt, nên bên sổ hụi cũng gạch bỏ theo.' : ''}`, 'Gạch bỏ', () => { x.huy = luc(); huyTru(x.tru, x.huy); ghi(l, 'Gạch bỏ ' + t); }, { xoa: 1 }); },
+  gachtra: b => { const l = gopCua(b.g), x = l.tra[b.i]; if (khoanCuaMa(l, x)) return bao('Khoản này đã gộp sang khoản mới. Xóa khoản mới trước thì khoản này tự mở lại.'); const t = `lần trả ${tien(x.tien)} ngày ${ng(x.ngay)}`; hoiLai('Gạch bỏ?', `Gạch bỏ ${t}. Số tiền này không còn tính nữa.${x.tru ? ' Lần này trừ vào tiền hốt, nên bên sổ hụi cũng gạch bỏ theo.' : ''}${chuMat(x)}`, 'Gạch bỏ', () => { huyDi(x, luc()); huyTru(x.tru, x.huy); ghi(l, 'Gạch bỏ ' + t); }, { xoa: 1 }); },
   xoagop: b => { const l = gopCua(b.g), xong = daXong(l), lai = !xong && l.tru && So.day.some(d => d.ky.some(k => Object.values(k.gop).flat().some(y => y.tru === l.tru && !y.huy))), cu = !xong && khoanCu(l), con = !coDay(l.ng) && !So.gop.some(q => q !== l && q.ng === l.ng);
-    hoiLai('Xóa hẳn khoản này?', `Xóa khoản <b>${esc(l.ten)}</b> của ${esc(nguoi(l.ng).ten)} cùng mọi lần trả, chữ ký và nhật ký. Không lấy lại được.${lai ? ' Tiền hụi đã chuyển qua đây sẽ trở lại là còn thiếu.' : ''}${cu ? ` Khoản cũ ${esc(cu.ten)} sẽ mở lại như trước khi gộp.` : ''}`, 'Xóa hẳn', p => { if (lai || cu) huyTru(l.tru, luc()); So.gop = So.gop.filter(q => q !== l); for (const id in So.chuKy || {}) if (docKy(So.chuKy[id])?.day === l.id) delete So.chuKy[id]; if (con && p.f.tichv) delete So.nguoi[l.ng]; Xem.gop = null; di({ tab: 'gop' }); }, { xoa: 1, tich: con ? `Xóa luôn ${esc(nguoi(l.ng).ten)} khỏi sổ` : '', tichv: con }); }
+    hoiLai('Xóa hẳn khoản này?', `Xóa khoản <b>${esc(l.ten)}</b> của ${esc(nguoi(l.ng).ten)} cùng mọi lần trả, hình, chữ ký và nhật ký. Không lấy lại được.${lai ? ' Tiền hụi đã chuyển qua đây sẽ trở lại là còn thiếu.' : ''}${cu ? ` Khoản cũ ${esc(cu.ten)} sẽ mở lại như trước khi gộp.` : ''}`, 'Xóa hẳn', p => { if (lai || cu) huyTru(l.tru, luc()); So.gop = So.gop.filter(q => q !== l); for (const id in So.chuKy || {}) if (docKy(So.chuKy[id])?.day === l.id) delete So.chuKy[id]; if (con && p.f.tichv) delete So.nguoi[l.ng]; Xem.gop = null; di({ tab: 'gop' }); }, { xoa: 1, tich: con ? `Xóa luôn ${esc(nguoi(l.ng).ten)} khỏi sổ` : '', tichv: con }); }
 });
 const coDay = id => So.day.some(d => d.chu === id || d.chan.some(c => c.chu.some(o => o.id === id)));
 
@@ -2189,9 +2227,9 @@ Object.assign(A, {
     const p = P, f = p.f, l = gopP(), k = GOP.duocKhat(l, homNay()); if (!k || k.so !== f.k.so || k.cu !== f.k.cu || k.thieu !== f.k.thieu) { dongHet(); return bao('Khoản này vừa đổi. Bấm lại giúp.'); } if (loiKhatO(p)) return;
     const e = { m: DB.maDong(), tien: f.tien || 0, ngay: homNay(), cach: 'khất', so: k.so, kieu: f.kieu, ...(f.kieu === 'mot' ? { den: f.den } : { k: f.lui }), ky: kyGon(f.ky) }; (l.khat = l.khat || []).push(e); ghi(l, chuKhat(e) + (e.tien ? `, thêm lời ${tien(e.tien)}` : '')); luu(l); dongHet(); ve(); mo('phieu', { ph: phKhat(l, e) }); bao('Đã ghi vào sổ');
   },
-  gachkhat: b => { const l = gopCua(b.g), e = l.khat[b.i]; if (!GOP.duocGachKhat(l, e)) return bao(GOP.conHL(l.khat).some(x => x.m > e.m) ? 'Gạch lần khất mới nhất trước đã.' : 'Sau lần khất này đã có trả tiền. Gạch bỏ lần trả đó trước đã.'); hoiLai('Gạch bỏ lần khất?', `${chuKhat(e)}. Gạch bỏ thì ngày trả trở lại như cũ${e.tien ? `, bỏ luôn ${tien(e.tien)} tiền lời thêm` : ''}.`, 'Gạch bỏ', () => { e.huy = luc(); ghi(l, 'Gạch bỏ: ' + chuKhat(e)); }, { xoa: 1 }); },
+  gachkhat: b => { const l = gopCua(b.g), e = l.khat[b.i]; if (!GOP.duocGachKhat(l, e)) return bao(GOP.conHL(l.khat).some(x => x.m > e.m) ? 'Gạch lần khất mới nhất trước đã.' : 'Sau lần khất này đã có trả tiền. Gạch bỏ lần trả đó trước đã.'); hoiLai('Gạch bỏ lần khất?', `${chuKhat(e)}. Gạch bỏ thì ngày trả trở lại như cũ${e.tien ? `, bỏ luôn ${tien(e.tien)} tiền lời thêm` : ''}.${chuMat(e)}`, 'Gạch bỏ', () => { huyDi(e, luc()); ghi(l, 'Gạch bỏ: ' + chuKhat(e)); }, { xoa: 1 }); },
   chotthem: () => { const f = P.f, l = gopP(); if (f.dangHinh) return bao('Đang gửi hình, chờ chút.'); if (!(f.tien > 0) || l.cach !== 'tudo' || loiThem(P)) return; const e = { m: DB.maDong(), tien: f.tien, ngay: f.ngay, cach: f.cach, ky: kyGon(f.ky), ...(f.anh ? { anh: f.anh } : {}) }; (l.them = l.them || []).push(e); ghi(l, `Mượn thêm ${tien(e.tien)}, ${e.cach}`); luu(l); dongHet(); ve(); mo('phieu', { ph: phThem(l, e) }); bao('Đã ghi vào sổ'); },
-  gachthem: b => { const l = gopCua(b.g), e = l.them[b.i], t = `lần mượn thêm ${tien(e.tien)} ngày ${ng(e.ngay)}`; hoiLai('Gạch bỏ?', `Gạch bỏ ${t}. Số tiền này không còn tính nữa.`, 'Gạch bỏ', () => { e.huy = luc(); ghi(l, 'Gạch bỏ ' + t); }, { xoa: 1 }); },
+  gachthem: b => { const l = gopCua(b.g), e = l.them[b.i], t = `lần mượn thêm ${tien(e.tien)} ngày ${ng(e.ngay)}`; hoiLai('Gạch bỏ?', `Gạch bỏ ${t}. Số tiền này không còn tính nữa.${chuMat(e)}`, 'Gạch bỏ', () => { huyDi(e, luc()); ghi(l, 'Gạch bỏ ' + t); }, { xoa: 1 }); },
   gopkhoan: () => { const f = P.f, l = gopP(), m = f.m; if (!m || !(f.tien > 0)) return; const o = { gopt: { cu: l.id, mang: m.mang, loi: m.loi, them: f.tien, ngay: homNay() }, tenNg: nguoi(l.ng).ten, ngNo: l.ng, chieu: l.chieu, lyDo: 'tien', goc: m.mang + f.tien, no: [], tre: l.tre, som: l.som || 'toi' }; dongHet(); mo('taogop', o); }
 });
 /* khép khoản cũ khi gộp. Trả về mã nối hai khoản, hoặc '' nếu khoản cũ vừa đổi */
@@ -2368,7 +2406,7 @@ const Tu = (() => {
 })();
 
 /* ---------- Dữ liệu của tài khoản ---------- */
-const trongDL = () => ({ uid: '', kho: {}, cho: {}, nen: {}, moc: 0, luc: 0, dang: {}, daDang: {}, boLink: [], hu: {}, taiDau: false, daNhan: false, loi: '', dangGui: false, huy: null, hen: 0, lui: 0 });
+const trongDL = () => ({ uid: '', kho: {}, cho: {}, nen: {}, moc: 0, luc: 0, dang: {}, daDang: {}, boLink: [], boAnh: [], hu: {}, taiDau: false, daNhan: false, loi: '', dangGui: false, huy: null, hen: 0, lui: 0 });
 let DL = trongDL(), SoCu = null, choVe = new Set();
 const cuaNhom = g => { const ra = { ...(DL.kho[g] || {}) }, c = DL.cho; for (const id in c) if (DB.nhom(id) === g) ra[id] = DB.de(ra[id], c[id]); return ra; };
 const conCho = () => Object.keys(DL.cho).length;
@@ -2408,13 +2446,16 @@ const CANTUOI = new Set(['chottra', 'chothet', 'chotbot', 'chotkhat', 'gopkhoan'
 function doiTheo() { if (P || !choVe.size) return; const g = choVe; choVe = new Set(); dungLai(g); ve(); nhanTin(); }
 
 /* Cất sổ: chỉ lấy chỗ khác với lần cất trước */
-function luu(d) {
+function luu(d, hoan) {
   if (XEM || So.mau || !DL.uid) return;
-  const nh = d ? ['c', d.id] : ['c', ...new Set([...Object.keys(DL.nen).filter(k => k !== 'c'), ...So.day.map(x => x.id), ...So.gop.map(x => x.id)])], ghi_ = [];
+  const nh = d ? ['c', d.id] : ['c', ...new Set([...Object.keys(DL.nen).filter(k => k !== 'c'), ...So.day.map(x => x.id), ...So.gop.map(x => x.id)])], ghi_ = [], boH = [], boK = [];
   for (const g of nh) {
     const l_ = g === 'c' ? null : gopCua(g), q = g === 'c' ? null : l_ || So.day.find(x => x.id === g), moi = g === 'c' ? DB.phangChung(So) : l_ ? DB.phangGop(l_) : q ? DB.phangDay(q) : {}, cu = DL.nen[g] || {}, l = DB.lech(cu, moi);
     if (!Object.keys(l).length) continue;
-    if (g !== 'c') { const v = cuaNhom(g); (q ? DB.kySot(v, g, moi, l) : Object.keys(v).filter(id => !v[id].xoa && !l[id])).forEach(id => l[id] = { xoa: true, f: {} }); if (!q) delete DL.hu[g]; }
+    if (g !== 'c') {
+      for (const id in l) for (const k in l[id].xoa ? cu[id] : l[id].f) if (cu[id]?.[k]) boH.push(...hinhTrong(cu[id][k]));
+      if (!q) try { for (const a of Object.values(JSON.parse(cu['d_' + g]?.x || '{}').kin || {})) for (const x of a) boK.push({ s: sidKin(x.m) }); } catch { }
+      const v = cuaNhom(g); (q ? DB.kySot(v, g, moi, l) : Object.keys(v).filter(id => !v[id].xoa && !l[id])).forEach(id => { l[id] = { xoa: true, f: {} }; Object.values(v[id].f).forEach(s => boH.push(...hinhTrong(s))); }); if (!q) delete DL.hu[g]; }
     for (const id in l) {
       if (g === 'c' && cu[id]?.l && (l[id].xoa || (l[id].f.l !== undefined && l[id].f.l !== cu[id].l))) DL.boLink.push(JSON.parse(cu[id].l));
       DL.cho[id] = DB.gop(DL.cho[id], l[id]); ghi_.push(['cho', DL.uid, id, DL.cho[id]]);
@@ -2423,6 +2464,7 @@ function luu(d) {
     if (g !== 'c' && !q) delete DL.nen[g]; else DL.nen[g] = moi;
   }
   if (!ghi_.length) return;
+  if (boH.length || boK.length) { const co = boH.length ? hinhDung() : null; xepBo([...boK, ...[...new Set(boH)].filter(p => !co.has(p)).map(p => ({ p }))], hoan); }
   ghi_.push(['khac', DL.uid, 'dang', DL.dang], ['khac', DL.uid, 'boLink', DL.boLink]);
   Tu.ghi(ghi_).then(ok => { if (ok !== luuDuoc && Tu.co()) { luuDuoc = ok; ve(); } });
   henGui(400);
@@ -2474,12 +2516,12 @@ function xongDau() {
   const chuaTen = !DL.kho.c?.n_toi && !DL.cho.n_toi;
   if (SoCu) { DB.gopSo(So, SoCu); SoCu = null; luu(); LG(KHO, null); bao('Đã đưa sổ cũ trong máy này vào tài khoản'); }
   else if (chuaTen) { DL.nen.c = {}; luu(); }
-  don(); lapKhoa(); nhanTin();
+  don(); donTam(); lapKhoa(); nhanTin();
   if (moi || chuaTen) { ve(true); if (!P) { if (So.nguoi.toi.ten === 'Tôi' && !So.day.length) mo('tentoi'); else if (!duocGhi()) moGoi(); } }
 }
 /* dọn mảnh mồ côi, và dấu xóa đã cũ hơn 60 ngày */
 function don() {
-  if (!duocGhi()) return; const ghi_ = []; for (const g in DL.kho) for (const id of DB.rac(DL.kho[g])) if (!DL.cho[id]) { DL.cho[id] = { xoa: true, f: {} }; ghi_.push(['cho', DL.uid, id, DL.cho[id]]); }
+  if (!duocGhi()) return; const ghi_ = []; for (const g in DL.kho) for (const id of DB.rac(DL.kho[g])) if (!DL.cho[id]) { const a = Object.values(DL.kho[g][id].f || {}).flatMap(hinhTrong), co = a.length && hinhDung(); if (co) xepBo(a.filter(p => !co.has(p)).map(p => ({ p }))); DL.cho[id] = { xoa: true, f: {} }; ghi_.push(['cho', DL.uid, id, DL.cho[id]]); }
   Tu.ghi(ghi_); const cu = []; for (const g in DL.kho) for (const id in DL.kho[g]) { const q = DL.kho[g][id]; if (q.xoa && q.t && q.t < Date.now() - 60 * NGAY && !DL.cho[id]) cu.push([g, id]); }
   if (cu.length) { const { F, db } = fb, b = F.writeBatch(db), uid = DL.uid, a = cu.slice(0, 300); a.forEach(([, id]) => b.delete(F.doc(db, 'sohui', uid, 'doc', id))); b.commit().then(() => { if (DL.uid === uid) { a.forEach(([g, id]) => delete DL.kho[g][id]); Tu.ghi(a.map(([, id]) => ['doc', uid, id, undefined])); } }).catch(() => { }); }
 }
@@ -2510,7 +2552,7 @@ async function gui() {
       }
       Tu.ghi(ghi_); D.loi = '';
     }
-    if (DL === D) await dangLink(D);
+    if (DL === D) { await dangLink(D); boRac(D); }
     D.lui = 0; D.loi = '';
   } catch (e) { D.loi = e.code === 'permission-denied' ? 'dong' : e.code === 'invalid-argument' ? 'hu' : 'mang'; if (DL === D) henGui(Math.min(3e5, 1e4 * 2 ** D.lui++)); }
   D.dangGui = false; if (DL === D && !P && ($('#tinh') || $('#bangtt'))) ve();
@@ -2673,7 +2715,7 @@ async function taiBanMoi() { try { const r = await navigator.serviceWorker?.getR
 async function napSo(uid) {
   DL.huy?.(); clearTimeout(DL.hen); clearTimeout(DL.henNghe); const D = DL = trongDL(); D.uid = uid; choVe = new Set();
   const [doc, cho, khac] = await Promise.all([Tu.het('doc', uid), Tu.het('cho', uid), Tu.het('khac', uid)]); if (DL !== D) return false;
-  for (const id in doc) xep(DB.nhom(id), id, doc[id]); D.cho = cho; Object.assign(D, { moc: khac.moc?.moc || 0, luc: khac.moc?.luc || 0, dang: khac.dang || {}, daDang: khac.daDang || {}, boLink: khac.boLink || [] });
+  for (const id in doc) xep(DB.nhom(id), id, doc[id]); D.cho = cho; Object.assign(D, { moc: khac.moc?.moc || 0, luc: khac.moc?.luc || 0, dang: khac.dang || {}, daDang: khac.daDang || {}, boLink: khac.boLink || [], boAnh: khac.boAnh || [] });
   So = soMoi(); So.chuKy = {}; D.taiDau = !D.moc; dungLai(new Set(['c', ...Object.keys(D.kho), ...Object.keys(cho).map(DB.nhom)])); if (P) dongHet(); return true;
 }
 async function vaoSo(u) {
@@ -2682,7 +2724,7 @@ async function vaoSo(u) {
   nghe();
 }
 function raSo() {
-  const uid = DL.uid, con = conCho(); DL.huy?.(); clearTimeout(DL.hen); clearTimeout(DL.henNghe); DL = trongDL(); choVe = new Set(); thoiCo(); LG('hui_tk', null);
+  const uid = DL.uid, con = conCho(), bo = DL.boAnh.filter(x => x.p); if (!con && bo.length) suaTam(uid, t => bo.forEach(x => t[x.p] = ['', 0])); DL.huy?.(); clearTimeout(DL.hen); clearTimeout(DL.henNghe); DL = trongDL(); choVe = new Set(); thoiCo(); LG('hui_tk', null);
   if (!con) Tu.xoa(uid);   /* còn chỗ chưa gửi thì giữ lại, đăng nhập lại đúng tài khoản là gửi tiếp */
   So = soMau(); if (P) dongHet(); di({ tab: 'nay' }); xoaNhac();
 }
@@ -2907,7 +2949,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI10";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI11";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -2989,7 +3031,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI10", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI11", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -3958,7 +4000,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI10", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI11", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
