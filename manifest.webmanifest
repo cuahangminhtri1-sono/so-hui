@@ -1,7 +1,8 @@
 {
-  "name": "Sổ hụi",
-  "short_name": "Sổ hụi",
-  "id": "./",
+  "name": "Sổ Hụi",
+  "short_name": "Sổ Hụi",
+  "description": "Sổ ghi hụi và trả góp cho chủ hụi: khui hụi, thu tiền, giao tiền, gửi link cho tay em xem và ký.",
+  "id": "/so-hui/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,5 +13,14 @@
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "hinh-1.jpg", "sizes": "540x960", "type": "image/jpeg", "form_factor": "narrow", "label": "Kỳ này ai chưa đóng" },
+    { "src": "hinh-2.jpg", "sizes": "540x960", "type": "image/jpeg", "form_factor": "narrow", "label": "Cả dây hụi một bảng" },
+    { "src": "hinh-3.jpg", "sizes": "540x960", "type": "image/jpeg", "form_factor": "narrow", "label": "Khoản trả góp" }
+  ],
+  "shortcuts": [
+    { "name": "Dây hụi", "url": "./#day-hui", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Trả góp", "url": "./#tra-gop", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

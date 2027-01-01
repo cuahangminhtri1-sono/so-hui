@@ -9,6 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ Hụi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{color-scheme:light;
 --bg:#fff;--ink:#16181d;--mo:#565c68;
@@ -36,8 +40,9 @@ h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--vang);outline-offset:2px}
-#app{max-width:760px;margin:0 auto;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.dau{background:var(--do);color:#fff;padding:14px 16px 16px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 16px}
+html{--duoi:env(safe-area-inset-bottom,0px)}
+#app{max-width:760px;margin:0 auto;padding-bottom:calc(92px + var(--duoi))}
+.dau{background:var(--do);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 16px}
 .dau .trong{max-width:728px;margin:0 auto}
 .dau h1{font-size:27px;line-height:1.15;font-weight:800;text-wrap:balance}
 .dau p{color:#ffe1e1;font-size:16px}
@@ -47,6 +52,11 @@ button{cursor:pointer;touch-action:manipulation}
 .mau{background:var(--vang);color:#231a00;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;flex-wrap:wrap}
 .mau+.mau{border-top:1px solid #0003}
 .mau button{background:#231a00;color:#fff;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-weight:700}
+.mau.cai{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--vien);flex-wrap:nowrap;justify-content:flex-start;gap:12px;padding:12px 16px;max-width:760px;margin:0 auto}
+.mau.cai img{border-radius:10px;flex:none}.mau.cai>span{flex:1;line-height:1.35}.mau.cai b{font-size:17px}.mau.cai>div{display:grid;gap:6px;flex:none}
+.mau.cai button{background:var(--mucnen);color:#fff}.mau.cai .sau{background:none;color:inherit;font-weight:600;min-height:36px;text-decoration:underline}
+.caigiua{text-align:center;display:grid;gap:12px;justify-items:center}.caigiua img{border-radius:22px}
+.buoccai{list-style:none;counter-reset:b;display:grid;gap:12px;padding:0;margin:0}.buoccai li{counter-increment:b;display:flex;gap:12px;align-items:flex-start}.buoccai li:before{content:counter(b);flex:none;width:32px;height:32px;border-radius:50%;background:var(--do);color:#fff;font-weight:800;display:grid;place-items:center}.buoccai span{padding-top:3px}
 .ro{padding:0 16px}
 .giay{background-color:var(--bg);background-image:linear-gradient(var(--o) 1px,transparent 1px),linear-gradient(90deg,var(--o) 1px,transparent 1px);background-size:20px 20px;border-bottom:1px solid var(--vien)}
 section{padding:18px 0 4px}
@@ -85,7 +95,7 @@ b.so,.so{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tabs{display:flex;overflow-x:auto;gap:4px;padding:8px 12px 0;background:var(--bg);border-bottom:2px solid var(--vien);position:sticky;top:0;z-index:4;scrollbar-width:none}
 .tabs button{flex:1 0 auto;border:0;background:none;min-height:48px;padding:6px 12px;font-weight:700;color:var(--mo);border-bottom:4px solid transparent}
 .tabs button[aria-selected=true]{color:var(--dochu);border-color:var(--dochu)}
-.day{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--vien);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+.day{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--vien);z-index:5;padding-bottom:var(--duoi)}
 .day div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .day button{border:0;background:none;padding:8px 1px;min-height:64px;font-size:14px;line-height:1.2;text-align:center;font-weight:600;color:var(--mo);display:grid;justify-items:center;gap:2px}
 .day button[aria-current=page]{color:var(--dochu)}
@@ -122,7 +132,7 @@ dialog::backdrop{background:#000a}
 .dtr h2{flex:1;margin:0}
 .dtr button{border:0;background:var(--mat);border-radius:12px;width:48px;height:48px;display:grid;place-items:center;flex:none}
 .dth{padding:16px 18px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:14px;align-content:start;flex:1}
-.dch{padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--vien);display:grid;gap:10px}
+.dch{padding:12px 18px calc(12px + var(--duoi));border-top:1px solid var(--vien);display:grid;gap:10px}
 .dch:empty{display:none}
 label.o{display:grid;gap:5px;font-weight:600}
 label.o small,.chu{font-weight:400;color:var(--mo);font-size:15px;line-height:1.4}
@@ -158,7 +168,7 @@ summary{font-weight:700;min-height:54px;display:flex;align-items:center;justify-
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;color:var(--dochu);flex:none;line-height:1}details[open]>summary::after{content:"–"}
 details>div{padding:0 0 14px;display:grid;gap:8px}
 ul.gach{padding-left:20px;display:grid;gap:7px;list-style:disc}
-#toast{position:fixed;left:16px;right:16px;bottom:88px;margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-weight:600;text-align:center;z-index:99}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(88px + var(--duoi));margin:auto;max-width:520px;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-weight:600;text-align:center;z-index:99}
 a{color:var(--muc)}
 #in{display:none}
 @media(min-width:700px){.viec-ds{display:grid;grid-template-columns:1fr 1fr;gap:10px}.viec{margin:0;align-content:space-between}dialog{margin:auto;border-radius:22px}}
@@ -174,7 +184,7 @@ a{color:var(--muc)}
 <div id="toast" role="status" hidden></div>
 <div id="in"></div>
 <script>
-window.APP_BUILD = "2027-01-01-HUI12";
+window.APP_BUILD = "2027-01-01-HUI13";
 /* PHẦN TÍNH TIỀN VÀ LỊCH. Không đụng tới màn hình, để thử riêng được. */
 const HUI = (() => {
   const F = Math.floor;
@@ -867,14 +877,14 @@ function baoXa() {
 
 /* ---------- Trang ---------- */
 let Xem = { tab: 'nay', day: null, muc: 'ky', nguoi: null, ky: 0 };
-const dau = (t, p, lui) => `<header class="dau"><div class="trong hang">${lui ? `<button data-a="lui" aria-label="Quay lại">${hinh('lui')}</button>` : ''}<div><h1>${t}</h1><p>${p}</p></div></div></header>`;
+const dau = (t, p, lui, nut = '') => `<header class="dau"><div class="trong hang">${lui ? `<button data-a="lui" aria-label="Quay lại">${hinh('lui')}</button>` : ''}<div><h1>${t}</h1><p>${p}</p></div>${nut}</div></header>`;
 
 function trangNay() {
   const v = viecCan(), nay = homNay(), chu = So.day.filter(laChu), vien = So.day.filter(d => !laChu(d));
   const thu_ = H.tong(chu, d => H.tong(d.ky, k => H.thieuKy(d, k))), giao_ = H.tong(chu, d => H.tong(d.ky, k => H.conGiao(d, k)));
   const giu = H.tong(chu, d => H.tienMat(d)), toiThieu = H.tong(So.day, d => H.tong(d.ky, k => H.tong(d.chan.filter(c => cuaToi(d, c.so, k.so)), c => H.thieu(d, k, c.so))));
   const st = daySapToi();
-  return dau('Sổ hụi', `${thu(nay)} ${ng(nay)}, tức ${am(nay)}`) + daiBao() +
+  return dau('Sổ hụi', `${thu(nay)} ${ng(nay)}, tức ${am(nay)}`, false, nutCaiDau()) + daiBao() + daiCai() +
   `<div class="ro"><section>${!So.day.length && !So.gop.length ? `<h2>Sổ chưa có dây hụi nào</h2><p style="margin-bottom:12px">Ghi dây đầu tiên: tiền một phần, mấy chân, bao lâu khui một lần, ai chơi.</p><div class="doc"><button class="nut chinh" data-a="taoday">${hinh('cong')} Ghi dây hụi mới</button><button class="nut" data-a="taogop">Ghi khoản trả góp</button></div>` :
   `<h2>${v.length ? `${v.length} việc cần làm` : 'Hôm nay không có việc gì gấp'}</h2><div class="viec-ds">${catBot(v).map(x => `<div class="viec ${x.loai}"><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><button class="nut" ${x.a}>${x.nut}</button></div>`).join('')}</div>${conNua(v)}`}</section>
   ${So.day.length || oNayGop() ? `<section><h2>Tiền nong</h2><div class="bon">
@@ -1052,7 +1062,8 @@ const CAMNANG = [
   ['Gửi link cho hụi viên xem và ký ra sao?', 'Mở dây, vào Giấy tờ, bấm Link cho hụi viên xem và ký.', ['Bấm <b>Gửi link</b> ở tên từng người rồi chọn Zalo. Người đó không cần tài khoản, bấm link là mở.', 'Người đó tự điền căn cước, ngày sinh, chỗ ở được. Gửi đi có khóa lại, chỉ sổ của bạn mở được. Chỗ nào sổ còn trống thì tự điền vào, chỗ nào khác với sổ thì sổ hỏi bạn chọn.', 'Họ thấy phần của mình, đọc giấy thỏa thuận, ký bằng ngón tay: ký thỏa thuận, ký đã đóng, ký đã nhận tiền hốt. Chữ ký về sổ của bạn liền.', 'Sổ đổi tới đâu, link đổi tới đó, khỏi gửi lại.', 'Máy nào ký hay bỏ số đầu tiên thì giữ link đó. Có máy khác giành link thì người đó mở link ra là thấy.', 'Link không hiện số điện thoại, căn cước, tiền thiếu của người khác. Tên người khác chỉ hiện khi bạn cho phép.', 'Giấy nào cũng gửi bằng link được: giấy thỏa thuận, sổ từng kỳ, phiếu đóng tiền, phiếu giao tiền. Bấm <b>Gửi link</b> ở tờ nào thì link mở đúng tờ đó. Riêng giấy báo xã có số căn cước nên chỉ in.', 'Lỡ gửi nhầm thì bấm <b>Tắt link</b>.', 'Đổi luật của dây hoặc đổi số tiền thì chữ ký cũ không còn tính cho chỗ đó, phải ký lại.']],
   ['Điền và ký giấy thỏa thuận ra sao?', 'Mở dây, vào Giấy tờ, bấm Giấy thỏa thuận dây hụi.', ['Sổ tự ghi sẵn ngày, nơi làm giấy, câu người chưa hốt muốn rút và số bản. Chưa đúng ý thì bấm <b>Điền thông tin vào giấy</b> để sửa.', 'Căn cước, ngày sinh, chỗ ở thì sổ không tự biết. Bạn ghi một lần, dây nào cũng có. Người chơi thì bạn ghi giùm, hoặc gửi link để họ tự ghi.', 'Bấm <b>Ký tên trên giấy</b>. Chủ hụi, người chơi, người làm chứng ngồi cạnh thì bấm <b>Ký tại đây</b>, ký bằng ngón tay ngay trên máy này.', 'Ai ở xa thì bấm <b>Gửi link</b>, họ điền và ký trên máy của họ.', 'Ký lộn thì bấm <b>Xóa chữ ký</b> rồi ký lại. Đổi tiền, số chân hay luật của dây thì mọi người phải ký lại.', 'Muốn có bản giấy thì bấm <b>In hoặc lưu PDF</b>, chữ ký in ra theo.']],
   ['Bỏ kín tiền kêu là sao?', 'Tay em tự gõ số tiền kêu trên điện thoại của mình, tới giờ mới mở ra.', ['Mở dây, tới kỳ sắp khui, bấm <b>Cho tay em bỏ kín qua link</b>, chọn ngày giờ mở rồi gửi link cho từng người.', 'Trước giờ mở, chủ hụi chỉ thấy ai đã bỏ, không thấy số. Máy chủ khóa số lại chứ không phải chỉ giấu trên màn hình.', 'Tới giờ là khóa sổ. Ai có link cũng thấy đủ mọi số, bấm <b>Khui theo kết quả này</b> là xong.', 'Kêu bằng nhau thì ai bỏ trước được hốt.', 'Mỗi link do một điện thoại giữ. Có máy khác mở link rồi giành bỏ số thì người đó thấy ngay, và lúc mở kết quả ai cũng thấy link đã đổi máy.', 'Người không xài điện thoại thông minh thì bấm <b>Ghi giùm</b>. Số ghi giùm thì chủ hụi biết, và kết quả ghi rõ là ghi giùm.']],
-  ['Máy tự báo ngày khui, ngày trả được không?', 'Được. Vào Giúp đỡ, chỗ Máy tự báo, bấm Bật báo trên máy này.', ['Nên cài sổ ra màn hình chính, lúc đó máy báo được cả khi sổ đang đóng. Mỗi máy bật riêng.', 'Thông báo chỉ ghi tên dây và số tiền trả góp, không ghi tên ai.', 'Máy có hôm báo trễ hoặc quên, nhất là lâu ngày không mở sổ. Ngày quan trọng thì mở dây hụi, chỗ Giấy tờ, hoặc mở khoản trả góp, bấm <b>Bỏ vào lịch điện thoại</b>. Lịch Google mở ra, đã điền sẵn, bạn bấm Lưu là xong.']],
+  ['Cài app ra màn hình điện thoại ra sao?', 'Vào Giúp đỡ, chỗ Cài app vào máy, bấm Cài app.', ['Điện thoại Android: mở Sổ Hụi bằng <b>Chrome</b>, bấm <b>Cài app</b>, máy hỏi thì bấm <b>Cài đặt</b>. Máy không hỏi thì bấm dấu ba chấm ở góc trên, chọn <b>Thêm vào màn hình chính</b>.', 'iPhone: mở bằng <b>Safari</b>, bấm nút <b>Chia sẻ</b>, chọn <b>Thêm vào MH chính</b>, bấm <b>Thêm</b>. Lần đầu mở bằng hình mới thì đăng nhập lại một lần.', 'Mở link trong Zalo, Facebook thì không cài được. Bấm dấu ba chấm, chọn <b>Mở bằng trình duyệt</b> rồi mới cài.', 'Gỡ app ra thì sổ vẫn còn trên mạng, đăng nhập lại là thấy. Hụi viên xem link thì không cần cài gì.']],
+  ['Máy tự báo ngày khui, ngày trả được không?', 'Được. Vào Giúp đỡ, chỗ Máy tự báo, bấm Bật báo trên máy này.', ['Nên cài app ra màn hình, lúc đó máy báo được cả khi sổ đang đóng. Mỗi máy bật riêng.', 'Thông báo chỉ ghi tên dây và số tiền trả góp, không ghi tên ai.', 'Máy có hôm báo trễ hoặc quên, nhất là lâu ngày không mở sổ. Ngày quan trọng thì mở dây hụi, chỗ Giấy tờ, hoặc mở khoản trả góp, bấm <b>Bỏ vào lịch điện thoại</b>. Lịch Google mở ra, đã điền sẵn, bạn bấm Lưu là xong.']],
   ['Lấy sổ ra Excel được không?', 'Được. Vào Giúp đỡ, chỗ Cất giữ sổ, bấm Xuất ra bảng tính.', ['File có 9 tờ: tổng, dây hụi, từng kỳ, từng chân, lần đóng và giao, trả góp, lịch trả, lần trả, người. Mở bằng Excel hay Google Trang tính đều được.', 'Căn cước, chỗ ở, chữ ký không ghi vào file này. File bảng tính không mở lại thành sổ được, muốn cất sổ thì dùng <b>Lưu sổ ra file</b>.']],
   ['Trả góp ghi sao?', 'Vào Trả góp ở hàng dưới, bấm Ghi khoản trả góp mới.', ['Dùng cho ba chuyện: cho mượn tiền, bán hàng trả góp, và người thiếu tiền hụi xin trả dần. Bạn đi mượn người khác cũng ghi được.', 'Có 7 cách trả: <b>Góp đều</b>, <b>Gốc đều lời giảm dần</b>, <b>Trả đều kiểu ngân hàng</b>, <b>Trả lời trước gốc sau</b>, <b>Trả một lần</b>, <b>Tự hẹn từng kỳ</b>, <b>Có nhiêu trả nhiêu</b>. Chọn cách nào thì sổ ghi ngay bên dưới cách đó là sao, và mỗi kỳ trả bao nhiêu.', 'Trả mỗi ngày, mỗi tuần, nửa tháng, mỗi tháng, mấy tháng một lần đều được, theo lịch dương hay lịch âm.', 'Ai đưa tiền thì mở khoản đó, bấm <b>Ghi nhận tiền trả</b>. Trả thiếu, trả đủ, dồn mấy kỳ đều ghi được. Tiền trừ vào kỳ cũ trước.', '<b>Trả hết sớm</b>: sổ tính lời tới hôm nay rồi cho biết còn trả bao nhiêu. <b>Trả bớt gốc</b>: các kỳ sau nhẹ hơn, có ở ba cách tính lời trên số còn nợ.', '<b>Cho khất</b>: người ta xin trễ thì hẹn lại ngày cho một kỳ, hoặc lùi hết các kỳ còn lại. Muốn tính thêm lời thì ghi, không thì để trống. Khất rồi thì kỳ đó không còn bị coi là trễ.', '<b>Cho mượn thêm</b>: khoản có nhiêu trả nhiêu thì cộng thẳng vào gốc. Khoản có lịch trả sẵn thì sổ khép khoản cũ, mở khoản mới gồm gốc còn nợ và tiền mượn thêm. Tiền lời tới hôm đó trả riêng, vì luật không cho lời đẻ lời.', 'Người trả góp được hốt hụi thì trừ tiền hốt vào khoản trả góp được, hai bên sổ cùng ghi.', 'Người thiếu tiền hụi: mở tên người đó, bấm <b>Cho trả góp số tiền hụi còn thiếu</b>.', 'Có <b>Giấy trả góp</b> ghi sẵn chữ, ký ngay trên máy hoặc gửi link cho họ ký.', 'Lời cao hơn 20% một năm thì luật không công nhận phần vượt. Bạn cho mượn thì sổ không cho ghi quá mức đó, có nút lấy mức cao nhất luật cho.']],
   ['Gói tháng tính sao?', 'Vào Giúp đỡ, bấm Gói tháng và gia hạn.', ['Tài khoản mới được dùng thử, không mất tiền.', 'Quét mã chuyển tiền đúng số và đúng nội dung, bấm <b>Tôi đã chuyển tiền</b>. Duyệt xong là gói tự mở.', 'Hết hạn thì sổ không mất. Vẫn xem được, gia hạn xong ghi tiếp.']],
@@ -1061,7 +1072,7 @@ const CAMNANG = [
 const NGUON = [['Nghị định 19/2019/NĐ-CP về họ, hụi, biêu, phường', 'https://thuvienphapluat.vn/van-ban/Tien-te-Ngan-hang/Nghi-dinh-19-2019-ND-CP-quy-dinh-ve-ho-hui-bieu-phuong-386324.aspx'], ['Mức phạt về hụi theo Nghị định 282/2025/NĐ-CP', 'https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/phat-hanh-chinh-len-den-20-trieu-dong-neu-vi-pham-ve-choi-hui-175725-198791.html'], ['Bản án 53/2024/DS-ST, số dùng để thử cách tính', 'https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hui-so-532024dsst-368295']];
 const coSoHu = () => { try { return localStorage.getItem(KHO + '_hu') || ''; } catch { return ''; } };
 function trangGiup() {
-  return dau('Giúp đỡ', 'Tài khoản, cách dùng sổ, luật về hụi') + `<div class="ro">${mucTaiKhoan()}<section><h2>Hay hỏi</h2>${CAMNANG.map(([h, t, l]) => `<details><summary>${h}</summary><div><p><b>${t}</b></p>${l.map(x => `<p>${x}</p>`).join('')}</div></details>`).join('')}</section>
+  return dau('Giúp đỡ', 'Tài khoản, cách dùng sổ, luật về hụi') + `<div class="ro">${mucTaiKhoan()}${mucCai()}<section><h2>Hay hỏi</h2>${CAMNANG.map(([h, t, l]) => `<details><summary>${h}</summary><div><p><b>${t}</b></p>${l.map(x => `<p>${x}</p>`).join('')}</div></details>`).join('')}</section>
   <section><h2>Luật nói gì về hụi</h2>
   <details><summary>Chủ hụi phải làm gì</summary><div><p>Lập giấy thỏa thuận, lập và giữ sổ hụi, đưa giấy biên nhận khi có người đòi.</p><p>Cho hụi viên xem và chụp sổ.</p><p>Giao đủ tiền cho người hốt, ứng thay người chưa đóng nếu không hẹn khác.</p><p>Báo xã bằng giấy khi làm chủ từ 2 dây trở lên, hoặc khi một kỳ cộng lại từ 100 triệu đồng.</p></div></details>
   <details><summary>Lời hụi tối đa bao nhiêu</summary><div><p>Không quá 20% một năm, tính trên tiền còn phải đóng trong thời gian còn lại của dây. Phần vượt không được công nhận.</p></div></details>
@@ -2306,13 +2317,48 @@ Object.assign(A, {
   xuatgui: async () => { let f; try { f = tepBang(); } catch { return bao('Chưa làm được file. Thử lại giúp.'); } if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return dongHet(); } catch (e) { if (e.name === 'AbortError') return; } } luuFile(f.name, f); }
 });
 
+/* ---------- Cài app ra màn hình điện thoại, máy tính ---------- */
+const UA_ = navigator.userAgent || '', laIOS = /iPhone|iPad|iPod/i.test(UA_) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), laAndroid = /Android/i.test(UA_);
+/* đang mở trong Zalo, Facebook: ở đó không cài được, phải qua Chrome hay Safari */
+const trongApp = /Zalo/i.test(UA_) ? 'Zalo' : /FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(UA_) ? 'Facebook' : /Instagram|TikTok|musical_ly|BytedanceWebview|Line\/|MicroMessenger/i.test(UA_) || (laAndroid && /; wv\)/.test(UA_)) ? 'app khác' : '';
+const laCai = () => { try { return ['standalone', 'fullscreen', 'minimal-ui'].some(k => matchMedia(`(display-mode: ${k})`).matches) || !!navigator.standalone; } catch { return false; } };
+let moiCai = null; const KHOCAI = 'hui_cai', nhoCai = x => LG(KHOCAI, { ...(LS(KHOCAI, {}) || {}), ...x }), docCai = () => LS(KHOCAI, {}) || {};
+/* máy này cài rồi chưa: mở từ hình ngoài màn hình, hoặc trình duyệt đã báo cài xong */
+const caiRoi = () => laCai() || !!docCai().xong, coCai = () => !XEM && !khung && !caiRoi();
+const dienThoai = laIOS || laAndroid;
+const veLaiCai = () => { if (P?.loai === 'caiapp') return veTam(); if (So && !P && !XEM && ['nay', 'giup'].includes(Xem.tab) && !Xem.day && !Xem.gop && !Xem.nguoi && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) ve(); };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); moiCai = e; if (docCai().xong && !laCai()) nhoCai({ xong: 0 }); veLaiCai(); }); // trình duyệt còn mời cài nghĩa là chưa cài, hoặc đã gỡ ra
+addEventListener('appinstalled', () => { moiCai = null; nhoCai({ xong: 1 }); if (P?.loai === 'caiapp') dongTam(); if (!XEM) { veLaiCai(); bao('Đã cài xong. Từ nay mở Sổ Hụi bằng hình ngoài màn hình.'); } });
+setTimeout(() => { if (laCai()) nhoCai({ xong: 1 }); }, 0);
+/* dải mời ở đầu trang. Bấm Để sau thì 3 ngày mới mời lại, lần nữa thì 30 ngày, lúc đó nút nhỏ nằm ở góc trang Hôm nay */
+const moiNgay = () => coCai() && (dienThoai || !!moiCai), dangMoi = () => moiNgay() && !(docCai().sau > Date.now());
+const daiCai = () => !dangMoi() ? '' : `<div class="mau cai"><img src="icon-192.png" alt="" width="40" height="40"><span><b>${trongApp ? `Đang mở trong ${trongApp}` : 'Cài app Sổ Hụi vào máy'}</b><br>${trongApp ? `Mở bằng ${laIOS ? 'Safari' : 'Chrome'} thì cài được app ra màn hình.` : 'Bấm hình ngoài màn hình là mở, mất mạng vẫn xem được.'}</span><div><button data-a="caiapp">${trongApp ? 'Xem cách mở' : 'Cài app'}</button><button class="sau" data-a="caisau">Để sau</button></div></div>`;
+const nutCaiDau = () => moiNgay() && !dangMoi() ? '<button data-a="caiapp">Cài app</button>' : '';
+const buocCai = () => trongApp ? [`Bấm dấu <b>ba chấm</b> ở góc trên bên phải.`, `Chọn <b>${laIOS ? 'Mở bằng Safari' : 'Mở bằng trình duyệt'}</b>. Không thấy thì bấm <b>Chép địa chỉ</b> ở dưới, mở ${laIOS ? 'Safari' : 'Chrome'} rồi dán vào.`, 'Vào được rồi thì bấm <b>Cài app</b> ở đầu trang.']
+  : laIOS ? ['Mở trang này bằng <b>Safari</b>.', 'Bấm nút <b>Chia sẻ</b>, hình ô vuông có mũi tên chỉ lên.', 'Kéo xuống, chọn <b>Thêm vào MH chính</b>.', 'Bấm <b>Thêm</b> ở góc trên. Lần đầu mở bằng hình mới thì đăng nhập lại một lần.']
+  : laAndroid ? ['Mở trang này bằng <b>Chrome</b>, bấm dấu <b>ba chấm</b> ở góc trên bên phải.', 'Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.', 'Bấm <b>Cài đặt</b>. Chờ một chút là có hình Sổ Hụi ngoài màn hình.']
+  : ['Mở trang này bằng <b>Chrome</b>, <b>Edge</b> hoặc <b>Cốc Cốc</b>.', 'Bấm hình <b>cài đặt</b> ở cuối thanh địa chỉ. Không thấy thì bấm dấu <b>ba chấm</b>, tìm chữ <b>Cài đặt trang này</b>.', 'Bấm <b>Cài đặt</b>.'];
+TAM.caiapp = { ten: () => trongApp ? `Mở bằng ${laIOS ? 'Safari' : 'Chrome'}` : 'Cài app Sổ Hụi', than: () => moiCai
+  ? '<div class="caigiua"><img src="icon-192.png" alt="" width="96" height="96"><p>Cài xong, hình này nằm ngoài màn hình như các app khác. Bấm vô là mở, không còn thanh địa chỉ, mất mạng vẫn xem được.</p><p class="nho">App nhẹ, không tốn tiền. Sổ của bạn vẫn còn nguyên.</p></div>'
+  : `<ol class="buoccai">${buocCai().map(x => `<li><span>${x}</span></li>`).join('')}</ol>${trongApp ? '' : '<p class="nho">Ngoài màn hình có sẵn hình Sổ Hụi rồi thì khỏi cài lại, cứ mở bằng hình đó.</p>'}`,
+  chan: () => moiCai ? '<button class="nut chinh" data-a="caingay">Cài ngay</button>' : trongApp ? '<button class="nut chinh" data-a="chepdc">Chép địa chỉ</button>' : '<button class="nut chinh" data-a="dongtam">Tôi hiểu rồi</button>' };
+Object.assign(A, {
+  caiapp: () => { if (moiCai) return A.caingay(); mo('caiapp'); },
+  caisau: () => { const n = (docCai().lan || 0) + 1; nhoCai({ lan: n, sau: Date.now() + (n > 1 ? 30 : 3) * NGAY }); ve(); },
+  chepdc: () => chep(TRANG),
+  /* bảng hỏi cài là của trình duyệt. Bảng này chỉ mở được một lần cho mỗi lời mời */
+  caingay: async () => { const e = moiCai; if (!e) return mo('caiapp'); moiCai = null; let kq = ''; try { await e.prompt(); kq = (await e.userChoice)?.outcome; } catch { kq = 'loi'; } if (kq === 'accepted') { if (P?.loai === 'caiapp') dongTam(); nhoCai({ xong: 1 }); if (!P) ve(); bao('Đang cài. Chờ một chút là có hình Sổ Hụi ngoài màn hình.'); if (batNhac()) chayNen(); } else if (kq === 'loi') mo('caiapp'); else veLaiCai(); }
+});
+const mucCai = () => XEM || khung || laCai() ? '' : `<section><h2>Cài app vào máy</h2><p style="margin-bottom:12px">${docCai().xong ? 'Máy này đã cài rồi. Mở bằng hình Sổ Hụi ngoài màn hình cho nhanh.' : 'Cài xong thì mở Sổ Hụi như các app khác, mất mạng vẫn xem được.'}</p>${docCai().xong ? '' : `<div class="doc"><button class="nut chinh" data-a="caiapp">${trongApp ? 'Xem cách mở để cài' : 'Cài app'}</button></div>`}</section>`;
+/* Android mở app tràn xuống dưới hàng nút của máy mà không báo bề cao thì tự chừa chỗ, kẻo hàng nút dưới bị che */
+function chuaDay() { try { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;bottom:0;width:0;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.append(d); const co = parseFloat(getComputedStyle(d).paddingBottom) || 0; d.remove(); const hut = (screen.height || 0) - (innerHeight || 0); document.documentElement.style.setProperty('--duoi', laAndroid && laCai() && co <= 20 && innerHeight > innerWidth && hut < 56 ? '48px' : 'env(safe-area-inset-bottom,0px)'); } catch { } }
+chuaDay(); addEventListener('resize', chuaDay);
+
 /* ---------- Máy tự báo ngày khui, ngày trả góp ---------- */
 /* Sổ ghi sẵn một tờ nhắc trong máy này. Phần chạy nền (sw.js) thỉnh thoảng thức dậy, đọc tờ đó rồi báo. Không qua máy chủ nào. */
 const KHONHAC = 'nhac-sohui', TOBAO = './nhac.json', coBao = () => !khung && !XEM && 'serviceWorker' in navigator && 'Notification' in window && 'caches' in window;
 const caiNhac = () => LS('hui_nhac', {}) || {};
 const batNhac = () => coBao() && !!caiNhac().bat && Notification.permission === 'granted';
-const laCai = () => { try { return matchMedia('(display-mode: standalone)').matches || !!navigator.standalone; } catch { return false; } };
-let moiCai = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); moiCai = e; if (!P && Xem.tab === 'giup' && !Xem.day && !Xem.gop && !Xem.nguoi) ve(); }); addEventListener('appinstalled', () => { moiCai = null; });
 /* việc của 60 ngày tới, xếp theo ngày. Không ghi tên người, để màn hình khóa không lộ ai nợ ai */
 function toNhac(nay = homNay(), songay = 60) {
   const ngay = {}, tre = { day: 0, gop: 0 }, het = H.cong(nay, songay), them = (n, x) => { if (n < nay || n > het) return; (ngay[n] = ngay[n] || []).push(x); };
@@ -2333,20 +2379,19 @@ const xoaNhac = () => { if (coBao()) caches.delete(KHONHAC).catch(() => { }); };
 setTimeout(() => { if (!coBao()) return; document.addEventListener('visibilitychange', () => { if (document.hidden) ghiNhac(); }); setInterval(() => ghiNhac().then(soatNhac), 9e5); setTimeout(() => ghiNhac().then(soatNhac), 12e3); }, 0);
 async function chayNen() { try { const r = await navigator.serviceWorker.ready; if (!r.periodicSync) return false; const q = await navigator.permissions.query({ name: 'periodic-background-sync' }); if (q.state !== 'granted') return false; await r.periodicSync.register('nhac-sohui', { minInterval: 6 * 36e5 }); return true; } catch { return false; } }
 const mucNhac = () => {
-  if (XEM || khung) return ''; const cai = moiCai ? `<button class="nut" data-a="caiso">Cài sổ ra màn hình chính</button>` : '';
-  if (!coBao()) return cai ? `<section><h2>Cài sổ vào máy</h2><p style="margin-bottom:12px">Cài ra màn hình chính thì mở sổ như mở một app, mất mạng vẫn xem được.</p><div class="doc">${cai}</div></section>` : '';
+  if (XEM || khung) return '';
+  if (!coBao()) return '';
   const b = batNhac(), g = caiNhac().gio ?? 7;
-  return `<section><h2>Máy tự báo</h2><p style="margin-bottom:12px">${b ? `Đang bật. Tới ngày khui hụi, ngày trả góp thì máy báo từ ${g} giờ sáng.${laCai() ? '' : ' Muốn máy báo cả lúc sổ đang đóng thì cài sổ ra màn hình chính.'}` : 'Tới ngày khui hụi, ngày trả góp thì điện thoại hiện thông báo.'} Máy báo trễ hoặc quên là chuyện có thể xảy ra, nhất là lâu ngày không mở sổ. Ngày nào quan trọng thì mở dây hụi hoặc khoản trả góp đó, bấm Bỏ vào lịch điện thoại cho chắc.</p>${b ? `<label class="o" style="margin-bottom:12px">Báo từ mấy giờ<select id="o-gionhac">${[5, 6, 7, 8, 9, 10, 12, 18].map(x => `<option value="${x}" ${x === g ? 'selected' : ''}>${x} giờ</option>`).join('')}</select></label>` : ''}<div class="doc">${b ? '<button class="nut" data-a="thunhac">Báo thử ngay</button><button class="nut" data-a="tatnhac">Tắt báo</button>' : '<button class="nut chinh" data-a="batnhac">Bật báo trên máy này</button>'}${cai}</div></section>`;
+  return `<section><h2>Máy tự báo</h2><p style="margin-bottom:12px">${b ? `Đang bật. Tới ngày khui hụi, ngày trả góp thì máy báo từ ${g} giờ sáng.${laCai() ? '' : ' Muốn máy báo cả lúc sổ đang đóng thì cài app ra màn hình.'}` : 'Tới ngày khui hụi, ngày trả góp thì điện thoại hiện thông báo.'} Máy báo trễ hoặc quên là chuyện có thể xảy ra, nhất là lâu ngày không mở sổ. Ngày nào quan trọng thì mở dây hụi hoặc khoản trả góp đó, bấm Bỏ vào lịch điện thoại cho chắc.</p>${b ? `<label class="o" style="margin-bottom:12px">Báo từ mấy giờ<select id="o-gionhac">${[5, 6, 7, 8, 9, 10, 12, 18].map(x => `<option value="${x}" ${x === g ? 'selected' : ''}>${x} giờ</option>`).join('')}</select></label>` : ''}<div class="doc">${b ? '<button class="nut" data-a="thunhac">Báo thử ngay</button><button class="nut" data-a="tatnhac">Tắt báo</button>' : '<button class="nut chinh" data-a="batnhac">Bật báo trên máy này</button>'}</div></section>`;
 };
 document.addEventListener('change', e => { if (e.target.id === 'o-gionhac') { LG('hui_nhac', { ...caiNhac(), gio: +e.target.value }); ghiNhac(); ve(); bao('Đã đổi giờ báo'); } });
 Object.assign(A, {
   batnhac: async () => {
     if (So.mau || !DL.uid) return bao('Đăng nhập rồi dùng sổ của bạn thì mới bật báo được.'); let q = Notification.permission; if (q !== 'granted') try { q = await Notification.requestPermission(); } catch { q = 'denied'; }
-    if (q !== 'granted') return bao('Máy đang chặn thông báo của trang này. Vào cài đặt thông báo của trình duyệt, cho phép rồi bấm lại.'); LG('hui_nhac', { gio: 7, ...caiNhac(), bat: 1 }); await ghiNhac(); const nen = await chayNen(); ve(); bao(nen ? 'Đã bật. Tới ngày là máy báo.' : 'Đã bật. Máy báo khi sổ đang mở. Cài sổ ra màn hình chính thì báo được cả lúc đóng.');
+    if (q !== 'granted') return bao('Máy đang chặn thông báo của trang này. Vào cài đặt thông báo của trình duyệt, cho phép rồi bấm lại.'); LG('hui_nhac', { gio: 7, ...caiNhac(), bat: 1 }); await ghiNhac(); const nen = await chayNen(); ve(); bao(nen ? 'Đã bật. Tới ngày là máy báo.' : 'Đã bật. Máy báo khi sổ đang mở. Cài app ra màn hình thì báo được cả lúc đóng.');
   },
   tatnhac: async () => { LG('hui_nhac', { ...caiNhac(), bat: 0 }); try { await caches.delete(KHONHAC); const r = await navigator.serviceWorker.ready; await r.periodicSync?.unregister('nhac-sohui'); } catch { } ve(); bao('Đã tắt báo trên máy này'); },
-  thunhac: async () => { try { const r = await navigator.serviceWorker.ready; await r.showNotification('Sổ Hụi báo thử', { body: 'Thấy dòng này là máy báo được.', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'nhac-thu' }); } catch { bao('Máy này chưa báo được. Dùng nút Bỏ vào lịch điện thoại.'); } },
-  caiso: async () => { const e = moiCai; if (!e) return; moiCai = null; try { e.prompt(); await e.userChoice; } catch { } ve(); if (batNhac()) chayNen(); }
+  thunhac: async () => { try { const r = await navigator.serviceWorker.ready; await r.showNotification('Sổ Hụi báo thử', { body: 'Thấy dòng này là máy báo được.', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'nhac-thu' }); } catch { bao('Máy này chưa báo được. Dùng nút Bỏ vào lịch điện thoại.'); } }
 });
 /* ---------- Bỏ vào lịch điện thoại: mở Lịch Google, điền sẵn, người dùng tự bấm Lưu ---------- */
 function linkLich(ten_, ngay_, ghiChu, lap) {
@@ -2951,7 +2996,7 @@ khoiFb(Ap, U, F);
 /* ===== BỘ THU LỖI (chép y khối của Cân Gà Pro, chỉ đổi app=hui) · ghi error_logs — Rules hiện có nhận app bất kỳ ≤ 40 ký tự ===== */
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI12";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
+const APP_ID = "hui", APP_VERSION = "2027-01-01-HUI13";   /* [HUI1] = VER của khối tài khoản app Sổ Hụi (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3033,7 +3078,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI12", ver:"KX1" };
+const KX = { app:"hui", fbTen:"[DEFAULT]", ten:"Sổ Hụi", buildMac:"2027-01-01-HUI13", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
@@ -4002,7 +4047,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI12", ver:"GTT3" };
+const GT = { app:"hui", fbTen:"[DEFAULT]", buildMac:"2027-01-01-HUI13", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
