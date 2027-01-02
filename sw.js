@@ -1,5 +1,5 @@
 /* Giúp sổ hụi mở được khi không có mạng. Có mạng thì luôn lấy bản mới trước. */
-const TEN = 'sohui-', KHO = TEN + '17';
+const TEN = 'sohui-', KHO = TEN + '18';
 const FB = 'https://www.gstatic.com/firebasejs/10.12.5/', SDK = ['app', 'auth', 'firestore', 'storage'].map(x => FB + 'firebase-' + x + '.js');
 const TEP = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(KHO).then(async c => { await c.addAll(TEP); await Promise.all(SDK.map(u => c.add(u).catch(() => { }))); }).then(() => self.skipWaiting())));
